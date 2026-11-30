@@ -7,11 +7,11 @@
 #
 #   results-dir defaults to results/; usually it is one campaign, results/NAME.
 #   Every inference folder below it is read, and the tables are written to
-#   <results-dir>/analysis/. Every run with a final.automaton gets final.dot
-#   and final.svg (as ./automaton2dot.sh draws them). Then data/ and analysis/
-#   (both git-ignored) are zipped to results/NAME/archive/NAME-data.zip and
-#   NAME-analysis.zip, the part that is committed. explore-results.ipynb shows
-#   the tables and graphs from those zips.
+#   <results-dir>/analysis/, with a Jupyter notebook, explore-NAME.ipynb,
+#   that shows them and the graphs. Every run with a final.automaton gets
+#   final.dot and final.svg (as ./automaton2dot.sh draws them). Then data/ and
+#   analysis/ (both git-ignored) are zipped to results/NAME/archive/NAME-data.zip
+#   and NAME-analysis.zip, the part that is committed.
 #
 #   --no-bdist   skip the (slower) distinguishing bound computation
 #   --no-graphs  draw no graphs

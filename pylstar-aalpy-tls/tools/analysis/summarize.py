@@ -15,13 +15,17 @@ In every run folder with a final.automaton, final.dot and final.svg are drawn
 with pylstar-tls's automaton2dot.py (the image's /render.sh, as
 ../../automaton2dot.sh does), unless they are already newer than the automaton
 (--rerender redraws them all, --no-graphs skips this). They are viewed with
-../../explore-results.ipynb, which reads them from the campaign's data zip.
+the campaign's notebook (below), which reads them from the campaign's data zip.
 
 Writes <directory>/analysis/:
 
   runs.csv          one row per run: identity, status, states, rounds, model
                     hash, BDist, timings (learning vs equivalence check), costs,
-                    automaton2dot's "working" flag and security results
+                    automaton2dot's "working" flag and security results, and
+                    (tlsanalysis.py) sut_problem (e.g. the SUT never connected),
+                    unsolicited_client_auth (paper section 7.3) and the graph's
+                    colour counts (section 6): n_happy (green), n_error (grey),
+                    n_flagged (red/orange), n_unexpected (uncoloured)
   compare.csv       L* (pylstar-tls) vs L# (pylstar-tls-lsharp) pairs
   timing.csv        per inferer: count, mean, median, p10, p90 (as in the paper)
   classes-*.csv     runs grouped by identical state machine, per kind/scenario
@@ -29,6 +33,11 @@ Writes <directory>/analysis/:
   findings.csv      runs with security results or a non-working handshake
   failed.tsv        failed / timed out runs, ready for run-experiments.sh,
                     with --timeout 3 added
+  vocabulary.json   pylstar-tls's message abbreviations per scenario (graph labels)
+  explore-<campaign>.ipynb, tlsanalysis.py  Jupyter notebook for the paper's
+                    analyses (notebook.py) and its helper module, when
+                    <directory> is a campaign (has data/); rewritten on every
+                    run, the notebook without outputs
 
 Then both folders are compressed into archive/, the only part of a campaign
 that is committed (data/ and analysis/ are git-ignored); the folders are kept:
@@ -46,6 +55,7 @@ analysis/. --no-zip skips this.
 import csv
 import filecmp
 import glob
+import json
 import os
 import re
 import shutil
@@ -62,6 +72,8 @@ sys.path.insert(0, V05_SRC)
 # pylint: disable=wrong-import-position
 from automata.automata import fingerprint_automata, load_automaton_from_file
 import automaton2dot
+import notebook  # next to this script
+import tlsanalysis  # next to this script (its standard-library part)
 
 # Renders one automaton (tools/automaton2dot/render.sh, installed in the image)
 RENDER_SH = os.environ.get("RENDER_SH", "/render.sh")
@@ -303,7 +315,9 @@ RUN_COLUMNS = [
     "total_time_s", "learning_time_s", "equivalence_time_s", "wall_s", "elapsed_s",
     "n_queries", "n_submitted_queries", "n_letters", "n_submitted_letters",
     "lsharp_rounds", "lsharp_learning_s", "lsharp_equivalence_s",
-    "working", "security_results", "jobs", "loadavg_start",
+    "working", "security_results", "sut_problem", "unsolicited_client_auth",
+    "colour_rules", "n_transitions", "n_happy", "n_error", "n_flagged", "n_unexpected",
+    "jobs", "loadavg_start",
 ]
 
 
@@ -456,6 +470,38 @@ def render_one(automaton_file, key):
     return proc.returncode, proc.stdout
 
 
+def vocabulary():
+    """pylstar-tls's message abbreviations, per automaton2dot scenario key."""
+    return {key: {"inputs": inputs, "outputs": outputs}
+            for key, (inputs, outputs) in sorted(automaton2dot.mappings.items())}
+
+
+def annotate(root, rows, vocabularies):
+    """Per-run checks of tlsanalysis.py: SUT problems, unsolicited client auth, graph colours."""
+    for row in rows:
+        row.update(sut_problem="", unsolicited_client_auth="", colour_rules="", n_transitions="", n_happy="",
+                   n_error="", n_flagged="", n_unexpected="")
+        folder = os.path.join(root, row["name"])
+        automaton_file = os.path.join(folder, "final.automaton")
+        if not os.path.exists(automaton_file):
+            continue
+        try:
+            with open(automaton_file, encoding="utf-8", errors="replace") as fd:
+                automaton = tlsanalysis.Automaton(fd.read())
+            row["sut_problem"] = tlsanalysis.sut_problem(automaton)
+            if row["kind"] == "server":
+                row["unsolicited_client_auth"] = bool(tlsanalysis.unsolicited_client_auth(automaton))
+            key = automaton2dot_key(row["kind"], row["scenario"])
+            row["colour_rules"] = key in vocabularies
+            dot_file = os.path.join(folder, "final.dot")
+            if row["colour_rules"] and os.path.exists(dot_file):
+                with open(dot_file, encoding="utf-8", errors="replace") as fd:
+                    coloured = tlsanalysis.colour_transitions(automaton, fd.read(), vocabularies[key])
+                row.update(tlsanalysis.colour_counts(coloured))
+        except Exception as exc:  # pylint: disable=broad-except
+            print(f"warning: cannot check {row['name']}: {exc!r}", file=sys.stderr)
+
+
 def render_graphs(root, rows, rerender):
     """final.dot + final.svg for every run with a final.automaton.
 
@@ -588,6 +634,11 @@ def main():
 
     if with_graphs:
         drawn, up_to_date, graph_failures = render_graphs(root, rows, "--rerender" in options)
+    vocabularies = vocabulary()
+    annotate(root, rows, vocabularies)
+    with open(os.path.join(out_dir, "vocabulary.json"), "w", encoding="utf-8", newline="\n") as fd:
+        json.dump(vocabularies, fd, indent=1, sort_keys=True)
+        fd.write("\n")
 
     write_csv(os.path.join(out_dir, "runs.csv"), rows, RUN_COLUMNS)
     comparisons = compare_table(rows)
@@ -597,12 +648,19 @@ def main():
     class_summary = classes(rows, automata, out_dir)
     findings = [r for r in rows if r["security_results"] or r["working"] is False]
     write_csv(os.path.join(out_dir, "findings.csv"), findings,
-              ["name", "kind", "stack", "tls_version", "scenario", "inferer", "states", "working", "security_results"])
+              ["name", "kind", "stack", "tls_version", "scenario", "inferer", "states", "working", "security_results",
+               "sut_problem"])
     failed = failed_rows(rows, metas)
     with open(os.path.join(out_dir, "failed.tsv"), "w", encoding="utf-8") as fd:
         fd.write("# Failed or timed-out runs, with --timeout 3 added. Rerun with:\n")
         fd.write("#   ./run-experiments.sh --campaign <name>-retry analysis/failed.tsv\n")
         fd.write("".join(line + "\n" for line in failed))
+    # One notebook per campaign; a folder of campaigns (e.g. results/) gets none
+    notebook_path = None
+    if os.path.isdir(os.path.join(root, DATA_DIR)):
+        notebook_path = os.path.join(out_dir, notebook.notebook_name(folder_name(root, root)))
+        notebook.write_notebook(notebook_path, folder_name(root, root))
+        shutil.copyfile(tlsanalysis.__file__, os.path.join(out_dir, "tlsanalysis.py"))
 
     statuses = {}
     for row in rows:
@@ -613,10 +671,16 @@ def main():
     print("Classes (identical state machines):")
     print("\n".join(class_summary) if class_summary else "  none")
     print(f"{len(findings)} runs with findings, {len(failed)} failed or timed out")
+    problems = sum(1 for r in rows if r["sut_problem"])
+    unsolicited = sum(1 for r in rows if r["unsolicited_client_auth"] is True)
+    print(f"{problems} runs with a SUT problem (e.g. no connection), "
+          f"{unsolicited} servers accepting unsolicited client authentication")
     if with_graphs:
         print(f"Graphs: {drawn} drawn, {up_to_date} already up to date"
               + (f", {graph_failures} failed (see warnings)" if graph_failures else ""))
     print(f"Tables written to {out_dir}/")
+    if notebook_path:
+        print(f"Notebook: {notebook_path}")
 
     if with_zip:
         campaigns = campaign_dirs(root)

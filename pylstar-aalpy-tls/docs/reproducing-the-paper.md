@@ -212,7 +212,8 @@ Interrupting a campaign (Ctrl-C) stops the runner. Leftover containers can be re
 
 Each subsection gives the commands, the paper's result, and what to look for. "Graph" means
 `./automaton2dot.sh <result folder>` (section 8.1); "security results" is the line it prints, also found in
-`findings.csv`.
+`findings.csv`. The campaign notebook (section 8.1) checks E1 and E3–E10 automatically: its *paper checklist*
+gives each result here a verdict per learner (reproduced, not reproduced, run failed, not run).
 
 ### E1. Inference time (Table 1)
 ```sh
@@ -295,8 +296,10 @@ In `paper-findings.tsv`: `client wolfssl:<version> 1.3 tls13` for 4.4.0, 4.5.0, 
 ### E7. Unsolicited client authentication (§7.3)
 `server wolfssl:<version> 1.3 tls13` (no client authentication requested).
 - **Expect:** some wolfSSL versions accept Certificate / CertificateVerify that the server never asked for.
-- **Check:** in the graph, non-grey transitions on `Cert` / `CV` after ClientHello. The automatic security checks do
-  not flag this, so look at the graph.
+- **Check:** the `unsolicited_client_auth` column of `runs.csv` (section 6 of the notebook lists the transitions):
+  after ClientHello, a `Certificate` / `CertificateVerify` that is answered without an alert, EOF or warning, after
+  which application data can still be exchanged. pylstar-tls's own security checks do not flag this. In the graph:
+  non-grey transitions on `Cert` / `CV` after ClientHello.
 
 ### E8. EarlyCCS and FREAK in OpenSSL (App. B.2)
 - **EarlyCCS (CVE-2014-0224):** `server openssl:` 0.9.8za vs 0.9.8zb, 1.0.0l vs 1.0.0m (`1.0 tls10`), 1.0.1h vs
@@ -379,7 +382,7 @@ A campaign folder holds:
 | Path | Content | In git |
 |---|---|---|
 | `results/<campaign>/data/` | the run folders above, and `runner.log` (one `START` / `END` line per run, with status and wall time; `BUILD` / `PRUNE` lines) | no (ignored) |
-| `results/<campaign>/analysis/` | the tables (section 8) | no (ignored) |
+| `results/<campaign>/analysis/` | the tables and the campaign's notebook, `explore-<campaign>.ipynb` (section 8) | no (ignored) |
 | `results/<campaign>/archive/<campaign>-data.zip` | the whole of `data/`, written by `summarize-results.sh` (section 8) | **yes** |
 | `results/<campaign>/archive/<campaign>-analysis.zip` | the whole of `analysis/`, written by `summarize-results.sh` | **yes** |
 | `results/<campaign>/.runner/` | runner internals: image build logs, locks | no (ignored) |
@@ -388,7 +391,8 @@ Only `archive/` is in git. To get the folders back from a clone:
 ```sh
 cd results/<campaign> && unzip archive/<campaign>-data.zip && unzip archive/<campaign>-analysis.zip
 ```
-To just look at the results, [`explore-results.ipynb`](../explore-results.ipynb) reads the zips directly (section 8.1).
+To look at the results, unzipping the analysis zip is enough: its notebook reads the graphs straight from the data
+zip (section 8.1).
 
 ---
 
@@ -460,22 +464,23 @@ It reads every run below `results/<campaign>/data/`, draws each run's graph, pri
 
 | File | Content |
 |---|---|
-| `runs.csv` | one row per run: identity, status, states, rounds, model hash, BDist, all timings and counters, `working`, `security_results` |
+| `runs.csv` | one row per run: identity, status, states, rounds, model hash, BDist, all timings and counters, `working`, `security_results`, plus `sut_problem` (e.g. *no connection*: the SUT never talked to the learner, so the machine says nothing about the stack), `unsolicited_client_auth` (§7.3) and the graph's colour counts: `n_happy` (green), `n_error` (grey), `n_flagged` (red/orange), `n_unexpected` (uncoloured: neither happy path nor expected error, which §6 of the paper says deserves a look) |
 | `compare.csv` | one row per L\*/L# pair: `same_model`, states, and L\*, L# and ratio (L#/L\*) columns for connections, messages, learning time, equivalence time, total time, wall time |
 | `timing.csv` | per learner and metric: count, mean, median, p10, p90, total (the paper's §5 statistics) |
 | `classes-<kind>-v<tls>-<scenario>.csv` | identical state machines grouped: class, states, hash, member stacks |
 | `distinguishers-<kind>-v<tls>-<scenario>.txt` | input sequences that separate those classes (fingerprints) |
 | `findings.csv` | runs with security results, or whose handshake doesn't work |
 | `failed.tsv` | failed or timed-out runs, with `--timeout 3` added, ready to rerun |
+| `explore-<campaign>.ipynb`, `tlsanalysis.py` | the campaign's notebook and its helper module (section 8.1); only when the folder is a campaign |
+| `vocabulary.json` | pylstar-tls's message abbreviations per scenario, to read graph labels |
 
 It also draws `final.dot` and `final.svg` (section 8.1) in every run folder that has a `final.automaton`, skipping
-graphs that are already up to date. `--rerender` redraws them all; `--no-graphs` skips them. To look at
-the tables and graphs, see section 8.1.
+graphs that are already up to date. `--rerender` redraws them all; `--no-graphs` skips them.
 
 Last, it zips both folders, which are git-ignored, into `results/<campaign>/archive/`, which is committed:
 - `<campaign>-data.zip`: the raw results, `data/`, graphs included. Entries keep their file times.
-- `<campaign>-analysis.zip`: the tables, `analysis/`. Entries carry a fixed date, because the tables are rewritten
-  on every run.
+- `<campaign>-analysis.zip`: the tables and the notebook, `analysis/`. Entries carry a fixed date, because they are
+  rewritten on every run.
 
 The folders stay in place. Entries are sorted, so a zip only changes when its folder's contents did (new runs,
 redrawn graphs, different results), and an unchanged campaign leaves nothing to commit. `--no-zip` skips this, for
@@ -483,23 +488,45 @@ example while a campaign is running.
 
 It can be pointed at any folder, including `results/` itself (all campaigns at once: each campaign with a `data/`
 folder gets its own data zip, and `results/analysis/` goes to `results/archive/results-analysis.zip`) or folders made
-by hand with `infer-*.sh` (no data zip: they have no `data/`).
+by hand with `infer-*.sh` (no data zip: they have no `data/`). Only a campaign, a folder with `data/`, gets a
+notebook: analyse each campaign on its own to refresh its notebook.
 
-### 8.1 Graphs and explore-results.ipynb
-[`explore-results.ipynb`](../explore-results.ipynb) shows one campaign's tables and graphs. It needs Python 3 with
-`pip install pandas ipykernel`, plus `ipywidgets` for its interactive browser. There is no Docker and nothing to
-unzip: it reads `analysis/` and every `final.svg` straight from the committed zips in `archive/`, so it works on a
-fresh clone. If a zip is missing, it uses the unzipped folder instead. In VS Code, open it and pick a Python kernel;
-elsewhere, run `jupyter lab`. Set the campaign in its first cells, then run them in order. It shows:
-- the runs per group and status, and the full `runs.csv`, with a `class` column (identical state machines);
-- findings, L\* vs L# (`compare.csv`), timing, and the classes with their distinguishing sequences;
-- graphs: `show(c, select(c, group=..., stack=..., learner="L*", flagged=True))`, or `show_run(c, "<part of a name>")`;
-- each run's `final.automaton`;
-- an interactive browser (group, stack, learner, findings only) when `ipywidgets` is installed.
+### 8.1 Graphs and the campaign notebook
+Every campaign has its own notebook, `results/<campaign>/analysis/explore-<campaign>.ipynb`, written by
+`summarize-results.sh` and committed inside the analysis zip. To open it from a clone:
+```sh
+cd results/<campaign> && unzip archive/<campaign>-analysis.zip    # then open analysis/explore-<campaign>.ipynb
+```
+It needs Python 3 with `pip install pandas ipykernel`, plus `ipywidgets` for its interactive browser (and `jinja2`
+for coloured verdicts). There is no Docker, and `data/` doesn't need unzipping: the notebook reads the tables from
+the analysis zip, and the state machines and graphs from the data zip in `archive/`. It falls back to the unzipped
+`analysis/` and `data/` folders when a zip is missing. In VS Code, open it, pick a Python kernel and *Run All*;
+elsewhere, run `jupyter lab`.
+
+Its sections follow the paper, so a campaign can be checked against it in minutes:
+
+| Section | Paper | What it does |
+|---|---|---|
+| 1. Health check | | runs that failed, and runs whose machine says nothing about the stack (`sut_problem`), left out of every verdict |
+| 2. Paper checklist | E1, E3–E10 | each result of the paper with a verdict per learner; Table 3 class by class; run times next to §5 and Table 1 |
+| 3. RFC-deviation triage | §6 | runs ranked by flagged (red/orange) and unexpected (uncoloured) transitions, and one run's deviations with full message names |
+| 4. Authentication bypasses | §7.1, E3–E5 | bypasses by family and version; each red transition's shortest path, the answers along it, and the `infer-*.sh` command replaying it (§6.3); s_client vs curl |
+| 5. Loops | §7.2, Table 2, E6 | the looping message of each loop finding, and a replay command repeating it |
+| 6. Unsolicited client auth | §7.3, E7 | servers accepting client certificates they never asked for, and the transitions |
+| 7. Bleichenbacher oracles | App. B.3, E9 | the states where a well-formed and a malformed ClientKeyExchange are told apart |
+| 8. Evolution across versions | App. B.2, E8 | the versions where a family's state machine changes, timelines, and `diff_runs` / `diff_versions`: the shortest sequences two runs answer differently (accept vs refuse first; `focus="ChangeCipherSpec"` for EarlyCCS) |
+| 9. Fingerprinting | §8, Table 3, E10 | classes as version ranges per family, each class's answers to the distinguishing sequences, and `identify()` for an unknown stack |
+| 10. L\* vs L# | | median L#/L\* cost ratios per group, and the pairs that learned different machines with their first difference |
+| 11. Graphs | | `show(c, select(c, group=..., family=..., stack=..., learner="L*", flagged=True))`, `show_run(c, "<part of a name>")`, and an interactive browser |
+
+Every function is in [`tools/analysis/tlsanalysis.py`](../tools/analysis/tlsanalysis.py) (copied next to the
+notebook), for cells of your own. The paper's expected results are its `EXPECTATIONS` and `TABLE3` lists. Findings
+remain candidates to confirm by replaying them, as in §6.3 of the paper.
 
 It shows the last *archived* results: after `summarize-results.sh --no-zip`, it doesn't see the new ones.
-**Clear its outputs before committing it** (VS Code: *Clear All Outputs*, or
-`jupyter nbconvert --clear-output --inplace explore-results.ipynb`): the graphs make outputs large.
+`summarize-results.sh` **rewrites the notebook and `tlsanalysis.py`** each time it analyses the campaign (the notebook
+always without outputs), so keep cells of your own in a separate notebook, and restart the kernel afterwards. It's git-ignored like the rest of `analysis/`, and the analysis zip
+always holds the clean version. The template is [`tools/analysis/notebook.py`](../tools/analysis/notebook.py).
 
 `summarize-results.sh` draws every run's graph (section 8), and the notebook shows them. For a single run or file:
 ```sh

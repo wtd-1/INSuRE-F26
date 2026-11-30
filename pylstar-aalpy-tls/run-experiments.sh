@@ -32,6 +32,10 @@
 # git-ignored; ./summarize-results.sh results/NAME writes the tables and graphs
 # to results/NAME/analysis/ and a zip of data/ to results/NAME/archive/.
 # Runner internals (build logs, locks) are in results/NAME/.runner/.
+#
+# Ctrl+C, closing the terminal or kill stops the whole campaign: every run in
+# progress, its image build and its containers. Runs cut short keep no result;
+# the next --skip-done redoes them.
 
 set -e
 
@@ -44,6 +48,28 @@ cd "$SCRIPTDIR"
 
 log_line() {
     echo "$(date '+%Y-%m-%dT%H:%M:%S') $*" >> "$DATA_DIR/runner.log"
+}
+
+report_end() {  # report_end <name> <status> [wall] [where to look]: runner.log and the terminal
+    local name="$1" status="$2" wall="$3" hint="$4" n colour="" reset=""
+    log_line "END   $name status=$status${wall:+ wall=$wall}"
+    # Count finished runs across the parallel jobs (and keep each status for the final tally).
+    n=$( (
+        flock 9
+        echo "$status" >> "$CAMPAIGN_DIR/.runner/statuses"
+        wc -l < "$CAMPAIGN_DIR/.runner/statuses"
+    ) 9> "$CAMPAIGN_DIR/.runner/statuses.lock" )
+    if [ -t 1 ]; then
+        case "$status" in
+            ok)      colour=$'\e[32m' ;;
+            timeout) colour=$'\e[33m' ;;
+            skipped) colour=$'\e[2m' ;;
+            *)       colour=$'\e[31m' ;;
+        esac
+        reset=$'\e[0m'
+    fi
+    printf '%s [%d/%d] %s%-12s%s %s%s%s\n' "$(date +%H:%M:%S)" "$n" "$N_RUNS" \
+        "$colour" "$status" "$reset" "$name" "${wall:+ ($wall)}" "${hint:+  -> $hint}"
 }
 
 image_target() {  # tls-test-bed/<family>:<tag> -> containers/<family>/<tag>.docker
@@ -92,6 +118,7 @@ run_one() {
 
     if [ "$SKIP_DONE" = 1 ] && [ -f "$outdir/final.automaton" ]; then
         log_line "SKIP  $name (already done)"
+        report_end "$name" skipped
         release_image "$image" "$safe"
         return 0
     fi
@@ -114,8 +141,12 @@ run_one() {
     mkdir -p "$outdir"
 
     if ! ensure_image "$image" "$safe"; then
-        log_line "END   $name status=build-failed"
         printf 'status\tbuild-failed\n' > "$outdir/run.tsv"
+        if [ "$BUILD" = 1 ]; then
+            report_end "$name" build-failed "" "$CAMPAIGN_DIR/.runner/build-$safe.log"
+        else
+            report_end "$name" build-failed "" "image missing: use --build"
+        fi
         release_image "$image" "$safe"
         return 0
     fi
@@ -173,7 +204,9 @@ run_one() {
         printf 'command\tINFERER_IMAGE=tls-test-bed/%s %s %s %s %s %s\n' "$inferer" "$script" "$image" "$version" "$scenario" "${args[*]}"
     } > "$outdir/run.tsv"
 
-    log_line "END   $name status=$status wall=$(awk "BEGIN {printf \"%.0f\", $end - $start}")s"
+    local hint=""
+    [ "$status" = ok ] || hint="$outdir/console.log"
+    report_end "$name" "$status" "$(awk "BEGIN {printf \"%.0f\", $end - $start}")s" "$hint"
     release_image "$image" "$safe"
 }
 
@@ -187,7 +220,7 @@ fi
 # ---------------------------------------------------------------------------
 
 usage() {
-    sed -n '3,34p' "$0" | sed 's/^# \{0,1\}//'
+    sed -n '3,38p' "$0" | sed 's/^# \{0,1\}//'
     exit "${1:-1}"
 }
 
@@ -224,7 +257,7 @@ done
 
 CAMPAIGN_DIR="results/$CAMPAIGN"
 DATA_DIR="$CAMPAIGN_DIR/data"   # run folders and runner.log (git-ignored, zipped by summarize-results.sh)
-export CAMPAIGN CAMPAIGN_DIR DATA_DIR EQ MAX_TIME BUILD PRUNE SKIP_DONE JOBS SCRIPTDIR
+export CAMPAIGN CAMPAIGN_DIR DATA_DIR EQ MAX_TIME BUILD PRUNE SKIP_DONE JOBS SCRIPTDIR N_RUNS
 
 slug() {  # make a string safe for a folder name
     # printf, not echo: echo would swallow arguments such as -E
@@ -267,7 +300,7 @@ N_DUPLICATES=$(cut -d$'\x1f' -f8 "$RUNS" | sort | uniq -d | wc -l)
 [ "$N_DUPLICATES" = 0 ] || echo "Note: $N_DUPLICATES duplicate run(s) listed more than once; each is run once."
 awk -F'\037' '!seen[$8]++' "$RUNS" | sort -s -t $'\x1f' -k2,2 > "$RUNS.sorted"
 
-N_RUNS=$(wc -l < "$RUNS.sorted")
+N_RUNS=$(( $(wc -l < "$RUNS.sorted") ))
 N_IMAGES=$(cut -d$'\x1f' -f2 "$RUNS.sorted" | sort -u | wc -l)
 echo "Campaign $CAMPAIGN: $N_RUNS runs on $N_IMAGES stack images, $JOBS in parallel, -E $EQ"
 
@@ -286,10 +319,52 @@ mkdir -p "$CAMPAIGN_DIR/.runner" "$DATA_DIR"
 cut -d$'\x1f' -f9 "$RUNS.sorted" | sort | uniq -c | while read -r count safe; do
     echo "$count" > "$CAMPAIGN_DIR/.runner/pending-$safe"
 done
+: > "$CAMPAIGN_DIR/.runner/statuses"   # one line per finished run of this invocation
 log_line "CAMPAIGN $CAMPAIGN runs=$N_RUNS images=$N_IMAGES jobs=$JOBS eq=$EQ inferers=$INFERERS repeat=$REPEAT"
-echo "Progress: tail -f $DATA_DIR/runner.log"
+echo "Each run is reported below as it finishes; full log: $DATA_DIR/runner.log"
 
-xargs -d '\n' -P "$JOBS" -n 1 "$SCRIPTDIR/$(basename "$0")" --internal-run < "$RUNS.sorted"
+descendants() {  # every process started (directly or not) by $1
+    local child
+    for child in $(pgrep -P "$1" 2>/dev/null); do
+        echo "$child"
+        descendants "$child"
+    done
+}
+
+stop_campaign() {  # on Ctrl+C / closed terminal / kill: end every run, build and container
+    trap '' INT TERM HUP   # don't interrupt the cleanup itself
+    echo >&2
+    echo "Stopping campaign $CAMPAIGN: ending its runs, builds and containers..." >&2
+    local pids pattern
+    pids="$(descendants $$ | tr '\n' ' ')"
+    # infer-*.sh name their containers tls-{server,client,inferer}-<their pid>
+    pattern="^tls-(server|client|inferer)-($(echo $pids | tr ' ' '|'))\$"
+    if [ -n "${pids// /}" ]; then
+        # shellcheck disable=SC2086
+        kill -TERM $pids 2>/dev/null || true
+        sleep 2
+        # shellcheck disable=SC2086
+        kill -KILL $pids 2>/dev/null || true
+        # twice: a container may come up while its script is being stopped
+        for _ in 1 2; do
+            docker ps --format '{{.Names}}' | grep -E "$pattern" | xargs -r docker kill >/dev/null 2>&1 || true
+            sleep 1
+        done
+    fi
+    log_line "CAMPAIGN $CAMPAIGN interrupted"
+    local tally
+    tally="$(sort "$CAMPAIGN_DIR/.runner/statuses" | uniq -c | awk '{printf "%s%s %s", sep, $1, $2; sep=", "}')"
+    echo "Stopped. Finished before the interruption: ${tally:-none}." >&2
+    echo "Continue with the same command plus --skip-done." >&2
+    exit 130
+}
+trap stop_campaign INT TERM HUP
+
+# In the background, so that the trap runs as soon as a signal arrives (bash
+# would otherwise wait for xargs to finish first).
+xargs -d '\n' -P "$JOBS" -n 1 "$SCRIPTDIR/$(basename "$0")" --internal-run < "$RUNS.sorted" &
+wait $! || true
 
 log_line "CAMPAIGN $CAMPAIGN finished"
-echo "Done. Summarize with: ./summarize-results.sh $CAMPAIGN_DIR"
+echo "Done: $(sort "$CAMPAIGN_DIR/.runner/statuses" | uniq -c | awk '{printf "%s%s %s", sep, $1, $2; sep=", "}')."
+echo "Summarize with: ./summarize-results.sh $CAMPAIGN_DIR"

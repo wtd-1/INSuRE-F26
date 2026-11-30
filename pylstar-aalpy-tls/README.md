@@ -57,7 +57,11 @@ This writes `final.dot` and `final.svg` into the results directory. A `.automato
 
 ### Viewing committed campaign results
 
-Campaigns run with `run-experiments.sh` are committed only as two zips in `results/<campaign>/archive/`: `<campaign>-data.zip`, the raw runs with their graphs, and `<campaign>-analysis.zip`, the analysis tables. [`explore-results.ipynb`](explore-results.ipynb) shows a campaign's tables and graphs straight from those zips, with no Docker and nothing to unzip. It needs Python 3 with `pip install pandas ipykernel` (plus `ipywidgets` for its interactive browser); open it in VS Code or Jupyter.
+Campaigns run with `run-experiments.sh` are committed only as two zips in `results/<campaign>/archive/`: `<campaign>-data.zip`, the raw runs with their graphs, and `<campaign>-analysis.zip`, the analysis tables and the campaign's Jupyter notebook. To look at a campaign's tables and graphs, unzip its analysis zip and open the notebook in VS Code or Jupyter. It reads the graphs straight from the data zip, so there's nothing else to unzip and no Docker:
+
+    cd results/<campaign> && unzip archive/<campaign>-analysis.zip    # then open analysis/explore-<campaign>.ipynb
+
+It needs Python 3 with `pip install pandas ipykernel` (plus `ipywidgets` for its interactive browser).
 
 See [docs/reproducing-the-paper.md](docs/reproducing-the-paper.md), sections 6 and 8.
 

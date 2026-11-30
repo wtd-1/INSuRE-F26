@@ -1,0 +1,2387 @@
+# Quick paper runs: expected to succeed within 12 minutes (fine with --max-time 15m).
+# Split from experiments/paper-full.tsv: together, paper-full-quick.tsv and paper-full-slow.tsv
+# hold every line of paper-full.tsv exactly once.
+# 2313 lines: 1192 judged from earlier runs (full_11_16, findings_11_16, test_run_11_13,
+# full-tls13) or build logs, 1121 guessed from similar stacks (comments starting with "guess:").
+# kind  image  tls_version  scenario  # why it is in this list
+
+# OpenSSL (s_server / s_client)
+server	openssl:OpenSSL_0_9_8m	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_0_9_8m	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_0_9_8m	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8m	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8m	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_0_9_8n	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_0_9_8n	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_0_9_8n	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8n	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8n	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_0_9_8o	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_0_9_8o	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_0_9_8o	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8o	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8o	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_0_9_8p	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_0_9_8p	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_0_9_8p	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8p	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8p	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_0_9_8q	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_0_9_8q	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_0_9_8q	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8q	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8q	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_0_9_8r	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_0_9_8r	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_0_9_8r	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8r	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8r	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_0_9_8s	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_0_9_8s	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_0_9_8s	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8s	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8s	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_0_9_8t	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_0_9_8t	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_0_9_8t	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8t	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8t	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_0_9_8u	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_0_9_8u	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_0_9_8u	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8u	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8u	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_0_9_8v	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_0_9_8v	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_0_9_8v	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8v	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8v	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_0_9_8w	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_0_9_8w	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_0_9_8w	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8w	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8w	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_0_9_8x	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_0_9_8x	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_0_9_8x	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8x	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8x	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_0_9_8y	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_0_9_8y	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_0_9_8y	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8y	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8y	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_0_9_8za	1.0	tls10	# observed ok, longest 6.1 min
+srv-auth	openssl:OpenSSL_0_9_8za	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_0_9_8za	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8za	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8za	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_0_9_8zb	1.0	tls10	# observed ok, longest 6.2 min
+srv-auth	openssl:OpenSSL_0_9_8zb	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_0_9_8zb	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8zb	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8zb	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_0_9_8zc	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_0_9_8zc	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_0_9_8zc	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8zc	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8zc	1.0	freak	# observed ok, longest 0.4 min
+server	openssl:OpenSSL_0_9_8zd	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_0_9_8zd	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_0_9_8zd	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8zd	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8zd	1.0	freak	# observed ok, longest 0.2 min
+server	openssl:OpenSSL_0_9_8ze	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_0_9_8ze	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_0_9_8ze	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8ze	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8ze	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_0_9_8zf	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_0_9_8zf	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_0_9_8zf	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8zf	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8zf	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_0_9_8zg	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_0_9_8zg	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_0_9_8zg	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8zg	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8zg	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_0_9_8zh	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_0_9_8zh	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_0_9_8zh	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8zh	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_0_9_8zh	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_0a	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_0a	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_0a	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0a	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0a	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_0b	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_0b	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_0b	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0b	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0b	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_0c	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_0c	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_0c	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0c	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0c	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_0d	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_0d	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_0d	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0d	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0d	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_0e	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_0e	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_0e	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0e	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0e	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_0f	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_0f	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_0f	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0f	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0f	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_0g	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_0g	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_0g	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0g	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0g	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_0h	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_0h	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_0h	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0h	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0h	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_0i	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_0i	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_0i	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0i	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0i	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_0j	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_0j	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_0j	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0j	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0j	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_0k	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_0k	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_0k	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0k	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0k	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_0l	1.0	tls10	# observed ok, longest 6.7 min
+srv-auth	openssl:OpenSSL_1_0_0l	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_0l	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0l	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0l	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_0m	1.0	tls10	# observed ok, longest 6.3 min
+srv-auth	openssl:OpenSSL_1_0_0m	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_0m	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0m	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0m	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_0n	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_0n	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_0n	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0n	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0n	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_0o	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_0o	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_0o	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0o	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0o	1.0	freak	# observed ok, longest 0.5 min
+server	openssl:OpenSSL_1_0_0p	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_0p	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_0p	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0p	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0p	1.0	freak	# observed ok, longest 0.6 min
+server	openssl:OpenSSL_1_0_0q	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_0q	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_0q	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0q	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0q	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_0r	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_0r	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_0r	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0r	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0r	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_0s	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_0s	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_0s	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0s	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0s	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_0t	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_0t	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_0t	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0t	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_0t	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1a	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_1a	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1a	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1a	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1a	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1a	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_1a	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1a	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1b	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_1b	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1b	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1b	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1b	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1b	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_1b	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1b	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1c	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_1c	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1c	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1c	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1c	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1c	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_1c	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1c	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1e	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_1e	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1e	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1e	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1e	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1e	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_1e	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1e	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1f	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_1f	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1f	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1f	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1f	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1f	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_1f	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1f	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1g	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_1g	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1g	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1g	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1g	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1g	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_1g	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1g	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1h	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_1h	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1h	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1h	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1h	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1h	1.2	tls12	# observed ok, longest 6.2 min
+srv-auth	openssl:OpenSSL_1_0_1h	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1h	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1i	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_1i	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1i	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1i	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1i	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1i	1.2	tls12	# observed ok, longest 6.3 min
+srv-auth	openssl:OpenSSL_1_0_1i	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1i	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1j	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_1j	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1j	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1j	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1j	1.0	freak	# observed ok, longest 0.4 min
+server	openssl:OpenSSL_1_0_1j	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_1j	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1j	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1k	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_1k	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1k	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1k	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1k	1.0	freak	# observed ok, longest 0.5 min
+server	openssl:OpenSSL_1_0_1k	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_1k	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1k	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1l	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_1l	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1l	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1l	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1l	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1l	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_1l	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1l	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1m	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_1m	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1m	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1m	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1m	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1m	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_1m	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1m	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1n	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_1n	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1n	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1n	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1n	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1n	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_1n	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1n	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1o	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_1o	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1o	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1o	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1o	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1o	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_1o	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1o	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1p	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_1p	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1p	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1p	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1p	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1p	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_1p	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1p	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1q	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_1q	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1q	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1q	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1q	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1q	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_1q	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1q	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1r	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_1r	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1r	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1r	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1r	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1r	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_1r	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1r	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1s	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_1s	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1s	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1s	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1s	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1s	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_1s	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1s	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1t	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_1t	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1t	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1t	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1t	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1t	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_1t	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1t	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1u	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_1u	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1u	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1u	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1u	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_1u	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_1u	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_1u	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2a	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2a	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2a	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2a	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2a	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2a	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2a	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2a	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2b	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2b	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2b	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2b	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2b	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2b	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2b	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2b	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2c	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2c	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2c	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2c	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2c	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2c	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2c	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2c	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2d	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2d	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2d	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2d	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2d	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2d	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2d	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2d	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2e	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2e	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2e	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2e	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2e	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2e	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2e	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2e	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2f	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2f	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2f	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2f	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2f	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2f	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2f	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2f	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2g	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2g	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2g	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2g	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2g	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2g	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2g	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2g	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2h	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2h	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2h	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2h	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2h	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2h	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2h	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2h	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2i	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2i	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2i	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2i	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2i	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2i	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2i	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2i	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2j	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2j	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2j	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2j	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2j	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2j	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2j	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2j	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2k	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2k	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2k	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2k	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2k	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2k	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2k	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2k	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2l	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2l	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2l	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2l	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2l	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2l	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2l	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2l	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2m	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2m	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2m	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2m	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2m	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2m	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2m	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2m	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2n	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2n	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2n	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2n	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2n	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2n	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2n	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2n	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2o	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2o	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2o	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2o	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2o	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2o	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2o	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2o	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2p	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2p	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2p	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2p	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2p	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2p	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2p	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2p	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2q	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2q	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2q	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2q	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2q	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2q	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2q	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2q	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2r	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2r	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2r	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2r	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2r	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2r	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2r	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2r	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2s	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2s	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2s	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2s	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2s	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2s	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2s	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2s	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2t	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2t	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2t	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2t	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2t	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2t	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2t	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2t	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2u	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_0_2u	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2u	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2u	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2u	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_0_2u	1.2	tls12	# observed ok, longest 2.2 min
+srv-auth	openssl:OpenSSL_1_0_2u	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_0_2u	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_0a	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_0a	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_0a	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_0a	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_0a	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_0a	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_0a	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_0a	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_0b	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_0b	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_0b	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_0b	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_0b	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_0b	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_0b	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_0b	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_0c	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_0c	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_0c	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_0c	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_0c	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_0c	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_0c	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_0c	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_0d	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_0d	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_0d	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_0d	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_0d	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_0d	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_0d	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_0d	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_0e	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_0e	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_0e	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_0e	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_0e	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_0e	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_0e	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_0e	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_0f	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_0f	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_0f	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_0f	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_0f	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_0f	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_0f	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_0f	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_0g	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_0g	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_0g	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_0g	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_0g	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_0g	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_0g	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_0g	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_0h	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_0h	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_0h	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_0h	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_0h	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_0h	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_0h	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_0h	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_0i	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_0i	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_0i	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_0i	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_0i	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_0i	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_0i	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_0i	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_0j	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_0j	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_0j	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_0j	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_0j	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_0j	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_0j	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_0j	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_0k	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_0k	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_0k	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_0k	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_0k	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_0k	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_0k	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_0k	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_0l	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_0l	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_0l	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_0l	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_0l	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_0l	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_0l	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_0l	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1a	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_1a	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1a	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1a	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1a	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1a	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_1a	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1a	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1a	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	openssl:OpenSSL_1_1_1a	1.3	tls13	# observed ok, longest 1.3 min
+client	openssl:OpenSSL_1_1_1a	1.3	tls13	# observed ok, longest 3.0 min
+server	openssl:OpenSSL_1_1_1b	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_1b	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1b	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1b	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1b	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1b	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_1b	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1b	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1b	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	openssl:OpenSSL_1_1_1b	1.3	tls13	# observed ok, longest 1.5 min
+client	openssl:OpenSSL_1_1_1b	1.3	tls13	# observed ok, longest 3.1 min
+server	openssl:OpenSSL_1_1_1c	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_1c	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1c	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1c	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1c	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1c	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_1c	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1c	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1c	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	openssl:OpenSSL_1_1_1c	1.3	tls13	# observed ok, longest 1.5 min
+client	openssl:OpenSSL_1_1_1c	1.3	tls13	# observed ok, longest 3.2 min
+server	openssl:OpenSSL_1_1_1d	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_1d	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1d	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1d	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1d	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1d	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_1d	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1d	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1d	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	openssl:OpenSSL_1_1_1d	1.3	tls13	# observed ok, longest 1.4 min
+client	openssl:OpenSSL_1_1_1d	1.3	tls13	# observed ok, longest 3.3 min
+server	openssl:OpenSSL_1_1_1e	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_1e	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1e	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1e	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1e	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1e	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_1e	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1e	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1e	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	openssl:OpenSSL_1_1_1e	1.3	tls13	# observed ok, longest 1.4 min
+client	openssl:OpenSSL_1_1_1e	1.3	tls13	# observed ok, longest 3.3 min
+server	openssl:OpenSSL_1_1_1f	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_1f	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1f	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1f	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1f	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1f	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_1f	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1f	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1f	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	openssl:OpenSSL_1_1_1f	1.3	tls13	# observed ok, longest 1.4 min
+client	openssl:OpenSSL_1_1_1f	1.3	tls13	# observed ok, longest 3.4 min
+server	openssl:OpenSSL_1_1_1g	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_1g	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1g	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1g	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1g	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1g	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_1g	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1g	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1g	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	openssl:OpenSSL_1_1_1g	1.3	tls13	# observed ok, longest 1.6 min
+client	openssl:OpenSSL_1_1_1g	1.3	tls13	# observed ok, longest 3.5 min
+server	openssl:OpenSSL_1_1_1h	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_1h	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1h	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1h	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1h	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1h	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_1h	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1h	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1h	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	openssl:OpenSSL_1_1_1h	1.3	tls13	# observed ok, longest 1.7 min
+client	openssl:OpenSSL_1_1_1h	1.3	tls13	# observed ok, longest 3.6 min
+server	openssl:OpenSSL_1_1_1i	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_1i	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1i	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1i	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1i	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1i	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_1i	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1i	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1i	1.3	tls13	# observed ok, longest 0.5 min
+srv-auth	openssl:OpenSSL_1_1_1i	1.3	tls13	# observed ok, longest 1.6 min
+client	openssl:OpenSSL_1_1_1i	1.3	tls13	# observed ok, longest 3.6 min
+server	openssl:OpenSSL_1_1_1j	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_1j	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1j	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1j	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1j	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1j	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_1j	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1j	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1j	1.3	tls13	# observed ok, longest 0.5 min
+srv-auth	openssl:OpenSSL_1_1_1j	1.3	tls13	# observed ok, longest 1.6 min
+client	openssl:OpenSSL_1_1_1j	1.3	tls13	# observed ok, longest 3.7 min
+server	openssl:OpenSSL_1_1_1k	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_1k	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1k	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1k	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1k	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1k	1.2	tls12	# observed ok, longest 2.7 min
+srv-auth	openssl:OpenSSL_1_1_1k	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1k	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1k	1.3	tls13	# observed ok, longest 0.6 min
+srv-auth	openssl:OpenSSL_1_1_1k	1.3	tls13	# observed ok, longest 1.6 min
+client	openssl:OpenSSL_1_1_1k	1.3	tls13	# observed ok, longest 5.0 min
+server	openssl:OpenSSL_1_1_1l	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_1l	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1l	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1l	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1l	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1l	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_1l	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1l	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1l	1.3	tls13	# observed ok, longest 0.5 min
+srv-auth	openssl:OpenSSL_1_1_1l	1.3	tls13	# observed ok, longest 1.7 min
+client	openssl:OpenSSL_1_1_1l	1.3	tls13	# observed ok, longest 3.5 min
+server	openssl:OpenSSL_1_1_1m	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_1m	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1m	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1m	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1m	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1m	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_1m	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1m	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1m	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	openssl:OpenSSL_1_1_1m	1.3	tls13	# observed ok, longest 1.7 min
+client	openssl:OpenSSL_1_1_1m	1.3	tls13	# observed ok, longest 3.4 min
+server	openssl:OpenSSL_1_1_1n	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_1n	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1n	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1n	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1n	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1n	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:OpenSSL_1_1_1n	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:OpenSSL_1_1_1n	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:OpenSSL_1_1_1n	1.3	tls13	# observed ok, longest 0.5 min
+srv-auth	openssl:OpenSSL_1_1_1n	1.3	tls13	# observed ok, longest 1.9 min
+client	openssl:OpenSSL_1_1_1n	1.3	tls13	# observed ok, longest 3.1 min
+server	openssl:openssl-3.0.0	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:openssl-3.0.0	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:openssl-3.0.0	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:openssl-3.0.0	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:openssl-3.0.0	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:openssl-3.0.0	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:openssl-3.0.0	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:openssl-3.0.0	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:openssl-3.0.0	1.3	tls13	# observed ok, longest 0.6 min
+srv-auth	openssl:openssl-3.0.0	1.3	tls13	# observed ok, longest 1.7 min
+client	openssl:openssl-3.0.0	1.3	tls13	# observed ok, longest 2.8 min
+server	openssl:openssl-3.0.1	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:openssl-3.0.1	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:openssl-3.0.1	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:openssl-3.0.1	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:openssl-3.0.1	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:openssl-3.0.1	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:openssl-3.0.1	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:openssl-3.0.1	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:openssl-3.0.1	1.3	tls13	# observed ok, longest 0.5 min
+srv-auth	openssl:openssl-3.0.1	1.3	tls13	# observed ok, longest 1.4 min
+client	openssl:openssl-3.0.1	1.3	tls13	# observed ok, longest 2.6 min
+server	openssl:openssl-3.0.2	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	openssl:openssl-3.0.2	1.0	tls10	# guess: similar runs of this stack were fine
+server	openssl:openssl-3.0.2	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	openssl:openssl-3.0.2	1.0	tls10	# guess: similar runs of this stack were fine
+client	openssl:openssl-3.0.2	1.0	freak	# guess: similar runs of this stack were fine
+server	openssl:openssl-3.0.2	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	openssl:openssl-3.0.2	1.2	tls12	# guess: similar runs of this stack were fine
+client	openssl:openssl-3.0.2	1.2	tls12	# guess: similar runs of this stack were fine
+server	openssl:openssl-3.0.2	1.3	tls13	# observed ok, longest 1.1 min
+srv-auth	openssl:openssl-3.0.2	1.3	tls13	# observed ok, longest 1.2 min
+
+# curl+OpenSSL (client only)
+client	curl-openssl:OpenSSL_1_1_0a	1.0	tls10	# observed ok, longest 3.1 min
+client	curl-openssl:OpenSSL_1_1_0a	1.0	freak	# observed ok, longest 0.3 min
+client	curl-openssl:OpenSSL_1_1_0a	1.2	tls12	# observed ok, longest 3.1 min
+client	curl-openssl:OpenSSL_1_1_0b	1.0	tls10	# observed ok, longest 3.0 min
+client	curl-openssl:OpenSSL_1_1_0b	1.0	freak	# observed ok, longest 0.3 min
+client	curl-openssl:OpenSSL_1_1_0b	1.2	tls12	# observed ok, longest 3.0 min
+client	curl-openssl:OpenSSL_1_1_0c	1.0	tls10	# guess: similar runs of this stack were fine
+client	curl-openssl:OpenSSL_1_1_0c	1.0	freak	# observed ok, longest 0.3 min
+client	curl-openssl:OpenSSL_1_1_0c	1.2	tls12	# observed ok, longest 2.9 min
+client	curl-openssl:OpenSSL_1_1_0d	1.0	tls10	# observed ok, longest 2.9 min
+client	curl-openssl:OpenSSL_1_1_0d	1.0	freak	# observed ok, longest 0.3 min
+client	curl-openssl:OpenSSL_1_1_0d	1.2	tls12	# observed ok, longest 2.9 min
+client	curl-openssl:OpenSSL_1_1_0e	1.0	tls10	# observed ok, longest 2.9 min
+client	curl-openssl:OpenSSL_1_1_0e	1.0	freak	# observed ok, longest 0.3 min
+client	curl-openssl:OpenSSL_1_1_0e	1.2	tls12	# observed ok, longest 2.9 min
+client	curl-openssl:OpenSSL_1_1_0f	1.0	tls10	# observed ok, longest 0.8 min
+client	curl-openssl:OpenSSL_1_1_0f	1.0	freak	# observed ok, longest 0.3 min
+client	curl-openssl:OpenSSL_1_1_0f	1.2	tls12	# observed ok, longest 3.0 min
+client	curl-openssl:OpenSSL_1_1_0g	1.0	tls10	# observed ok, longest 0.8 min
+client	curl-openssl:OpenSSL_1_1_0g	1.0	freak	# observed ok, longest 0.3 min
+client	curl-openssl:OpenSSL_1_1_0g	1.2	tls12	# observed ok, longest 3.0 min
+client	curl-openssl:OpenSSL_1_1_0h	1.0	tls10	# observed ok, longest 3.0 min
+client	curl-openssl:OpenSSL_1_1_0h	1.0	freak	# observed ok, longest 0.3 min
+client	curl-openssl:OpenSSL_1_1_0h	1.2	tls12	# observed ok, longest 3.1 min
+client	curl-openssl:OpenSSL_1_1_0i	1.0	tls10	# observed ok, longest 3.1 min
+client	curl-openssl:OpenSSL_1_1_0i	1.0	freak	# observed ok, longest 0.3 min
+client	curl-openssl:OpenSSL_1_1_0i	1.2	tls12	# observed ok, longest 3.1 min
+client	curl-openssl:OpenSSL_1_1_0j	1.0	tls10	# observed ok, longest 3.1 min
+client	curl-openssl:OpenSSL_1_1_0j	1.0	freak	# observed ok, longest 0.3 min
+client	curl-openssl:OpenSSL_1_1_0j	1.2	tls12	# observed ok, longest 3.1 min
+client	curl-openssl:OpenSSL_1_1_0k	1.0	tls10	# observed ok, longest 3.2 min
+client	curl-openssl:OpenSSL_1_1_0k	1.0	freak	# observed ok, longest 0.3 min
+client	curl-openssl:OpenSSL_1_1_0k	1.2	tls12	# observed ok, longest 3.1 min
+client	curl-openssl:OpenSSL_1_1_0l	1.0	tls10	# observed ok, longest 3.1 min
+client	curl-openssl:OpenSSL_1_1_0l	1.0	freak	# observed ok, longest 0.3 min
+client	curl-openssl:OpenSSL_1_1_0l	1.2	tls12	# observed ok, longest 3.1 min
+client	curl-openssl:OpenSSL_1_1_1a	1.0	tls10	# observed ok, longest 3.0 min
+client	curl-openssl:OpenSSL_1_1_1a	1.0	freak	# observed ok, longest 0.3 min
+client	curl-openssl:OpenSSL_1_1_1a	1.2	tls12	# observed ok, longest 3.0 min
+client	curl-openssl:OpenSSL_1_1_1a	1.3	tls13	# observed ok, longest 7.3 min
+client	curl-openssl:OpenSSL_1_1_1b	1.0	tls10	# observed ok, longest 3.0 min
+client	curl-openssl:OpenSSL_1_1_1b	1.0	freak	# observed ok, longest 0.3 min
+client	curl-openssl:OpenSSL_1_1_1b	1.2	tls12	# observed ok, longest 3.0 min
+client	curl-openssl:OpenSSL_1_1_1b	1.3	tls13	# observed ok, longest 5.4 min
+client	curl-openssl:OpenSSL_1_1_1c	1.0	tls10	# observed ok, longest 0.7 min
+client	curl-openssl:OpenSSL_1_1_1c	1.0	freak	# observed ok, longest 0.3 min
+client	curl-openssl:OpenSSL_1_1_1c	1.2	tls12	# observed ok, longest 3.0 min
+client	curl-openssl:OpenSSL_1_1_1c	1.3	tls13	# observed ok, longest 7.4 min
+client	curl-openssl:OpenSSL_1_1_1d	1.0	tls10	# observed ok, longest 3.0 min
+client	curl-openssl:OpenSSL_1_1_1d	1.0	freak	# observed ok, longest 0.3 min
+client	curl-openssl:OpenSSL_1_1_1d	1.2	tls12	# observed ok, longest 3.0 min
+client	curl-openssl:OpenSSL_1_1_1d	1.3	tls13	# observed ok, longest 5.2 min
+client	curl-openssl:OpenSSL_1_1_1e	1.0	tls10	# observed ok, longest 0.8 min
+client	curl-openssl:OpenSSL_1_1_1e	1.0	freak	# observed ok, longest 0.3 min
+client	curl-openssl:OpenSSL_1_1_1e	1.2	tls12	# observed ok, longest 3.0 min
+client	curl-openssl:OpenSSL_1_1_1e	1.3	tls13	# observed ok, longest 5.0 min
+client	curl-openssl:OpenSSL_1_1_1f	1.0	tls10	# observed ok, longest 3.0 min
+client	curl-openssl:OpenSSL_1_1_1f	1.0	freak	# observed ok, longest 0.3 min
+client	curl-openssl:OpenSSL_1_1_1f	1.2	tls12	# observed ok, longest 3.0 min
+client	curl-openssl:OpenSSL_1_1_1f	1.3	tls13	# observed ok, longest 5.1 min
+client	curl-openssl:OpenSSL_1_1_1g	1.0	tls10	# observed ok, longest 3.0 min
+client	curl-openssl:OpenSSL_1_1_1g	1.0	freak	# observed ok, longest 0.4 min
+client	curl-openssl:OpenSSL_1_1_1g	1.2	tls12	# observed ok, longest 3.0 min
+client	curl-openssl:OpenSSL_1_1_1g	1.3	tls13	# observed ok, longest 7.4 min
+client	curl-openssl:OpenSSL_1_1_1h	1.0	tls10	# observed ok, longest 3.0 min
+client	curl-openssl:OpenSSL_1_1_1h	1.0	freak	# observed ok, longest 0.3 min
+client	curl-openssl:OpenSSL_1_1_1h	1.2	tls12	# observed ok, longest 3.1 min
+client	curl-openssl:OpenSSL_1_1_1h	1.3	tls13	# observed ok, longest 7.4 min
+client	curl-openssl:OpenSSL_1_1_1i	1.0	tls10	# observed ok, longest 3.0 min
+client	curl-openssl:OpenSSL_1_1_1i	1.0	freak	# observed ok, longest 0.3 min
+client	curl-openssl:OpenSSL_1_1_1i	1.2	tls12	# observed ok, longest 3.0 min
+client	curl-openssl:OpenSSL_1_1_1i	1.3	tls13	# observed ok, longest 7.4 min
+client	curl-openssl:OpenSSL_1_1_1j	1.0	tls10	# observed ok, longest 2.8 min
+client	curl-openssl:OpenSSL_1_1_1j	1.0	freak	# observed ok, longest 0.3 min
+client	curl-openssl:OpenSSL_1_1_1j	1.2	tls12	# observed ok, longest 2.8 min
+client	curl-openssl:OpenSSL_1_1_1j	1.3	tls13	# observed ok, longest 7.4 min
+client	curl-openssl:OpenSSL_1_1_1k	1.0	tls10	# observed ok, longest 2.7 min
+client	curl-openssl:OpenSSL_1_1_1k	1.0	freak	# observed ok, longest 0.3 min
+client	curl-openssl:OpenSSL_1_1_1k	1.2	tls12	# observed ok, longest 2.7 min
+client	curl-openssl:OpenSSL_1_1_1l	1.0	tls10	# observed ok, longest 3.0 min
+client	curl-openssl:OpenSSL_1_1_1l	1.0	freak	# observed ok, longest 0.3 min
+client	curl-openssl:OpenSSL_1_1_1l	1.2	tls12	# observed ok, longest 3.0 min
+client	curl-openssl:OpenSSL_1_1_1l	1.3	tls13	# observed ok, longest 5.0 min
+client	curl-openssl:OpenSSL_1_1_1m	1.0	tls10	# observed ok, longest 2.9 min
+client	curl-openssl:OpenSSL_1_1_1m	1.0	freak	# observed ok, longest 0.3 min
+client	curl-openssl:OpenSSL_1_1_1m	1.2	tls12	# observed ok, longest 3.0 min
+client	curl-openssl:OpenSSL_1_1_1m	1.3	tls13	# observed ok, longest 5.1 min
+client	curl-openssl:OpenSSL_1_1_1n	1.0	tls10	# observed ok, longest 2.7 min
+client	curl-openssl:OpenSSL_1_1_1n	1.0	freak	# observed ok, longest 0.3 min
+client	curl-openssl:OpenSSL_1_1_1n	1.2	tls12	# observed ok, longest 2.7 min
+client	curl-openssl:OpenSSL_1_1_1n	1.3	tls13	# observed ok, longest 5.2 min
+
+# GnuTLS and curl+GnuTLS
+server	gnutls:3.6.16	1.0	tls10	# observed ok, longest 1.6 min
+srv-auth	gnutls:3.6.16	1.0	tls10	# observed ok, longest 3.4 min
+server	gnutls:3.6.16	1.0	bb-oracle	# observed ok, longest 7.9 min
+client	gnutls:3.6.16	1.0	tls10	# observed ok, longest 1.6 min
+client	gnutls:3.6.16	1.0	freak	# observed ok, longest 0.3 min
+server	gnutls:3.6.16	1.2	tls12	# observed ok, longest 1.5 min
+srv-auth	gnutls:3.6.16	1.2	tls12	# observed ok, longest 3.4 min
+client	gnutls:3.6.16	1.2	tls12	# observed ok, longest 1.6 min
+server	gnutls:3.6.16	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	gnutls:3.6.16	1.3	tls13	# observed ok, longest 1.8 min
+client	gnutls:3.6.16	1.3	tls13	# observed ok, longest 3.5 min
+client	curl-gnutls:3.6.16	1.0	tls10	# observed ok, longest 0.6 min
+client	curl-gnutls:3.6.16	1.0	freak	# observed ok, longest 0.1 min
+client	curl-gnutls:3.6.16	1.2	tls12	# observed ok, longest 2.9 min
+client	curl-gnutls:3.6.16	1.3	tls13	# observed ok, longest 5.7 min
+server	gnutls:3.7.0	1.0	tls10	# observed ok, longest 1.6 min
+srv-auth	gnutls:3.7.0	1.0	tls10	# observed ok, longest 3.3 min
+server	gnutls:3.7.0	1.0	bb-oracle	# observed ok, longest 7.2 min
+client	gnutls:3.7.0	1.0	tls10	# observed ok, longest 1.6 min
+client	gnutls:3.7.0	1.0	freak	# observed ok, longest 0.2 min
+server	gnutls:3.7.0	1.2	tls12	# observed ok, longest 1.5 min
+srv-auth	gnutls:3.7.0	1.2	tls12	# observed ok, longest 3.3 min
+client	gnutls:3.7.0	1.2	tls12	# observed ok, longest 1.6 min
+server	gnutls:3.7.0	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	gnutls:3.7.0	1.3	tls13	# observed ok, longest 1.9 min
+client	curl-gnutls:3.7.0	1.0	tls10	# observed ok, longest 0.6 min
+client	curl-gnutls:3.7.0	1.0	freak	# observed ok, longest 0.1 min
+client	curl-gnutls:3.7.0	1.2	tls12	# observed ok, longest 3.0 min
+client	curl-gnutls:3.7.0	1.3	tls13	# observed ok, longest 5.4 min
+server	gnutls:3.7.1	1.0	tls10	# observed ok, longest 1.5 min
+srv-auth	gnutls:3.7.1	1.0	tls10	# observed ok, longest 3.3 min
+server	gnutls:3.7.1	1.0	bb-oracle	# observed ok, longest 8.0 min
+client	gnutls:3.7.1	1.0	tls10	# observed ok, longest 1.6 min
+client	gnutls:3.7.1	1.0	freak	# observed ok, longest 0.2 min
+server	gnutls:3.7.1	1.2	tls12	# observed ok, longest 1.5 min
+srv-auth	gnutls:3.7.1	1.2	tls12	# observed ok, longest 3.3 min
+client	gnutls:3.7.1	1.2	tls12	# observed ok, longest 1.6 min
+server	gnutls:3.7.1	1.3	tls13	# observed ok, longest 0.5 min
+srv-auth	gnutls:3.7.1	1.3	tls13	# observed ok, longest 1.7 min
+client	gnutls:3.7.1	1.3	tls13	# observed ok, longest 4.0 min
+client	curl-gnutls:3.7.1	1.0	tls10	# observed ok, longest 0.5 min
+client	curl-gnutls:3.7.1	1.0	freak	# observed ok, longest 0.1 min
+client	curl-gnutls:3.7.1	1.2	tls12	# observed ok, longest 2.9 min
+client	curl-gnutls:3.7.1	1.3	tls13	# observed ok, longest 5.4 min
+server	gnutls:3.7.2	1.0	tls10	# observed ok, longest 1.5 min
+srv-auth	gnutls:3.7.2	1.0	tls10	# observed ok, longest 3.3 min
+server	gnutls:3.7.2	1.0	bb-oracle	# observed ok, longest 6.8 min
+client	gnutls:3.7.2	1.0	tls10	# observed ok, longest 1.6 min
+client	gnutls:3.7.2	1.0	freak	# observed ok, longest 0.2 min
+server	gnutls:3.7.2	1.2	tls12	# observed ok, longest 1.5 min
+srv-auth	gnutls:3.7.2	1.2	tls12	# observed ok, longest 3.4 min
+client	gnutls:3.7.2	1.2	tls12	# observed ok, longest 1.6 min
+server	gnutls:3.7.2	1.3	tls13	# observed ok, longest 0.7 min
+srv-auth	gnutls:3.7.2	1.3	tls13	# observed ok, longest 1.6 min
+client	gnutls:3.7.2	1.3	tls13	# observed ok, longest 3.9 min
+client	curl-gnutls:3.7.2	1.0	tls10	# observed ok, longest 0.5 min
+client	curl-gnutls:3.7.2	1.0	freak	# observed ok, longest 0.1 min
+client	curl-gnutls:3.7.2	1.2	tls12	# observed ok, longest 3.4 min
+client	curl-gnutls:3.7.2	1.3	tls13	# observed ok, longest 5.8 min
+
+# mbedTLS (1.3.10-1.4: TLS 1.0 only; 2.0.0-3.0.0p1: TLS 1.0 and 1.2)
+server	mbedtls:mbedtls-1.3.10	1.0	tls10	# observed ok, longest 5.1 min
+server	mbedtls:mbedtls-1.3.10	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-1.3.10	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-1.3.10	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-1.3.11	1.0	tls10	# observed ok, longest 5.1 min
+server	mbedtls:mbedtls-1.3.11	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-1.3.11	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-1.3.11	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-1.3.12	1.0	tls10	# observed ok, longest 5.1 min
+server	mbedtls:mbedtls-1.3.12	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-1.3.12	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-1.3.12	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-1.3.13	1.0	tls10	# observed ok, longest 5.1 min
+server	mbedtls:mbedtls-1.3.13	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-1.3.13	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-1.3.13	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-1.3.14	1.0	tls10	# observed ok, longest 5.1 min
+server	mbedtls:mbedtls-1.3.14	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-1.3.14	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-1.3.14	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-1.3.15	1.0	tls10	# observed ok, longest 0.8 min
+server	mbedtls:mbedtls-1.3.15	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-1.3.15	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-1.3.15	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-1.3.16	1.0	tls10	# observed ok, longest 5.1 min
+server	mbedtls:mbedtls-1.3.16	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-1.3.16	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-1.3.16	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-1.3.17	1.0	tls10	# observed ok, longest 5.1 min
+server	mbedtls:mbedtls-1.3.17	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-1.3.17	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-1.3.17	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-1.3.18	1.0	tls10	# observed ok, longest 0.8 min
+server	mbedtls:mbedtls-1.3.18	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-1.3.18	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-1.3.18	1.0	freak	# observed ok, longest 0.2 min
+server	mbedtls:mbedtls-1.3.19	1.0	tls10	# observed ok, longest 5.1 min
+server	mbedtls:mbedtls-1.3.19	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-1.3.19	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-1.3.19	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-1.3.19-rc1	1.0	tls10	# observed ok, longest 5.1 min
+server	mbedtls:mbedtls-1.3.19-rc1	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-1.3.19-rc1	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-1.3.19-rc1	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-1.3.20	1.0	tls10	# observed ok, longest 5.1 min
+server	mbedtls:mbedtls-1.3.20	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-1.3.20	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-1.3.20	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-1.3.21	1.0	tls10	# observed ok, longest 5.1 min
+server	mbedtls:mbedtls-1.3.21	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-1.3.21	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-1.3.21	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-1.3.21-rc1	1.0	tls10	# observed ok, longest 5.1 min
+server	mbedtls:mbedtls-1.3.21-rc1	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-1.3.21-rc1	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-1.3.21-rc1	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-1.3.22	1.0	tls10	# observed ok, longest 5.1 min
+server	mbedtls:mbedtls-1.3.22	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-1.3.22	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-1.3.22	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-1.3.22-rc1	1.0	tls10	# observed ok, longest 5.1 min
+server	mbedtls:mbedtls-1.3.22-rc1	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-1.3.22-rc1	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-1.3.22-rc1	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-1.4-dtls-preview	1.0	tls10	# observed ok, longest 1.6 min
+server	mbedtls:mbedtls-1.4-dtls-preview	1.0	bb-oracle	# observed ok, longest 0.5 min
+server	mbedtls:mbedtls-2.0.0	1.0	tls10	# observed ok, longest 1.6 min
+server	mbedtls:mbedtls-2.0.0	1.0	bb-oracle	# observed ok, longest 0.5 min
+server	mbedtls:mbedtls-2.0.0	1.2	tls12	# observed ok, longest 1.5 min
+server	mbedtls:mbedtls-2.1.0	1.0	tls10	# observed ok, longest 1.5 min
+server	mbedtls:mbedtls-2.1.0	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-2.1.0	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-2.1.0	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-2.1.0	1.2	tls12	# observed ok, longest 1.5 min
+client	mbedtls:mbedtls-2.1.0	1.2	tls12	# observed ok, longest 0.8 min
+server	mbedtls:mbedtls-2.1.1	1.0	tls10	# observed ok, longest 1.6 min
+server	mbedtls:mbedtls-2.1.1	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-2.1.1	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-2.1.1	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-2.1.1	1.2	tls12	# observed ok, longest 1.5 min
+client	mbedtls:mbedtls-2.1.1	1.2	tls12	# observed ok, longest 0.8 min
+server	mbedtls:mbedtls-2.1.2	1.0	tls10	# observed ok, longest 1.5 min
+server	mbedtls:mbedtls-2.1.2	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-2.1.2	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-2.1.2	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-2.1.2	1.2	tls12	# observed ok, longest 1.6 min
+client	mbedtls:mbedtls-2.1.2	1.2	tls12	# observed ok, longest 0.8 min
+server	mbedtls:mbedtls-2.1.3	1.0	tls10	# observed ok, longest 1.5 min
+server	mbedtls:mbedtls-2.1.3	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-2.1.3	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-2.1.3	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-2.1.3	1.2	tls12	# observed ok, longest 1.5 min
+client	mbedtls:mbedtls-2.1.3	1.2	tls12	# observed ok, longest 0.8 min
+server	mbedtls:mbedtls-2.1.4	1.0	tls10	# observed ok, longest 0.5 min
+server	mbedtls:mbedtls-2.1.4	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-2.1.4	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-2.1.4	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-2.1.4	1.2	tls12	# observed ok, longest 1.6 min
+client	mbedtls:mbedtls-2.1.4	1.2	tls12	# observed ok, longest 0.8 min
+server	mbedtls:mbedtls-2.1.5	1.0	tls10	# observed ok, longest 0.6 min
+server	mbedtls:mbedtls-2.1.5	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-2.1.5	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-2.1.5	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-2.1.5	1.2	tls12	# observed ok, longest 1.5 min
+client	mbedtls:mbedtls-2.1.5	1.2	tls12	# observed ok, longest 0.8 min
+server	mbedtls:mbedtls-2.1.6	1.0	tls10	# observed ok, longest 1.5 min
+server	mbedtls:mbedtls-2.1.6	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-2.1.6	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-2.1.6	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-2.1.6	1.2	tls12	# observed ok, longest 1.5 min
+client	mbedtls:mbedtls-2.1.6	1.2	tls12	# observed ok, longest 0.8 min
+server	mbedtls:mbedtls-2.1.7	1.0	tls10	# observed ok, longest 1.5 min
+server	mbedtls:mbedtls-2.1.7	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-2.1.7	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-2.1.7	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-2.1.7	1.2	tls12	# observed ok, longest 1.6 min
+client	mbedtls:mbedtls-2.1.7	1.2	tls12	# observed ok, longest 0.8 min
+server	mbedtls:mbedtls-2.1.7-rc1	1.0	tls10	# observed ok, longest 1.5 min
+server	mbedtls:mbedtls-2.1.7-rc1	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-2.1.7-rc1	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-2.1.7-rc1	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-2.1.7-rc1	1.2	tls12	# observed ok, longest 1.5 min
+client	mbedtls:mbedtls-2.1.7-rc1	1.2	tls12	# observed ok, longest 0.8 min
+server	mbedtls:mbedtls-2.1.8	1.0	tls10	# observed ok, longest 0.5 min
+server	mbedtls:mbedtls-2.1.8	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-2.1.8	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-2.1.8	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-2.1.8	1.2	tls12	# observed ok, longest 1.6 min
+client	mbedtls:mbedtls-2.1.8	1.2	tls12	# observed ok, longest 0.8 min
+server	mbedtls:mbedtls-2.1.9	1.0	tls10	# observed ok, longest 0.5 min
+server	mbedtls:mbedtls-2.1.9	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-2.1.9	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-2.1.9	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-2.1.9	1.2	tls12	# observed ok, longest 1.6 min
+client	mbedtls:mbedtls-2.1.9	1.2	tls12	# observed ok, longest 0.8 min
+server	mbedtls:mbedtls-2.1.9-rc1	1.0	tls10	# observed ok, longest 1.6 min
+server	mbedtls:mbedtls-2.1.9-rc1	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-2.1.9-rc1	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-2.1.9-rc1	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-2.1.9-rc1	1.2	tls12	# observed ok, longest 1.5 min
+client	mbedtls:mbedtls-2.1.9-rc1	1.2	tls12	# observed ok, longest 0.8 min
+server	mbedtls:mbedtls-2.1.10	1.0	tls10	# observed ok, longest 1.5 min
+server	mbedtls:mbedtls-2.1.10	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-2.1.10	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-2.1.10	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-2.1.10	1.2	tls12	# observed ok, longest 1.6 min
+client	mbedtls:mbedtls-2.1.10	1.2	tls12	# observed ok, longest 0.8 min
+server	mbedtls:mbedtls-2.1.10-rc1	1.0	tls10	# observed ok, longest 1.6 min
+server	mbedtls:mbedtls-2.1.10-rc1	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-2.1.10-rc1	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-2.1.10-rc1	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-2.1.10-rc1	1.2	tls12	# observed ok, longest 1.6 min
+client	mbedtls:mbedtls-2.1.10-rc1	1.2	tls12	# observed ok, longest 0.8 min
+server	mbedtls:mbedtls-2.1.11	1.0	tls10	# observed ok, longest 1.5 min
+server	mbedtls:mbedtls-2.1.11	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-2.1.11	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-2.1.11	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-2.1.11	1.2	tls12	# observed ok, longest 1.5 min
+client	mbedtls:mbedtls-2.1.11	1.2	tls12	# observed ok, longest 0.8 min
+server	mbedtls:mbedtls-2.1.11-rc1	1.0	tls10	# observed ok, longest 0.5 min
+server	mbedtls:mbedtls-2.1.11-rc1	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-2.1.11-rc1	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-2.1.11-rc1	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-2.1.11-rc1	1.2	tls12	# observed ok, longest 1.5 min
+client	mbedtls:mbedtls-2.1.11-rc1	1.2	tls12	# observed ok, longest 0.8 min
+server	mbedtls:mbedtls-2.1.12	1.0	tls10	# observed ok, longest 0.6 min
+server	mbedtls:mbedtls-2.1.12	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-2.1.12	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-2.1.12	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-2.1.12	1.2	tls12	# observed ok, longest 1.6 min
+client	mbedtls:mbedtls-2.1.12	1.2	tls12	# observed ok, longest 0.8 min
+server	mbedtls:mbedtls-2.1.13	1.0	tls10	# observed ok, longest 1.6 min
+server	mbedtls:mbedtls-2.1.13	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-2.1.13	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-2.1.13	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-2.1.13	1.2	tls12	# observed ok, longest 1.5 min
+client	mbedtls:mbedtls-2.1.13	1.2	tls12	# observed ok, longest 0.8 min
+server	mbedtls:mbedtls-2.1.14	1.0	tls10	# observed ok, longest 1.5 min
+server	mbedtls:mbedtls-2.1.14	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-2.1.14	1.0	tls10	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.1.14	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-2.1.14	1.2	tls12	# observed ok, longest 1.6 min
+client	mbedtls:mbedtls-2.1.14	1.2	tls12	# observed ok, longest 0.8 min
+server	mbedtls:mbedtls-2.1.15	1.0	tls10	# observed ok, longest 0.6 min
+server	mbedtls:mbedtls-2.1.15	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-2.1.15	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-2.1.15	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-2.1.15	1.2	tls12	# observed ok, longest 1.6 min
+client	mbedtls:mbedtls-2.1.15	1.2	tls12	# observed ok, longest 0.8 min
+server	mbedtls:mbedtls-2.1.16	1.0	tls10	# observed ok, longest 1.6 min
+server	mbedtls:mbedtls-2.1.16	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-2.1.16	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-2.1.16	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-2.1.16	1.2	tls12	# observed ok, longest 1.6 min
+client	mbedtls:mbedtls-2.1.16	1.2	tls12	# observed ok, longest 0.8 min
+server	mbedtls:mbedtls-2.1.17	1.0	tls10	# observed ok, longest 0.5 min
+server	mbedtls:mbedtls-2.1.17	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-2.1.17	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-2.1.17	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-2.1.17	1.2	tls12	# observed ok, longest 1.6 min
+client	mbedtls:mbedtls-2.1.17	1.2	tls12	# observed ok, longest 0.8 min
+server	mbedtls:mbedtls-2.1.18	1.0	tls10	# observed ok, longest 1.6 min
+server	mbedtls:mbedtls-2.1.18	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-2.1.18	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-2.1.18	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-2.1.18	1.2	tls12	# observed ok, longest 1.5 min
+client	mbedtls:mbedtls-2.1.18	1.2	tls12	# observed ok, longest 0.8 min
+server	mbedtls:mbedtls-2.2.0	1.0	tls10	# observed ok, longest 1.6 min
+server	mbedtls:mbedtls-2.2.0	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-2.2.0	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-2.2.0	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-2.2.0	1.2	tls12	# observed ok, longest 1.6 min
+client	mbedtls:mbedtls-2.2.0	1.2	tls12	# observed ok, longest 0.8 min
+server	mbedtls:mbedtls-2.2.1	1.0	tls10	# observed ok, longest 1.5 min
+server	mbedtls:mbedtls-2.2.1	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-2.2.1	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-2.2.1	1.0	freak	# observed ok, longest 0.2 min
+server	mbedtls:mbedtls-2.2.1	1.2	tls12	# observed ok, longest 1.5 min
+client	mbedtls:mbedtls-2.2.1	1.2	tls12	# observed ok, longest 0.8 min
+server	mbedtls:mbedtls-2.3.0	1.0	tls10	# guess: similar runs of this stack were fine
+server	mbedtls:mbedtls-2.3.0	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-2.3.0	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-2.3.0	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-2.3.0	1.2	tls12	# observed ok, longest 1.6 min
+client	mbedtls:mbedtls-2.3.0	1.2	tls12	# observed ok, longest 0.8 min
+server	mbedtls:mbedtls-2.4.0	1.0	tls10	# observed ok, longest 0.6 min
+server	mbedtls:mbedtls-2.4.0	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-2.4.0	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-2.4.0	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-2.4.0	1.2	tls12	# observed ok, longest 1.6 min
+client	mbedtls:mbedtls-2.4.0	1.2	tls12	# observed ok, longest 0.8 min
+server	mbedtls:mbedtls-2.4.1	1.0	tls10	# observed ok, longest 0.6 min
+server	mbedtls:mbedtls-2.4.1	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-2.4.1	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-2.4.1	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-2.4.1	1.2	tls12	# observed ok, longest 1.6 min
+client	mbedtls:mbedtls-2.4.1	1.2	tls12	# observed ok, longest 0.8 min
+server	mbedtls:mbedtls-2.4.2	1.0	tls10	# guess: similar runs of this stack were fine
+server	mbedtls:mbedtls-2.4.2	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-2.4.2	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-2.4.2	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-2.4.2	1.2	tls12	# observed ok, longest 1.6 min
+client	mbedtls:mbedtls-2.4.2	1.2	tls12	# observed ok, longest 0.8 min
+server	mbedtls:mbedtls-2.4.2-rc1	1.0	tls10	# observed ok, longest 1.6 min
+server	mbedtls:mbedtls-2.4.2-rc1	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-2.4.2-rc1	1.0	tls10	# observed ok, longest 0.9 min
+client	mbedtls:mbedtls-2.4.2-rc1	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-2.4.2-rc1	1.2	tls12	# observed ok, longest 1.6 min
+client	mbedtls:mbedtls-2.4.2-rc1	1.2	tls12	# observed ok, longest 0.8 min
+server	mbedtls:mbedtls-2.5.0	1.0	tls10	# guess: similar runs of this stack were fine
+server	mbedtls:mbedtls-2.5.0	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-2.5.0	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-2.5.0	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-2.5.0	1.2	tls12	# observed ok, longest 1.6 min
+client	mbedtls:mbedtls-2.5.0	1.2	tls12	# observed ok, longest 0.8 min
+server	mbedtls:mbedtls-2.5.0-rc1	1.0	tls10	# observed ok, longest 1.6 min
+server	mbedtls:mbedtls-2.5.0-rc1	1.0	bb-oracle	# observed ok, longest 0.5 min
+client	mbedtls:mbedtls-2.5.0-rc1	1.0	tls10	# observed ok, longest 0.8 min
+client	mbedtls:mbedtls-2.5.0-rc1	1.0	freak	# observed ok, longest 0.1 min
+server	mbedtls:mbedtls-2.5.0-rc1	1.2	tls12	# observed ok, longest 1.6 min
+client	mbedtls:mbedtls-2.5.0-rc1	1.2	tls12	# observed ok, longest 0.8 min
+server	mbedtls:mbedtls-2.5.1	1.0	tls10	# observed ok, longest 0.6 min
+server	mbedtls:mbedtls-2.5.1	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.5.1	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.5.1	1.0	freak	# observed ok, longest 0.2 min
+server	mbedtls:mbedtls-2.5.1	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.5.1	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.6.0	1.0	tls10	# guess: similar runs of this stack were fine
+server	mbedtls:mbedtls-2.6.0	1.0	bb-oracle	# observed ok, longest 0.7 min
+client	mbedtls:mbedtls-2.6.0	1.0	tls10	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.6.0	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.6.0	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.6.0	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.6.0-rc1	1.0	tls10	# observed ok, longest 1.9 min
+server	mbedtls:mbedtls-2.6.0-rc1	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.6.0-rc1	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.6.0-rc1	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.6.0-rc1	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.6.0-rc1	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.6.1	1.0	tls10	# guess: similar runs of this stack were fine
+server	mbedtls:mbedtls-2.6.1	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.6.1	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.6.1	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.6.1	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.6.1	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.6.1-rc1	1.0	tls10	# observed ok, longest 0.6 min
+server	mbedtls:mbedtls-2.6.1-rc1	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.6.1-rc1	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.6.1-rc1	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.6.1-rc1	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.6.1-rc1	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.7.0	1.0	tls10	# observed ok, longest 1.9 min
+server	mbedtls:mbedtls-2.7.0	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.7.0	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.7.0	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.7.0	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.7.0	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.7.0-rc1	1.0	tls10	# observed ok, longest 1.9 min
+server	mbedtls:mbedtls-2.7.0-rc1	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.7.0-rc1	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.7.0-rc1	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.7.0-rc1	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.7.0-rc1	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.7.1	1.0	tls10	# observed ok, longest 1.9 min
+server	mbedtls:mbedtls-2.7.1	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.7.1	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.7.1	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.7.1	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.7.1	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.7.2	1.0	tls10	# observed ok, longest 1.9 min
+server	mbedtls:mbedtls-2.7.2	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.7.2	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.7.2	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.7.2	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.7.2	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.7.2-rc1	1.0	tls10	# observed ok, longest 1.9 min
+server	mbedtls:mbedtls-2.7.2-rc1	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.7.2-rc1	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.7.2-rc1	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.7.2-rc1	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.7.2-rc1	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.7.3	1.0	tls10	# observed ok, longest 1.9 min
+server	mbedtls:mbedtls-2.7.3	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.7.3	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.7.3	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.7.3	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.7.3	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.7.4	1.0	tls10	# observed ok, longest 1.9 min
+server	mbedtls:mbedtls-2.7.4	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.7.4	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.7.4	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.7.4	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.7.4	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.7.5	1.0	tls10	# observed ok, longest 1.9 min
+server	mbedtls:mbedtls-2.7.5	1.0	bb-oracle	# observed ok, longest 0.7 min
+client	mbedtls:mbedtls-2.7.5	1.0	tls10	# observed ok, longest 1.5 min
+client	mbedtls:mbedtls-2.7.5	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.7.5	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.7.5	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.7.6	1.0	tls10	# observed ok, longest 1.9 min
+server	mbedtls:mbedtls-2.7.6	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.7.6	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.7.6	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.7.6	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.7.6	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.7.7	1.0	tls10	# observed ok, longest 1.9 min
+server	mbedtls:mbedtls-2.7.7	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.7.7	1.0	tls10	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.7.7	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.7.7	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.7.7	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.7.8	1.0	tls10	# observed ok, longest 0.7 min
+server	mbedtls:mbedtls-2.7.8	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.7.8	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.7.8	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.7.8	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.7.8	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.7.9	1.0	tls10	# observed ok, longest 1.9 min
+server	mbedtls:mbedtls-2.7.9	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.7.9	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.7.9	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.7.9	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.7.9	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.7.10	1.0	tls10	# observed ok, longest 0.6 min
+server	mbedtls:mbedtls-2.7.10	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.7.10	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.7.10	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.7.10	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.7.10	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.7.11	1.0	tls10	# observed ok, longest 1.9 min
+server	mbedtls:mbedtls-2.7.11	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.7.11	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.7.11	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.7.11	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.7.11	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.7.12	1.0	tls10	# guess: similar runs of this stack were fine
+server	mbedtls:mbedtls-2.7.12	1.0	bb-oracle	# observed ok, longest 0.7 min
+client	mbedtls:mbedtls-2.7.12	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.7.12	1.0	freak	# observed ok, longest 0.2 min
+server	mbedtls:mbedtls-2.7.12	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.7.12	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.7.13	1.0	tls10	# observed ok, longest 0.6 min
+server	mbedtls:mbedtls-2.7.13	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.7.13	1.0	tls10	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.7.13	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.7.13	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.7.13	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.7.14	1.0	tls10	# observed ok, longest 0.6 min
+server	mbedtls:mbedtls-2.7.14	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.7.14	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.7.14	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.7.14	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.7.14	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.7.15	1.0	tls10	# observed ok, longest 0.6 min
+server	mbedtls:mbedtls-2.7.15	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.7.15	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.7.15	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.7.15	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.7.15	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.7.16	1.0	tls10	# observed ok, longest 0.6 min
+server	mbedtls:mbedtls-2.7.16	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.7.16	1.0	tls10	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.7.16	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.7.16	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.7.16	1.2	tls12	# observed ok, longest 1.9 min
+server	mbedtls:mbedtls-2.7.17	1.0	tls10	# guess: similar runs of this stack were fine
+server	mbedtls:mbedtls-2.7.17	1.0	bb-oracle	# observed ok, longest 0.7 min
+client	mbedtls:mbedtls-2.7.17	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.7.17	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.7.17	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.7.17	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.7.18	1.0	tls10	# observed ok, longest 0.6 min
+server	mbedtls:mbedtls-2.7.18	1.0	bb-oracle	# observed ok, longest 0.7 min
+client	mbedtls:mbedtls-2.7.18	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.7.18	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.7.18	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.7.18	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.8.0	1.0	tls10	# observed ok, longest 1.9 min
+server	mbedtls:mbedtls-2.8.0	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.8.0	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.8.0	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.8.0	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.8.0	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.8.0-rc1	1.0	tls10	# observed ok, longest 0.6 min
+server	mbedtls:mbedtls-2.8.0-rc1	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.8.0-rc1	1.0	tls10	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.8.0-rc1	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.8.0-rc1	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.8.0-rc1	1.2	tls12	# observed ok, longest 1.9 min
+server	mbedtls:mbedtls-2.9.0	1.0	tls10	# guess: similar runs of this stack were fine
+server	mbedtls:mbedtls-2.9.0	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.9.0	1.0	tls10	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.9.0	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.9.0	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.9.0	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.10.0	1.0	tls10	# observed ok, longest 0.6 min
+server	mbedtls:mbedtls-2.10.0	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.10.0	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.10.0	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.10.0	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.10.0	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.11.0	1.0	tls10	# observed ok, longest 1.9 min
+server	mbedtls:mbedtls-2.11.0	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.11.0	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.11.0	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.11.0	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.11.0	1.2	tls12	# observed ok, longest 1.7 min
+server	mbedtls:mbedtls-2.12.0	1.0	tls10	# observed ok, longest 1.9 min
+server	mbedtls:mbedtls-2.12.0	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.12.0	1.0	tls10	# observed ok, longest 1.4 min
+client	mbedtls:mbedtls-2.12.0	1.0	freak	# observed ok, longest 0.2 min
+server	mbedtls:mbedtls-2.12.0	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.12.0	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.13.0	1.0	tls10	# observed ok, longest 1.9 min
+server	mbedtls:mbedtls-2.13.0	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.13.0	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.13.0	1.0	freak	# observed ok, longest 0.2 min
+server	mbedtls:mbedtls-2.13.0	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.13.0	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.13.1	1.0	tls10	# observed ok, longest 1.9 min
+server	mbedtls:mbedtls-2.13.1	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.13.1	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.13.1	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.13.1	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.13.1	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.14.0	1.0	tls10	# observed ok, longest 1.9 min
+server	mbedtls:mbedtls-2.14.0	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.14.0	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.14.0	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.14.0	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.14.0	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.14.1	1.0	tls10	# observed ok, longest 1.9 min
+server	mbedtls:mbedtls-2.14.1	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.14.1	1.0	tls10	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.14.1	1.0	freak	# observed ok, longest 0.2 min
+server	mbedtls:mbedtls-2.14.1	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.14.1	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.16.0	1.0	tls10	# guess: similar runs of this stack were fine
+server	mbedtls:mbedtls-2.16.0	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.16.0	1.0	tls10	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.16.0	1.0	freak	# observed ok, longest 0.2 min
+server	mbedtls:mbedtls-2.16.0	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.16.0	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.16.1	1.0	tls10	# observed ok, longest 1.9 min
+server	mbedtls:mbedtls-2.16.1	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.16.1	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.16.1	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.16.1	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.16.1	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.16.2	1.0	tls10	# observed ok, longest 0.6 min
+server	mbedtls:mbedtls-2.16.2	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.16.2	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.16.2	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.16.2	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.16.2	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.16.3	1.0	tls10	# observed ok, longest 1.9 min
+server	mbedtls:mbedtls-2.16.3	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.16.3	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.16.3	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.16.3	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.16.3	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.16.4	1.0	tls10	# observed ok, longest 1.9 min
+server	mbedtls:mbedtls-2.16.4	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.16.4	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.16.4	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.16.4	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.16.4	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.16.5	1.0	tls10	# observed ok, longest 1.9 min
+server	mbedtls:mbedtls-2.16.5	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.16.5	1.0	tls10	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.16.5	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.16.5	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.16.5	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.16.6	1.0	tls10	# observed ok, longest 0.6 min
+server	mbedtls:mbedtls-2.16.6	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.16.6	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.16.6	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.16.6	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.16.6	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.16.7	1.0	tls10	# observed ok, longest 0.6 min
+server	mbedtls:mbedtls-2.16.7	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.16.7	1.0	tls10	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.16.7	1.0	freak	# observed ok, longest 0.2 min
+server	mbedtls:mbedtls-2.16.7	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.16.7	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.16.8	1.0	tls10	# observed ok, longest 0.6 min
+server	mbedtls:mbedtls-2.16.8	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.16.8	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.16.8	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.16.8	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.16.8	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.16.9	1.0	tls10	# observed ok, longest 1.9 min
+server	mbedtls:mbedtls-2.16.9	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.16.9	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.16.9	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.16.9	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.16.9	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.17.0	1.0	tls10	# observed ok, longest 1.9 min
+server	mbedtls:mbedtls-2.17.0	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.17.0	1.0	tls10	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.17.0	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.17.0	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.17.0	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.18.0	1.0	tls10	# observed ok, longest 1.9 min
+server	mbedtls:mbedtls-2.18.0	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.18.0	1.0	tls10	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.18.0	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.18.0	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.18.0	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.18.1	1.0	tls10	# observed ok, longest 0.6 min
+server	mbedtls:mbedtls-2.18.1	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-2.18.1	1.0	tls10	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.18.1	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.18.1	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.18.1	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.19.0	1.0	tls10	# observed ok, longest 1.9 min
+server	mbedtls:mbedtls-2.19.0	1.0	bb-oracle	# observed ok, longest 0.7 min
+client	mbedtls:mbedtls-2.19.0	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.19.0	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.19.0	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.19.0	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.19.0d1	1.0	tls10	# observed ok, longest 0.6 min
+server	mbedtls:mbedtls-2.19.0d1	1.0	bb-oracle	# observed ok, longest 0.7 min
+client	mbedtls:mbedtls-2.19.0d1	1.0	tls10	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.19.0d1	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.19.0d1	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.19.0d1	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.19.0d2	1.0	tls10	# observed ok, longest 0.6 min
+server	mbedtls:mbedtls-2.19.0d2	1.0	bb-oracle	# observed ok, longest 0.7 min
+client	mbedtls:mbedtls-2.19.0d2	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.19.0d2	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.19.0d2	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.19.0d2	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.19.1	1.0	tls10	# observed ok, longest 1.9 min
+server	mbedtls:mbedtls-2.19.1	1.0	bb-oracle	# observed ok, longest 0.7 min
+client	mbedtls:mbedtls-2.19.1	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.19.1	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.19.1	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.19.1	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.20.0	1.0	tls10	# observed ok, longest 1.9 min
+server	mbedtls:mbedtls-2.20.0	1.0	bb-oracle	# observed ok, longest 0.7 min
+client	mbedtls:mbedtls-2.20.0	1.0	tls10	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.20.0	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.20.0	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.20.0	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.20.0d0	1.0	tls10	# observed ok, longest 1.9 min
+server	mbedtls:mbedtls-2.20.0d0	1.0	bb-oracle	# observed ok, longest 0.7 min
+client	mbedtls:mbedtls-2.20.0d0	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.20.0d0	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.20.0d0	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.20.0d0	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.20.0d1	1.0	tls10	# observed ok, longest 1.9 min
+server	mbedtls:mbedtls-2.20.0d1	1.0	bb-oracle	# observed ok, longest 0.7 min
+client	mbedtls:mbedtls-2.20.0d1	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.20.0d1	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.20.0d1	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.20.0d1	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.21.0	1.0	tls10	# observed ok, longest 0.6 min
+server	mbedtls:mbedtls-2.21.0	1.0	bb-oracle	# observed ok, longest 0.7 min
+client	mbedtls:mbedtls-2.21.0	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.21.0	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.21.0	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.21.0	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.22.0	1.0	tls10	# observed ok, longest 0.6 min
+server	mbedtls:mbedtls-2.22.0	1.0	bb-oracle	# observed ok, longest 0.7 min
+client	mbedtls:mbedtls-2.22.0	1.0	tls10	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.22.0	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.22.0	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.22.0	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.22.0d0	1.0	tls10	# guess: similar runs of this stack were fine
+server	mbedtls:mbedtls-2.22.0d0	1.0	bb-oracle	# observed ok, longest 0.7 min
+client	mbedtls:mbedtls-2.22.0d0	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.22.0d0	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.22.0d0	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.22.0d0	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.23.0	1.0	tls10	# observed ok, longest 1.9 min
+server	mbedtls:mbedtls-2.23.0	1.0	bb-oracle	# observed ok, longest 0.7 min
+client	mbedtls:mbedtls-2.23.0	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.23.0	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.23.0	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.23.0	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.24.0	1.0	tls10	# observed ok, longest 1.9 min
+server	mbedtls:mbedtls-2.24.0	1.0	bb-oracle	# observed ok, longest 0.7 min
+client	mbedtls:mbedtls-2.24.0	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.24.0	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.24.0	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.24.0	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-2.25.0	1.0	tls10	# observed ok, longest 0.6 min
+server	mbedtls:mbedtls-2.25.0	1.0	bb-oracle	# observed ok, longest 0.7 min
+client	mbedtls:mbedtls-2.25.0	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-2.25.0	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-2.25.0	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-2.25.0	1.2	tls12	# observed ok, longest 1.8 min
+server	mbedtls:mbedtls-3.0.0p1	1.0	tls10	# observed ok, longest 0.6 min
+server	mbedtls:mbedtls-3.0.0p1	1.0	bb-oracle	# observed ok, longest 0.6 min
+client	mbedtls:mbedtls-3.0.0p1	1.0	tls10	# observed ok, longest 1.8 min
+client	mbedtls:mbedtls-3.0.0p1	1.0	freak	# observed ok, longest 0.3 min
+server	mbedtls:mbedtls-3.0.0p1	1.2	tls12	# observed ok, longest 1.9 min
+client	mbedtls:mbedtls-3.0.0p1	1.2	tls12	# observed ok, longest 1.8 min
+
+# wolfSSL (3.12.0-3.14.4: TLS 1.0 and 1.2; 3.15.5-5.2.0: all) and curl+wolfSSL (up to 5.1.1)
+server	wolfssl:v3.12.0-stable	1.0	tls10	# guess: similar runs of this stack were fine
+server	wolfssl:v3.12.0-stable	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	wolfssl:v3.12.0-stable	1.0	tls10	# guess: similar runs of this stack were fine
+client	wolfssl:v3.12.0-stable	1.0	freak	# guess: similar runs of this stack were fine
+server	wolfssl:v3.12.0-stable	1.2	tls12	# guess: similar runs of this stack were fine
+client	wolfssl:v3.12.0-stable	1.2	tls12	# guess: similar runs of this stack were fine
+server	wolfssl:v3.12.2-stable	1.0	tls10	# guess: similar runs of this stack were fine
+server	wolfssl:v3.12.2-stable	1.0	bb-oracle	# observed ok, longest 1.2 min
+client	wolfssl:v3.12.2-stable	1.0	tls10	# guess: similar runs of this stack were fine
+client	wolfssl:v3.12.2-stable	1.0	freak	# guess: similar runs of this stack were fine
+server	wolfssl:v3.12.2-stable	1.2	tls12	# guess: similar runs of this stack were fine
+client	wolfssl:v3.12.2-stable	1.2	tls12	# guess: similar runs of this stack were fine
+server	wolfssl:v3.13.0-stable	1.0	tls10	# guess: similar runs of this stack were fine
+server	wolfssl:v3.13.0-stable	1.0	bb-oracle	# observed ok, longest 1.9 min
+client	wolfssl:v3.13.0-stable	1.0	tls10	# guess: similar runs of this stack were fine
+client	wolfssl:v3.13.0-stable	1.0	freak	# guess: similar runs of this stack were fine
+server	wolfssl:v3.13.0-stable	1.2	tls12	# guess: similar runs of this stack were fine
+client	wolfssl:v3.13.0-stable	1.2	tls12	# guess: similar runs of this stack were fine
+client	curl-wolfssl:v3.13.0-stable	1.0	tls10	# observed ok, longest 1.0 min
+client	curl-wolfssl:v3.13.0-stable	1.0	freak	# observed ok, longest 0.3 min
+client	curl-wolfssl:v3.13.0-stable	1.2	tls12	# observed ok, longest 3.4 min
+server	wolfssl:v3.13.2	1.0	tls10	# guess: similar runs of this stack were fine
+server	wolfssl:v3.13.2	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	wolfssl:v3.13.2	1.0	tls10	# guess: similar runs of this stack were fine
+client	wolfssl:v3.13.2	1.0	freak	# guess: similar runs of this stack were fine
+server	wolfssl:v3.13.2	1.2	tls12	# guess: similar runs of this stack were fine
+client	wolfssl:v3.13.2	1.2	tls12	# guess: similar runs of this stack were fine
+client	curl-wolfssl:v3.13.2	1.0	tls10	# observed ok, longest 1.1 min
+client	curl-wolfssl:v3.13.2	1.0	freak	# observed ok, longest 0.4 min
+client	curl-wolfssl:v3.13.2	1.2	tls12	# observed ok, longest 3.2 min
+server	wolfssl:v3.13.3	1.0	tls10	# guess: similar runs of this stack were fine
+server	wolfssl:v3.13.3	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	wolfssl:v3.13.3	1.0	tls10	# guess: similar runs of this stack were fine
+client	wolfssl:v3.13.3	1.0	freak	# guess: similar runs of this stack were fine
+server	wolfssl:v3.13.3	1.2	tls12	# guess: similar runs of this stack were fine
+client	wolfssl:v3.13.3	1.2	tls12	# guess: similar runs of this stack were fine
+client	curl-wolfssl:v3.13.3	1.0	tls10	# observed ok, longest 1.1 min
+client	curl-wolfssl:v3.13.3	1.0	freak	# observed ok, longest 0.5 min
+client	curl-wolfssl:v3.13.3	1.2	tls12	# observed ok, longest 3.2 min
+server	wolfssl:v3.14.0a	1.0	tls10	# guess: similar runs of this stack were fine
+server	wolfssl:v3.14.0a	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	wolfssl:v3.14.0a	1.0	tls10	# guess: similar runs of this stack were fine
+client	wolfssl:v3.14.0a	1.0	freak	# guess: similar runs of this stack were fine
+server	wolfssl:v3.14.0a	1.2	tls12	# guess: similar runs of this stack were fine
+client	wolfssl:v3.14.0a	1.2	tls12	# guess: similar runs of this stack were fine
+client	curl-wolfssl:v3.14.0a	1.0	tls10	# observed ok, longest 1.1 min
+client	curl-wolfssl:v3.14.0a	1.0	freak	# observed ok, longest 0.5 min
+client	curl-wolfssl:v3.14.0a	1.2	tls12	# observed ok, longest 3.2 min
+server	wolfssl:v3.14.0b	1.0	tls10	# guess: similar runs of this stack were fine
+server	wolfssl:v3.14.0b	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	wolfssl:v3.14.0b	1.0	tls10	# guess: similar runs of this stack were fine
+client	wolfssl:v3.14.0b	1.0	freak	# guess: similar runs of this stack were fine
+server	wolfssl:v3.14.0b	1.2	tls12	# guess: similar runs of this stack were fine
+client	wolfssl:v3.14.0b	1.2	tls12	# guess: similar runs of this stack were fine
+client	curl-wolfssl:v3.14.0b	1.0	tls10	# observed ok, longest 1.1 min
+client	curl-wolfssl:v3.14.0b	1.0	freak	# observed ok, longest 0.4 min
+client	curl-wolfssl:v3.14.0b	1.2	tls12	# observed ok, longest 3.1 min
+server	wolfssl:v3.14.0-stable	1.0	tls10	# guess: similar runs of this stack were fine
+server	wolfssl:v3.14.0-stable	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	wolfssl:v3.14.0-stable	1.0	tls10	# guess: similar runs of this stack were fine
+client	wolfssl:v3.14.0-stable	1.0	freak	# guess: similar runs of this stack were fine
+server	wolfssl:v3.14.0-stable	1.2	tls12	# guess: similar runs of this stack were fine
+client	wolfssl:v3.14.0-stable	1.2	tls12	# guess: similar runs of this stack were fine
+client	curl-wolfssl:v3.14.0-stable	1.0	tls10	# observed ok, longest 1.1 min
+client	curl-wolfssl:v3.14.0-stable	1.0	freak	# observed ok, longest 0.5 min
+client	curl-wolfssl:v3.14.0-stable	1.2	tls12	# observed ok, longest 3.2 min
+server	wolfssl:v3.14.2	1.0	tls10	# guess: similar runs of this stack were fine
+server	wolfssl:v3.14.2	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	wolfssl:v3.14.2	1.0	tls10	# guess: similar runs of this stack were fine
+client	wolfssl:v3.14.2	1.0	freak	# guess: similar runs of this stack were fine
+server	wolfssl:v3.14.2	1.2	tls12	# guess: similar runs of this stack were fine
+client	wolfssl:v3.14.2	1.2	tls12	# guess: similar runs of this stack were fine
+client	curl-wolfssl:v3.14.2	1.0	tls10	# observed ok, longest 1.1 min
+client	curl-wolfssl:v3.14.2	1.0	freak	# observed ok, longest 0.5 min
+client	curl-wolfssl:v3.14.2	1.2	tls12	# observed ok, longest 3.1 min
+server	wolfssl:v3.14.4	1.0	tls10	# guess: similar runs of this stack were fine
+server	wolfssl:v3.14.4	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	wolfssl:v3.14.4	1.0	tls10	# guess: similar runs of this stack were fine
+client	wolfssl:v3.14.4	1.0	freak	# guess: similar runs of this stack were fine
+server	wolfssl:v3.14.4	1.2	tls12	# guess: similar runs of this stack were fine
+client	wolfssl:v3.14.4	1.2	tls12	# guess: similar runs of this stack were fine
+client	curl-wolfssl:v3.14.4	1.0	tls10	# observed ok, longest 1.2 min
+client	curl-wolfssl:v3.14.4	1.0	freak	# observed ok, longest 0.4 min
+client	curl-wolfssl:v3.14.4	1.2	tls12	# observed ok, longest 3.1 min
+server	wolfssl:v3.15.5a	1.0	tls10	# guess: similar runs of this stack were fine
+server	wolfssl:v3.15.5a	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	wolfssl:v3.15.5a	1.0	tls10	# guess: similar runs of this stack were fine
+client	wolfssl:v3.15.5a	1.0	freak	# guess: similar runs of this stack were fine
+server	wolfssl:v3.15.5a	1.2	tls12	# guess: similar runs of this stack were fine
+client	wolfssl:v3.15.5a	1.2	tls12	# guess: similar runs of this stack were fine
+server	wolfssl:v3.15.5a	1.3	tls13	# observed ok, longest 1.7 min
+client	wolfssl:v3.15.5a	1.3	tls13	# observed ok, longest 5.2 min
+client	curl-wolfssl:v3.15.5a	1.0	tls10	# observed ok, longest 0.7 min
+client	curl-wolfssl:v3.15.5a	1.0	freak	# observed ok, longest 0.2 min
+client	curl-wolfssl:v3.15.5a	1.2	tls12	# observed ok, longest 3.1 min
+client	curl-wolfssl:v3.15.5a	1.3	tls13	# observed ok, longest 5.5 min
+server	wolfssl:v3.15.5-stable	1.0	tls10	# guess: similar runs of this stack were fine
+server	wolfssl:v3.15.5-stable	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	wolfssl:v3.15.5-stable	1.0	tls10	# guess: similar runs of this stack were fine
+client	wolfssl:v3.15.5-stable	1.0	freak	# guess: similar runs of this stack were fine
+server	wolfssl:v3.15.5-stable	1.2	tls12	# guess: similar runs of this stack were fine
+client	wolfssl:v3.15.5-stable	1.2	tls12	# guess: similar runs of this stack were fine
+server	wolfssl:v3.15.5-stable	1.3	tls13	# observed ok, longest 1.7 min
+client	wolfssl:v3.15.5-stable	1.3	tls13	# observed ok, longest 5.2 min
+client	curl-wolfssl:v3.15.5-stable	1.0	tls10	# observed ok, longest 0.6 min
+client	curl-wolfssl:v3.15.5-stable	1.0	freak	# observed ok, longest 0.2 min
+client	curl-wolfssl:v3.15.5-stable	1.2	tls12	# observed ok, longest 3.1 min
+client	curl-wolfssl:v3.15.5-stable	1.3	tls13	# observed ok, longest 4.4 min
+server	wolfssl:v3.15.6	1.0	tls10	# guess: similar runs of this stack were fine
+server	wolfssl:v3.15.6	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	wolfssl:v3.15.6	1.0	tls10	# guess: similar runs of this stack were fine
+client	wolfssl:v3.15.6	1.0	freak	# guess: similar runs of this stack were fine
+server	wolfssl:v3.15.6	1.2	tls12	# guess: similar runs of this stack were fine
+client	wolfssl:v3.15.6	1.2	tls12	# guess: similar runs of this stack were fine
+server	wolfssl:v3.15.6	1.3	tls13	# observed ok, longest 1.4 min
+client	wolfssl:v3.15.6	1.3	tls13	# observed ok, longest 4.9 min
+client	curl-wolfssl:v3.15.6	1.0	tls10	# observed ok, longest 0.7 min
+client	curl-wolfssl:v3.15.6	1.0	freak	# observed ok, longest 0.2 min
+client	curl-wolfssl:v3.15.6	1.2	tls12	# observed ok, longest 3.1 min
+client	curl-wolfssl:v3.15.6	1.3	tls13	# observed ok, longest 4.3 min
+server	wolfssl:v3.15.7-stable	1.0	tls10	# guess: similar runs of this stack were fine
+server	wolfssl:v3.15.7-stable	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	wolfssl:v3.15.7-stable	1.0	tls10	# guess: similar runs of this stack were fine
+client	wolfssl:v3.15.7-stable	1.0	freak	# guess: similar runs of this stack were fine
+server	wolfssl:v3.15.7-stable	1.2	tls12	# guess: similar runs of this stack were fine
+client	wolfssl:v3.15.7-stable	1.2	tls12	# guess: similar runs of this stack were fine
+server	wolfssl:v3.15.7-stable	1.3	tls13	# observed ok, longest 1.3 min
+client	wolfssl:v3.15.7-stable	1.3	tls13	# observed ok, longest 5.0 min
+client	curl-wolfssl:v3.15.7-stable	1.0	tls10	# observed ok, longest 0.7 min
+client	curl-wolfssl:v3.15.7-stable	1.0	freak	# observed ok, longest 0.2 min
+client	curl-wolfssl:v3.15.7-stable	1.2	tls12	# observed ok, longest 3.1 min
+client	curl-wolfssl:v3.15.7-stable	1.3	tls13	# observed ok, longest 4.3 min
+server	wolfssl:v3.15.8	1.0	tls10	# guess: similar runs of this stack were fine
+server	wolfssl:v3.15.8	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	wolfssl:v3.15.8	1.0	tls10	# guess: similar runs of this stack were fine
+client	wolfssl:v3.15.8	1.0	freak	# guess: similar runs of this stack were fine
+server	wolfssl:v3.15.8	1.2	tls12	# guess: similar runs of this stack were fine
+client	wolfssl:v3.15.8	1.2	tls12	# guess: similar runs of this stack were fine
+server	wolfssl:v3.15.8	1.3	tls13	# observed ok, longest 1.4 min
+client	wolfssl:v3.15.8	1.3	tls13	# observed ok, longest 5.2 min
+client	curl-wolfssl:v3.15.8	1.0	tls10	# observed ok, longest 0.7 min
+client	curl-wolfssl:v3.15.8	1.0	freak	# observed ok, longest 0.3 min
+client	curl-wolfssl:v3.15.8	1.2	tls12	# observed ok, longest 3.1 min
+client	curl-wolfssl:v3.15.8	1.3	tls13	# observed ok, longest 5.5 min
+server	wolfssl:v4.0.0-stable	1.0	tls10	# guess: similar runs of this stack were fine
+server	wolfssl:v4.0.0-stable	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	wolfssl:v4.0.0-stable	1.0	tls10	# guess: similar runs of this stack were fine
+client	wolfssl:v4.0.0-stable	1.0	freak	# guess: similar runs of this stack were fine
+server	wolfssl:v4.0.0-stable	1.2	tls12	# guess: similar runs of this stack were fine
+client	wolfssl:v4.0.0-stable	1.2	tls12	# guess: similar runs of this stack were fine
+server	wolfssl:v4.0.0-stable	1.3	tls13	# observed ok, longest 2.6 min
+client	wolfssl:v4.0.0-stable	1.3	tls13	# observed ok, longest 5.2 min
+client	curl-wolfssl:v4.0.0-stable	1.0	tls10	# observed ok, longest 0.7 min
+client	curl-wolfssl:v4.0.0-stable	1.0	freak	# observed ok, longest 0.2 min
+client	curl-wolfssl:v4.0.0-stable	1.2	tls12	# observed ok, longest 3.1 min
+client	curl-wolfssl:v4.0.0-stable	1.3	tls13	# observed ok, longest 5.1 min
+server	wolfssl:v4.1.0-stable	1.0	tls10	# guess: similar runs of this stack were fine
+server	wolfssl:v4.1.0-stable	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	wolfssl:v4.1.0-stable	1.0	tls10	# guess: similar runs of this stack were fine
+client	wolfssl:v4.1.0-stable	1.0	freak	# guess: similar runs of this stack were fine
+server	wolfssl:v4.1.0-stable	1.2	tls12	# guess: similar runs of this stack were fine
+client	wolfssl:v4.1.0-stable	1.2	tls12	# guess: similar runs of this stack were fine
+server	wolfssl:v4.1.0-stable	1.3	tls13	# observed ok, longest 1.4 min
+client	wolfssl:v4.1.0-stable	1.3	tls13	# observed ok, longest 5.4 min
+client	curl-wolfssl:v4.1.0-stable	1.0	tls10	# observed ok, longest 0.6 min
+client	curl-wolfssl:v4.1.0-stable	1.0	freak	# observed ok, longest 0.2 min
+client	curl-wolfssl:v4.1.0-stable	1.2	tls12	# observed ok, longest 3.1 min
+client	curl-wolfssl:v4.1.0-stable	1.3	tls13	# observed ok, longest 5.2 min
+server	wolfssl:v4.2.0c	1.0	tls10	# guess: similar runs of this stack were fine
+server	wolfssl:v4.2.0c	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	wolfssl:v4.2.0c	1.0	tls10	# guess: similar runs of this stack were fine
+client	wolfssl:v4.2.0c	1.0	freak	# guess: similar runs of this stack were fine
+server	wolfssl:v4.2.0c	1.2	tls12	# guess: similar runs of this stack were fine
+client	wolfssl:v4.2.0c	1.2	tls12	# guess: similar runs of this stack were fine
+server	wolfssl:v4.2.0c	1.3	tls13	# observed ok, longest 1.4 min
+client	wolfssl:v4.2.0c	1.3	tls13	# observed ok, longest 5.4 min
+client	curl-wolfssl:v4.2.0c	1.0	tls10	# observed ok, longest 0.6 min
+client	curl-wolfssl:v4.2.0c	1.0	freak	# observed ok, longest 0.2 min
+client	curl-wolfssl:v4.2.0c	1.2	tls12	# observed ok, longest 3.1 min
+client	curl-wolfssl:v4.2.0c	1.3	tls13	# observed ok, longest 5.2 min
+server	wolfssl:v4.2.0-stable	1.0	tls10	# guess: similar runs of this stack were fine
+server	wolfssl:v4.2.0-stable	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	wolfssl:v4.2.0-stable	1.0	tls10	# guess: similar runs of this stack were fine
+client	wolfssl:v4.2.0-stable	1.0	freak	# guess: similar runs of this stack were fine
+server	wolfssl:v4.2.0-stable	1.2	tls12	# guess: similar runs of this stack were fine
+client	wolfssl:v4.2.0-stable	1.2	tls12	# guess: similar runs of this stack were fine
+server	wolfssl:v4.2.0-stable	1.3	tls13	# observed ok, longest 1.4 min
+client	wolfssl:v4.2.0-stable	1.3	tls13	# observed ok, longest 5.4 min
+client	curl-wolfssl:v4.2.0-stable	1.0	tls10	# observed ok, longest 0.7 min
+client	curl-wolfssl:v4.2.0-stable	1.0	freak	# observed ok, longest 0.2 min
+client	curl-wolfssl:v4.2.0-stable	1.2	tls12	# observed ok, longest 3.0 min
+client	curl-wolfssl:v4.2.0-stable	1.3	tls13	# observed ok, longest 5.2 min
+server	wolfssl:v4.3.0-stable	1.0	tls10	# guess: similar runs of this stack were fine
+server	wolfssl:v4.3.0-stable	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	wolfssl:v4.3.0-stable	1.0	tls10	# guess: similar runs of this stack were fine
+client	wolfssl:v4.3.0-stable	1.0	freak	# guess: similar runs of this stack were fine
+server	wolfssl:v4.3.0-stable	1.2	tls12	# guess: similar runs of this stack were fine
+client	wolfssl:v4.3.0-stable	1.2	tls12	# guess: similar runs of this stack were fine
+server	wolfssl:v4.3.0-stable	1.3	tls13	# observed ok, longest 1.4 min
+client	wolfssl:v4.3.0-stable	1.3	tls13	# observed ok, longest 5.4 min
+client	curl-wolfssl:v4.3.0-stable	1.0	tls10	# observed ok, longest 0.7 min
+client	curl-wolfssl:v4.3.0-stable	1.0	freak	# observed ok, longest 0.2 min
+client	curl-wolfssl:v4.3.0-stable	1.2	tls12	# observed ok, longest 3.2 min
+client	curl-wolfssl:v4.3.0-stable	1.3	tls13	# observed ok, longest 5.1 min
+server	wolfssl:v4.4.0-stable	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	wolfssl:v4.4.0-stable	1.0	tls10	# guess: similar runs of this stack were fine
+server	wolfssl:v4.4.0-stable	1.0	bb-oracle	# guess: similar runs of this stack were fine
+client	wolfssl:v4.4.0-stable	1.0	tls10	# guess: similar runs of this stack were fine
+client	wolfssl:v4.4.0-stable	1.0	freak	# guess: similar runs of this stack were fine
+srv-auth	wolfssl:v4.4.0-stable	1.2	tls12	# guess: similar runs of this stack were fine
+client	wolfssl:v4.4.0-stable	1.2	tls12	# guess: similar runs of this stack were fine
+server	wolfssl:v4.4.0-stable	1.3	tls13	# observed ok, longest 2.4 min
+srv-auth	wolfssl:v4.4.0-stable	1.3	tls13	# observed ok, longest 3.8 min
+client	wolfssl:v4.4.0-stable	1.3	tls13	# observed ok, longest 11.2 min
+client	curl-wolfssl:v4.4.0-stable	1.0	tls10	# observed ok, longest 0.7 min
+client	curl-wolfssl:v4.4.0-stable	1.0	freak	# observed ok, longest 0.2 min
+client	curl-wolfssl:v4.4.0-stable	1.2	tls12	# observed ok, longest 3.1 min
+client	curl-wolfssl:v4.4.0-stable	1.3	tls13	# observed ok, longest 5.0 min
+server	wolfssl:v4.5.0-stable	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	wolfssl:v4.5.0-stable	1.0	tls10	# guess: similar runs of this stack were fine
+server	wolfssl:v4.5.0-stable	1.0	bb-oracle	# guess: similar runs of this stack were fine
+server	wolfssl:v4.5.0-stable	1.2	tls12	# observed ok, longest 10.3 min
+srv-auth	wolfssl:v4.5.0-stable	1.2	tls12	# guess: similar runs of this stack were fine
+server	wolfssl:v4.5.0-stable	1.3	tls13	# observed ok, longest 1.4 min
+srv-auth	wolfssl:v4.5.0-stable	1.3	tls13	# observed ok, longest 2.0 min
+client	curl-wolfssl:v4.5.0-stable	1.0	tls10	# observed ok, longest 0.7 min
+client	curl-wolfssl:v4.5.0-stable	1.0	freak	# observed ok, longest 0.2 min
+client	curl-wolfssl:v4.5.0-stable	1.2	tls12	# observed ok, longest 2.9 min
+client	curl-wolfssl:v4.5.0-stable	1.3	tls13	# observed ok, longest 5.4 min
+server	wolfssl:v4.6.0-stable	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	wolfssl:v4.6.0-stable	1.0	tls10	# guess: similar runs of this stack were fine
+server	wolfssl:v4.6.0-stable	1.0	bb-oracle	# guess: similar runs of this stack were fine
+server	wolfssl:v4.6.0-stable	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	wolfssl:v4.6.0-stable	1.2	tls12	# guess: similar runs of this stack were fine
+server	wolfssl:v4.6.0-stable	1.3	tls13	# observed ok, longest 2.8 min
+srv-auth	wolfssl:v4.6.0-stable	1.3	tls13	# observed ok, longest 2.0 min
+client	curl-wolfssl:v4.6.0-stable	1.0	tls10	# observed ok, longest 0.8 min
+client	curl-wolfssl:v4.6.0-stable	1.0	freak	# observed ok, longest 0.2 min
+client	curl-wolfssl:v4.6.0-stable	1.2	tls12	# observed ok, longest 2.8 min
+client	curl-wolfssl:v4.6.0-stable	1.3	tls13	# observed ok, longest 5.4 min
+server	wolfssl:v4.7.0-stable	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	wolfssl:v4.7.0-stable	1.0	tls10	# guess: similar runs of this stack were fine
+server	wolfssl:v4.7.0-stable	1.0	bb-oracle	# guess: similar runs of this stack were fine
+server	wolfssl:v4.7.0-stable	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	wolfssl:v4.7.0-stable	1.2	tls12	# guess: similar runs of this stack were fine
+server	wolfssl:v4.7.0-stable	1.3	tls13	# observed ok, longest 1.4 min
+srv-auth	wolfssl:v4.7.0-stable	1.3	tls13	# observed ok, longest 2.0 min
+client	curl-wolfssl:v4.7.0-stable	1.0	tls10	# observed ok, longest 0.8 min
+client	curl-wolfssl:v4.7.0-stable	1.0	freak	# observed ok, longest 0.2 min
+client	curl-wolfssl:v4.7.0-stable	1.2	tls12	# observed ok, longest 2.8 min
+client	curl-wolfssl:v4.7.0-stable	1.3	tls13	# observed ok, longest 6.7 min
+server	wolfssl:v4.7.1r	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	wolfssl:v4.7.1r	1.0	tls10	# guess: similar runs of this stack were fine
+server	wolfssl:v4.7.1r	1.0	bb-oracle	# guess: similar runs of this stack were fine
+server	wolfssl:v4.7.1r	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	wolfssl:v4.7.1r	1.2	tls12	# guess: similar runs of this stack were fine
+server	wolfssl:v4.7.1r	1.3	tls13	# observed ok, longest 1.4 min
+srv-auth	wolfssl:v4.7.1r	1.3	tls13	# observed ok, longest 2.0 min
+client	curl-wolfssl:v4.7.1r	1.0	tls10	# observed ok, longest 0.7 min
+client	curl-wolfssl:v4.7.1r	1.0	freak	# observed ok, longest 0.2 min
+client	curl-wolfssl:v4.7.1r	1.2	tls12	# observed ok, longest 2.9 min
+client	curl-wolfssl:v4.7.1r	1.3	tls13	# observed ok, longest 6.7 min
+server	wolfssl:v4.8.0-stable	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	wolfssl:v4.8.0-stable	1.0	tls10	# guess: similar runs of this stack were fine
+server	wolfssl:v4.8.0-stable	1.0	bb-oracle	# guess: similar runs of this stack were fine
+server	wolfssl:v4.8.0-stable	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	wolfssl:v4.8.0-stable	1.2	tls12	# guess: similar runs of this stack were fine
+server	wolfssl:v4.8.0-stable	1.3	tls13	# observed ok, longest 1.4 min
+srv-auth	wolfssl:v4.8.0-stable	1.3	tls13	# observed ok, longest 2.0 min
+client	curl-wolfssl:v4.8.0-stable	1.0	tls10	# observed ok, longest 0.7 min
+client	curl-wolfssl:v4.8.0-stable	1.0	freak	# observed ok, longest 0.2 min
+client	curl-wolfssl:v4.8.0-stable	1.2	tls12	# observed ok, longest 2.9 min
+client	curl-wolfssl:v4.8.0-stable	1.3	tls13	# observed ok, longest 6.7 min
+server	wolfssl:v4.8.1-stable	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	wolfssl:v4.8.1-stable	1.0	tls10	# guess: similar runs of this stack were fine
+server	wolfssl:v4.8.1-stable	1.0	bb-oracle	# guess: similar runs of this stack were fine
+server	wolfssl:v4.8.1-stable	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	wolfssl:v4.8.1-stable	1.2	tls12	# guess: similar runs of this stack were fine
+server	wolfssl:v4.8.1-stable	1.3	tls13	# observed ok, longest 2.1 min
+srv-auth	wolfssl:v4.8.1-stable	1.3	tls13	# observed ok, longest 1.9 min
+client	curl-wolfssl:v4.8.1-stable	1.0	tls10	# observed ok, longest 0.8 min
+client	curl-wolfssl:v4.8.1-stable	1.0	freak	# observed ok, longest 0.2 min
+client	curl-wolfssl:v4.8.1-stable	1.2	tls12	# observed ok, longest 3.0 min
+client	curl-wolfssl:v4.8.1-stable	1.3	tls13	# observed ok, longest 6.7 min
+server	wolfssl:v5.0.0-stable	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	wolfssl:v5.0.0-stable	1.0	tls10	# guess: similar runs of this stack were fine
+server	wolfssl:v5.0.0-stable	1.0	bb-oracle	# guess: similar runs of this stack were fine
+server	wolfssl:v5.0.0-stable	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	wolfssl:v5.0.0-stable	1.2	tls12	# guess: similar runs of this stack were fine
+server	wolfssl:v5.0.0-stable	1.3	tls13	# observed ok, longest 1.3 min
+srv-auth	wolfssl:v5.0.0-stable	1.3	tls13	# observed ok, longest 1.8 min
+client	curl-wolfssl:v5.0.0-stable	1.0	tls10	# observed ok, longest 0.7 min
+client	curl-wolfssl:v5.0.0-stable	1.0	freak	# observed ok, longest 0.2 min
+client	curl-wolfssl:v5.0.0-stable	1.2	tls12	# observed ok, longest 3.3 min
+client	curl-wolfssl:v5.0.0-stable	1.3	tls13	# observed ok, longest 6.8 min
+server	wolfssl:v5.1.0-stable	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	wolfssl:v5.1.0-stable	1.0	tls10	# guess: similar runs of this stack were fine
+server	wolfssl:v5.1.0-stable	1.0	bb-oracle	# guess: similar runs of this stack were fine
+server	wolfssl:v5.1.0-stable	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	wolfssl:v5.1.0-stable	1.2	tls12	# guess: similar runs of this stack were fine
+server	wolfssl:v5.1.0-stable	1.3	tls13	# observed ok, longest 1.3 min
+srv-auth	wolfssl:v5.1.0-stable	1.3	tls13	# observed ok, longest 3.5 min
+client	curl-wolfssl:v5.1.0-stable	1.0	tls10	# observed ok, longest 0.7 min
+client	curl-wolfssl:v5.1.0-stable	1.0	freak	# observed ok, longest 0.2 min
+client	curl-wolfssl:v5.1.0-stable	1.2	tls12	# observed ok, longest 3.2 min
+server	wolfssl:v5.1.1-stable	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	wolfssl:v5.1.1-stable	1.0	tls10	# guess: similar runs of this stack were fine
+server	wolfssl:v5.1.1-stable	1.0	bb-oracle	# guess: similar runs of this stack were fine
+server	wolfssl:v5.1.1-stable	1.2	tls12	# guess: similar runs of this stack were fine
+srv-auth	wolfssl:v5.1.1-stable	1.2	tls12	# guess: similar runs of this stack were fine
+server	wolfssl:v5.1.1-stable	1.3	tls13	# observed ok, longest 2.3 min
+srv-auth	wolfssl:v5.1.1-stable	1.3	tls13	# observed ok, longest 1.7 min
+client	curl-wolfssl:v5.1.1-stable	1.0	tls10	# observed ok, longest 0.8 min
+client	curl-wolfssl:v5.1.1-stable	1.0	freak	# observed ok, longest 0.2 min
+client	curl-wolfssl:v5.1.1-stable	1.2	tls12	# observed ok, longest 3.2 min
+client	curl-wolfssl:v5.1.1-stable	1.3	tls13	# observed ok, longest 8.9 min
+server	wolfssl:v5.2.0-stable	1.0	tls10	# guess: similar runs of this stack were fine
+srv-auth	wolfssl:v5.2.0-stable	1.0	tls10	# guess: similar runs of this stack were fine
+server	wolfssl:v5.2.0-stable	1.0	bb-oracle	# guess: similar runs of this stack were fine
+server	wolfssl:v5.2.0-stable	1.2	tls12	# observed ok, longest 5.4 min
+srv-auth	wolfssl:v5.2.0-stable	1.2	tls12	# guess: similar runs of this stack were fine
+server	wolfssl:v5.2.0-stable	1.3	tls13	# observed ok, longest 1.4 min
+srv-auth	wolfssl:v5.2.0-stable	1.3	tls13	# observed ok, longest 2.3 min
+
+# MatrixSSL (servers)
+server	matrixssl:3.7.2	1.0	tls10	# observed ok, longest 1.9 min
+srv-auth	matrixssl:3.7.2	1.0	tls10	# observed ok, longest 2.1 min
+server	matrixssl:3.7.2	1.0	bb-oracle	# observed ok, longest 0.8 min
+
+# MatrixSSL 4.0.0-4.3.0 cannot be built: github.com/matrixssl/matrixssl no longer exists.
+# server	matrixssl:4-0-0-open	1.0	tls10
+# srv-auth	matrixssl:4-0-0-open	1.0	tls10
+# server	matrixssl:4-0-0-open	1.0	bb-oracle
+# server	matrixssl:4-0-0-open	1.2	tls12
+# srv-auth	matrixssl:4-0-0-open	1.2	tls12
+# server	matrixssl:4-0-0-open	1.3	tls13
+# srv-auth	matrixssl:4-0-0-open	1.3	tls13
+# server	matrixssl:4-0-1-open	1.0	tls10
+# srv-auth	matrixssl:4-0-1-open	1.0	tls10
+# server	matrixssl:4-0-1-open	1.0	bb-oracle
+# server	matrixssl:4-0-1-open	1.2	tls12
+# srv-auth	matrixssl:4-0-1-open	1.2	tls12
+# server	matrixssl:4-0-1-open	1.3	tls13
+# srv-auth	matrixssl:4-0-1-open	1.3	tls13
+# server	matrixssl:4-0-2-open	1.0	tls10
+# srv-auth	matrixssl:4-0-2-open	1.0	tls10
+# server	matrixssl:4-0-2-open	1.0	bb-oracle
+# server	matrixssl:4-0-2-open	1.2	tls12
+# srv-auth	matrixssl:4-0-2-open	1.2	tls12
+# server	matrixssl:4-0-2-open	1.3	tls13
+# srv-auth	matrixssl:4-0-2-open	1.3	tls13
+# server	matrixssl:4-1-0-open	1.0	tls10
+# srv-auth	matrixssl:4-1-0-open	1.0	tls10
+# server	matrixssl:4-1-0-open	1.0	bb-oracle
+# server	matrixssl:4-1-0-open	1.2	tls12
+# srv-auth	matrixssl:4-1-0-open	1.2	tls12
+# server	matrixssl:4-1-0-open	1.3	tls13
+# srv-auth	matrixssl:4-1-0-open	1.3	tls13
+# server	matrixssl:4-2-1-open	1.0	tls10
+# srv-auth	matrixssl:4-2-1-open	1.0	tls10
+# server	matrixssl:4-2-1-open	1.0	bb-oracle
+# server	matrixssl:4-2-1-open	1.2	tls12
+# srv-auth	matrixssl:4-2-1-open	1.2	tls12
+# server	matrixssl:4-2-1-open	1.3	tls13
+# srv-auth	matrixssl:4-2-1-open	1.3	tls13
+# server	matrixssl:4-2-2-open	1.0	tls10
+# srv-auth	matrixssl:4-2-2-open	1.0	tls10
+# server	matrixssl:4-2-2-open	1.0	bb-oracle
+# server	matrixssl:4-2-2-open	1.2	tls12
+# srv-auth	matrixssl:4-2-2-open	1.2	tls12
+# server	matrixssl:4-2-2-open	1.3	tls13
+# srv-auth	matrixssl:4-2-2-open	1.3	tls13
+# server	matrixssl:4-3-0-open	1.0	tls10
+# srv-auth	matrixssl:4-3-0-open	1.0	tls10
+# server	matrixssl:4-3-0-open	1.0	bb-oracle
+# server	matrixssl:4-3-0-open	1.2	tls12
+# srv-auth	matrixssl:4-3-0-open	1.2	tls12
+# server	matrixssl:4-3-0-open	1.3	tls13
+# srv-auth	matrixssl:4-3-0-open	1.3	tls13
+# NSS (3.15-3.38: TLS 1.0 and 1.2; 3.39-3.78: all)
+client	nss:NSS_3_37_1_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_37_1_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_37_1_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+client	nss:NSS_3_37_2_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_37_2_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_37_2_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+client	nss:NSS_3_37_3_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_37_3_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_37_3_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+client	nss:NSS_3_37_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_37_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_37_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+client	nss:NSS_3_38_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_38_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_38_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+client	nss:NSS_3_39_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_39_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_39_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_39_RTM	1.3	tls13	# observed ok, longest 0.8 min
+srv-auth	nss:NSS_3_39_RTM	1.3	tls13	# observed ok, longest 1.3 min
+client	nss:NSS_3_39_RTM	1.3	tls13	# observed ok, longest 4.0 min
+client	nss:NSS_3_40_1_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_40_1_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_40_1_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_40_1_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_40_1_RTM	1.3	tls13	# observed ok, longest 1.3 min
+client	nss:NSS_3_40_1_RTM	1.3	tls13	# observed ok, longest 3.9 min
+client	nss:NSS_3_40_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_40_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_40_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_40_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_40_RTM	1.3	tls13	# observed ok, longest 1.4 min
+client	nss:NSS_3_40_RTM	1.3	tls13	# observed ok, longest 3.8 min
+client	nss:NSS_3_41_1_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_41_1_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_41_1_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_41_1_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_41_1_RTM	1.3	tls13	# observed ok, longest 1.3 min
+client	nss:NSS_3_41_1_RTM	1.3	tls13	# observed ok, longest 3.6 min
+client	nss:NSS_3_41_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_41_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_41_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_41_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_41_RTM	1.3	tls13	# observed ok, longest 1.3 min
+client	nss:NSS_3_41_RTM	1.3	tls13	# observed ok, longest 3.7 min
+client	nss:NSS_3_42_1_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_42_1_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_42_1_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_42_1_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_42_1_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_42_1_RTM	1.3	tls13	# observed ok, longest 3.6 min
+client	nss:NSS_3_42_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_42_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_42_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_42_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_42_RTM	1.3	tls13	# observed ok, longest 1.3 min
+client	nss:NSS_3_42_RTM	1.3	tls13	# observed ok, longest 3.5 min
+client	nss:NSS_3_43_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_43_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_43_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_43_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_43_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_43_RTM	1.3	tls13	# observed ok, longest 3.6 min
+client	nss:NSS_3_44_1_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_44_1_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_44_1_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_44_1_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_44_1_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_44_1_RTM	1.3	tls13	# observed ok, longest 3.6 min
+client	nss:NSS_3_44_2_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_44_2_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_44_2_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_44_2_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_44_2_RTM	1.3	tls13	# observed ok, longest 1.3 min
+client	nss:NSS_3_44_2_RTM	1.3	tls13	# observed ok, longest 3.6 min
+client	nss:NSS_3_44_3_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_44_3_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_44_3_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_44_3_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_44_3_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_44_3_RTM	1.3	tls13	# observed ok, longest 3.6 min
+client	nss:NSS_3_44_4_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_44_4_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_44_4_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_44_4_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_44_4_RTM	1.3	tls13	# observed ok, longest 1.3 min
+client	nss:NSS_3_44_4_RTM	1.3	tls13	# observed ok, longest 3.6 min
+client	nss:NSS_3_44_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_44_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_44_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_44_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_44_RTM	1.3	tls13	# observed ok, longest 1.3 min
+client	nss:NSS_3_44_RTM	1.3	tls13	# observed ok, longest 3.6 min
+client	nss:NSS_3_45_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_45_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_45_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_45_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_45_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_45_RTM	1.3	tls13	# observed ok, longest 3.6 min
+client	nss:NSS_3_46_1_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_46_1_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_46_1_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_46_1_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_46_1_RTM	1.3	tls13	# observed ok, longest 1.3 min
+client	nss:NSS_3_46_1_RTM	1.3	tls13	# observed ok, longest 3.5 min
+client	nss:NSS_3_46_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_46_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_46_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_46_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_46_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_46_RTM	1.3	tls13	# observed ok, longest 3.5 min
+client	nss:NSS_3_47_1_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_47_1_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_47_1_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_47_1_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_47_1_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_47_1_RTM	1.3	tls13	# observed ok, longest 3.5 min
+client	nss:NSS_3_47_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_47_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_47_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_47_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_47_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_47_RTM	1.3	tls13	# observed ok, longest 3.5 min
+client	nss:NSS_3_48_1_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_48_1_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_48_1_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_48_1_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_48_1_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_48_1_RTM	1.3	tls13	# observed ok, longest 3.5 min
+client	nss:NSS_3_48_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_48_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_48_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_48_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_48_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_48_RTM	1.3	tls13	# observed ok, longest 3.5 min
+client	nss:NSS_3_49_1_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_49_1_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_49_1_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_49_1_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_49_1_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_49_1_RTM	1.3	tls13	# observed ok, longest 3.5 min
+client	nss:NSS_3_49_2_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_49_2_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_49_2_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_49_2_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_49_2_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_49_2_RTM	1.3	tls13	# observed ok, longest 3.5 min
+client	nss:NSS_3_49_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_49_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_49_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_49_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_49_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_49_RTM	1.3	tls13	# observed ok, longest 3.5 min
+client	nss:NSS_3_50_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_50_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_50_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_50_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_50_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_50_RTM	1.3	tls13	# observed ok, longest 3.5 min
+client	nss:NSS_3_51_1_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_51_1_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_51_1_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_51_1_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_51_1_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_51_1_RTM	1.3	tls13	# observed ok, longest 3.5 min
+client	nss:NSS_3_51_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_51_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_51_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_51_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_51_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_51_RTM	1.3	tls13	# observed ok, longest 3.4 min
+client	nss:NSS_3_52_1_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_52_1_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_52_1_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_52_1_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_52_1_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_52_1_RTM	1.3	tls13	# observed ok, longest 3.5 min
+client	nss:NSS_3_52_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_52_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_52_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_52_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_52_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_52_RTM	1.3	tls13	# observed ok, longest 3.4 min
+client	nss:NSS_3_53_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_53_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_53_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_53_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_53_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_53_RTM	1.3	tls13	# observed ok, longest 3.4 min
+client	nss:NSS_3_54_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_54_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_54_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_54_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_54_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_54_RTM	1.3	tls13	# observed ok, longest 3.5 min
+client	nss:NSS_3_55_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_55_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_55_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_55_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_55_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_55_RTM	1.3	tls13	# observed ok, longest 3.4 min
+client	nss:NSS_3_56_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_56_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_56_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_56_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_56_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_56_RTM	1.3	tls13	# observed ok, longest 3.4 min
+client	nss:NSS_3_57_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_57_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_57_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_57_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_57_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_57_RTM	1.3	tls13	# observed ok, longest 3.4 min
+client	nss:NSS_3_58_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_58_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_58_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_58_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_58_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_58_RTM	1.3	tls13	# observed ok, longest 3.4 min
+client	nss:NSS_3_59_1_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_59_1_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_59_1_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_59_1_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_59_1_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_59_1_RTM	1.3	tls13	# observed ok, longest 3.4 min
+client	nss:NSS_3_59_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_59_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_59_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_59_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_59_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_59_RTM	1.3	tls13	# observed ok, longest 3.4 min
+client	nss:NSS_3_60_1_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_60_1_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_60_1_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_60_1_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_60_1_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_60_1_RTM	1.3	tls13	# observed ok, longest 3.4 min
+client	nss:NSS_3_60_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_60_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_60_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_60_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_60_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_60_RTM	1.3	tls13	# observed ok, longest 2.8 min
+client	nss:NSS_3_61_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_61_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_61_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_61_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_61_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_61_RTM	1.3	tls13	# observed ok, longest 3.3 min
+client	nss:NSS_3_62_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_62_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_62_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_62_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_62_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_62_RTM	1.3	tls13	# observed ok, longest 3.4 min
+client	nss:NSS_3_63_1_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_63_1_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_63_1_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_63_1_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_63_1_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_63_1_RTM	1.3	tls13	# observed ok, longest 3.5 min
+client	nss:NSS_3_63_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_63_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_63_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_63_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_63_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_63_RTM	1.3	tls13	# observed ok, longest 3.4 min
+client	nss:NSS_3_64_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_64_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_64_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_64_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_64_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_64_RTM	1.3	tls13	# observed ok, longest 2.8 min
+client	nss:NSS_3_65_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_65_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_65_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_65_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_65_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_65_RTM	1.3	tls13	# observed ok, longest 3.4 min
+client	nss:NSS_3_66_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_66_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_66_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_66_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_66_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_66_RTM	1.3	tls13	# observed ok, longest 3.5 min
+client	nss:NSS_3_67_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_67_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_67_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_67_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_67_RTM	1.3	tls13	# observed ok, longest 1.3 min
+client	nss:NSS_3_67_RTM	1.3	tls13	# observed ok, longest 3.4 min
+client	nss:NSS_3_68_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_68_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_68_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_68_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_68_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_68_RTM	1.3	tls13	# observed ok, longest 3.4 min
+client	nss:NSS_3_69_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_69_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_69_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_69_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_69_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_69_RTM	1.3	tls13	# observed ok, longest 3.5 min
+client	nss:NSS_3_70_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_70_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_70_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_70_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_70_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_70_RTM	1.3	tls13	# observed ok, longest 3.4 min
+client	nss:NSS_3_71_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_71_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_71_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_71_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_71_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_71_RTM	1.3	tls13	# observed ok, longest 3.4 min
+client	nss:NSS_3_72_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_72_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_72_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_72_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_72_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_72_RTM	1.3	tls13	# observed ok, longest 2.9 min
+client	nss:NSS_3_73_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_73_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_73_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_73_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_73_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_73_RTM	1.3	tls13	# observed ok, longest 3.3 min
+client	nss:NSS_3_74_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_74_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_74_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_74_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_74_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_74_RTM	1.3	tls13	# observed ok, longest 3.4 min
+client	nss:NSS_3_75_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_75_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_75_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_75_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_75_RTM	1.3	tls13	# observed ok, longest 1.2 min
+client	nss:NSS_3_75_RTM	1.3	tls13	# observed ok, longest 3.9 min
+client	nss:NSS_3_76_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_76_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_76_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_76_RTM	1.3	tls13	# observed ok, longest 0.4 min
+srv-auth	nss:NSS_3_76_RTM	1.3	tls13	# observed ok, longest 1.3 min
+client	nss:NSS_3_76_RTM	1.3	tls13	# observed ok, longest 4.2 min
+client	nss:NSS_3_77_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_77_RTM	1.0	freak	# guess: similar runs of this stack were fine
+client	nss:NSS_3_77_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_77_RTM	1.3	tls13	# observed ok, longest 0.5 min
+srv-auth	nss:NSS_3_77_RTM	1.3	tls13	# observed ok, longest 1.6 min
+client	nss:NSS_3_77_RTM	1.3	tls13	# observed ok, longest 2.7 min
+client	nss:NSS_3_78_RTM	1.0	tls10	# guess: similar runs of this stack were fine
+client	nss:NSS_3_78_RTM	1.0	freak	# guess: similar runs of this stack were fine
+server	nss:NSS_3_78_RTM	1.2	tls12	# observed ok, longest 1.9 min
+client	nss:NSS_3_78_RTM	1.2	tls12	# guess: similar runs of this stack were fine
+server	nss:NSS_3_78_RTM	1.3	tls13	# observed ok, longest 0.6 min
+srv-auth	nss:NSS_3_78_RTM	1.3	tls13	# observed ok, longest 1.8 min
+client	nss:NSS_3_78_RTM	1.3	tls13	# observed ok, longest 3.3 min
+
+# Erlang (servers; OTP 20: TLS 1.0 only)
+server	erlang:OTP-20.0	1.0	bb-oracle	# observed ok, longest 1.5 min
+server	erlang:OTP-24.0.3	1.0	tls10	# observed ok, longest 3.8 min
+server	erlang:OTP-24.0.3	1.2	tls12	# observed ok, longest 4.1 min
+server	erlang:OTP-24.2.1	1.0	tls10	# observed ok, longest 4.7 min
+server	erlang:OTP-24.2.1	1.2	tls12	# observed ok, longest 5.1 min
+
+# fizz (TLS 1.3 clients, weekly snapshots 2021.02-2021.06)
+client	fizz:v2021.02.01.00	1.3	tls13	# observed ok, longest 7.7 min
+client	fizz:v2021.02.08.00	1.3	tls13	# observed ok, longest 6.8 min
+client	fizz:v2021.02.15.00	1.3	tls13	# observed ok, longest 6.8 min
+client	fizz:v2021.02.22.00	1.3	tls13	# observed ok, longest 6.8 min
+client	fizz:v2021.03.01.00	1.3	tls13	# observed ok, longest 6.9 min
+client	fizz:v2021.03.08.00	1.3	tls13	# observed ok, longest 6.8 min
+client	fizz:v2021.03.15.00	1.3	tls13	# observed ok, longest 6.6 min
+client	fizz:v2021.03.22.00	1.3	tls13	# observed ok, longest 6.8 min
+client	fizz:v2021.03.29.00	1.3	tls13	# observed ok, longest 6.9 min
+client	fizz:v2021.04.05.00	1.3	tls13	# observed ok, longest 6.9 min
+client	fizz:v2021.04.12.00	1.3	tls13	# observed ok, longest 6.9 min
+client	fizz:v2021.04.19.00	1.3	tls13	# observed ok, longest 6.9 min
+client	fizz:v2021.04.26.00	1.3	tls13	# observed ok, longest 6.7 min
+client	fizz:v2021.05.03.00	1.3	tls13	# observed ok, longest 5.0 min
+client	fizz:v2021.05.10.00	1.3	tls13	# observed ok, longest 5.7 min
+client	fizz:v2021.05.17.00	1.3	tls13	# observed ok, longest 4.7 min
+client	fizz:v2021.05.24.00	1.3	tls13	# observed ok, longest 5.0 min
+client	fizz:v2021.05.31.00	1.3	tls13	# observed ok, longest 4.8 min
+client	fizz:v2021.06.07.00	1.3	tls13	# observed ok, longest 4.8 min
+client	fizz:v2021.06.14.00	1.3	tls13	# observed ok, longest 11.0 min
