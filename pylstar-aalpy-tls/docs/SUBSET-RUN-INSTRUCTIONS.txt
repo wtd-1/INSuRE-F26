@@ -1,0 +1,106 @@
+RUNNING THE SUBSET OF TLS EXPERIMENTS
+=====================================
+
+What this is
+------------
+The project learns state machines of TLS libraries (here mostly NSS) by talking to them
+from Docker containers. The list experiments/paper-full-subset.tsv has 261 experiments;
+each runs twice (two learning algorithms), so 522 runs. 
+
+Expect it to take a few hours (roughly 1-4) with 12 runs in parallel, longer with fewer: most
+runs take seconds to minutes. Leave the machine on and awake.
+
+
+1. Machine requirements
+-----------------------
+- Linux (Ubuntu 22.04 or newer recommended), or Windows 10/11 with WSL 2 + Ubuntu.
+- 60 GB free disk space, and an internet connection (images are built from source).
+
+
+2. Install the dependencies (once)
+----------------------------------
+On Windows only:
+  a. In PowerShell (as administrator):   wsl --install -d Ubuntu      then reboot.
+  b. Install Docker Desktop (https://www.docker.com/products/docker-desktop/), start it, and in
+     Settings > Resources > WSL integration, switch on "Ubuntu". Keep Docker Desktop running.
+  c. Open the "Ubuntu" app. Type every command below in that Ubuntu terminal, not in PowerShell.
+  d. Run:   echo '{}' > ~/.docker/config.json
+     (avoids "error getting credentials" build failures).
+
+On Linux only (Docker Engine):
+  curl -fsSL https://get.docker.com | sudo sh
+  sudo usermod -aG docker $USER
+  Then log out and back in.
+
+Both:
+  sudo apt update
+  sudo apt install -y git make openssl util-linux procps tmux
+  docker run --rm hello-world          # must print "Hello from Docker!"
+
+
+3. Get the code (once)
+----------------------
+Clone into your Linux home folder (on Windows: NOT under /mnt/c):
+  cd ~
+  git clone --branch pylstar-aalpy-tls https://github.com/wtd-1/INSuRE-F26.git
+  cd ~/INSuRE-F26/pylstar-aalpy-tls
+
+All further commands are run from ~/INSuRE-F26/pylstar-aalpy-tls.
+
+
+4. One-time setup (about 10-15 minutes)
+---------------------------------------
+  make crypto-material
+  make containers/tools/pylstar-tls.docker
+  make containers/tools/pylstar-tls-lsharp.docker
+  make containers/tools/automaton2dot.docker
+
+Check:
+  ls crypto/material | wc -l           # must print 12
+  ./run-experiments.sh --campaign full-paper --dry-run experiments/paper-full-subset.tsv | grep -c '^\['
+                                       # must print 522
+
+
+5. Run the experiments
+----------------------
+(Optional) Start a tmux session, so the runs continue if the terminal window closes:
+  tmux new -s tls
+
+Inside it:
+  ./run-experiments.sh --campaign full-paper --build --prune --jobs 16 --skip-done --max-time 1h experiments/paper-full-subset.tsv
+
+
+What you will see: one line per finished run, e.g.
+  14:02:11 [37/522] ok           client--nss_NSS_3_23_RTM--freak--v1.0--pylstar-tls--r1 (20s)
+- "ok" and "timeout" are both normal results ("timeout": the run reached its 1-hour limit).
+- "failed" or "build-failed" lines are also recorded; there is nothing to fix, just let it go on.
+- It is finished when it prints a line starting with "Done:".
+
+
+6. If it gets interrupted
+-------------------------
+(reboot, power cut, Ctrl+C, Docker stopped...)
+Start Docker again if needed, then run the same command as in step 5 (from the same folder, in
+tmux). With --skip-done it continues where it stopped. (Runs that had ended in "timeout"
+are redone too.)
+
+To stop it on purpose: Ctrl+C (it also stops its containers).
+
+
+7. Send the results back
+------------------------
+When "Done:" has been printed:
+  cd ~/INSuRE-F26/pylstar-aalpy-tls
+  ./summarize-results.sh results/full-paper
+
+The summarize results script will zip up all of the data and analysis for the repo.
+
+
+Troubleshooting
+---------------
+- "permission denied ... docker.sock": you are not in the docker group; redo the usermod line
+  of step 2 and log out and in (on Windows: Docker Desktop is not running or WSL integration is off).
+- "error getting credentials": run   echo '{}' > ~/.docker/config.json   and restart (step 6).
+- Disk full: run   docker builder prune -f   then restart (step 6).
+- Many "build-failed" in a row: check internet access, then look at the newest log in
+  results/full-paper/.runner/ (build-*.log)

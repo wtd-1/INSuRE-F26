@@ -1,6 +1,6 @@
 # Quick paper runs: expected to succeed within 12 minutes (fine with --max-time 15m).
-# Split from experiments/paper-full.tsv: together, paper-full-quick.tsv and paper-full-slow.tsv
-# hold every line of paper-full.tsv exactly once.
+# Split from experiments/paper-full.tsv: together, paper-full-quick.tsv, paper-full-slow.tsv,
+# paper-full-subset.tsv and paper-full-not-run.tsv (never run) hold every line of paper-full.tsv exactly once.
 # 2313 lines: 1192 judged from earlier runs (full_11_16, findings_11_16, test_run_11_13,
 # full-tls13) or build logs, 1121 guessed from similar stacks (comments starting with "guess:").
 # kind  image  tls_version  scenario  # why it is in this list

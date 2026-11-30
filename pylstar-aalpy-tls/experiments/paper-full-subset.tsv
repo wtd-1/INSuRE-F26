@@ -1,0 +1,269 @@
+# 261 slow paper experiments (= 522 runs, L* and L#) for a second machine (65 NSS versions, servers and clients, plus one Erlang server).
+# Moved out of paper-full-slow.tsv, so the two lists do not overlap.
+# NSS 3.15-3.23 servers, which never finish, are in paper-full-not-run.tsv instead. See experiments/SUBSET-RUN-INSTRUCTIONS.txt.
+# kind  image  tls_version  scenario  # why it is in the slow list
+
+# NSS (3.15-3.38: TLS 1.0 and 1.2; 3.39-3.78: all)
+server	nss:NSS_3_15_2_RTM	1.2	tls12	# observed: timeout or over 12 min (longest 120 min)
+client	nss:NSS_3_15_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_15_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_15_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_16_1_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_16_1_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_16_1_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_16_2_1_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_16_2_1_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_16_2_1_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_16_2_2_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_16_2_2_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_16_2_2_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_16_2_3_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_16_2_3_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_16_2_3_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_16_2_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_16_2_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_16_2_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_16_3_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_16_3_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_16_3_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_16_4_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_16_4_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_16_4_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_16_5_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_16_5_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_16_5_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_16_6_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_16_6_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_16_6_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_16_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_16_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_16_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_17_1_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_17_1_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_17_1_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_17_2_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_17_2_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_17_2_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_17_3_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_17_3_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_17_3_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_17_4_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_17_4_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_17_4_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_17_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_17_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_17_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_18_1_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_18_1_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_18_1_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_18_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_18_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_18_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_19_1_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_19_1_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_19_1_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_19_1_WITH_CKBI_1_98_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_19_1_WITH_CKBI_1_98_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_19_1_WITH_CKBI_1_98_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_19_2_1_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_19_2_1_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_19_2_1_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_19_2_2_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_19_2_2_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_19_2_2_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_19_2_3_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_19_2_3_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_19_2_3_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_19_2_4_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_19_2_4_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_19_2_4_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_19_2_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_19_2_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_19_2_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_19_2_WITH_CKBI_1_98_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_19_2_WITH_CKBI_1_98_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_19_2_WITH_CKBI_1_98_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_19_3_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_19_3_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_19_3_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_19_4_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_19_4_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_19_4_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_19_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_19_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_19_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_20_1_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_20_1_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_20_1_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_20_2_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_20_2_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_20_2_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_20_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_20_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_20_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_21_1_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_21_1_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_21_1_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_21_2_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_21_2_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_21_2_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_21_3_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_21_3_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_21_3_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_21_4_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_21_4_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_21_4_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_21_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_21_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_21_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_22_1_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_22_1_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_22_1_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_22_2_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_22_2_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_22_2_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_22_3_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_22_3_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_22_3_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_22_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_22_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_22_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_23_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_23_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_23_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+server	nss:NSS_3_24_RTM	1.0	tls10	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+srv-auth	nss:NSS_3_24_RTM	1.0	tls10	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+server	nss:NSS_3_24_RTM	1.0	bb-oracle	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+client	nss:NSS_3_24_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_24_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+server	nss:NSS_3_24_RTM	1.2	tls12	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+srv-auth	nss:NSS_3_24_RTM	1.2	tls12	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+client	nss:NSS_3_24_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+server	nss:NSS_3_25_1_RTM	1.0	tls10	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+srv-auth	nss:NSS_3_25_1_RTM	1.0	tls10	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+server	nss:NSS_3_25_1_RTM	1.0	bb-oracle	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+client	nss:NSS_3_25_1_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_25_1_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+server	nss:NSS_3_25_1_RTM	1.2	tls12	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+srv-auth	nss:NSS_3_25_1_RTM	1.2	tls12	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+client	nss:NSS_3_25_1_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+server	nss:NSS_3_25_RTM	1.0	tls10	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+srv-auth	nss:NSS_3_25_RTM	1.0	tls10	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+server	nss:NSS_3_25_RTM	1.0	bb-oracle	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+client	nss:NSS_3_25_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_25_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+server	nss:NSS_3_25_RTM	1.2	tls12	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+srv-auth	nss:NSS_3_25_RTM	1.2	tls12	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+client	nss:NSS_3_25_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+server	nss:NSS_3_26_1_RTM	1.0	tls10	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+srv-auth	nss:NSS_3_26_1_RTM	1.0	tls10	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+server	nss:NSS_3_26_1_RTM	1.0	bb-oracle	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+client	nss:NSS_3_26_1_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_26_1_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+server	nss:NSS_3_26_1_RTM	1.2	tls12	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+srv-auth	nss:NSS_3_26_1_RTM	1.2	tls12	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+client	nss:NSS_3_26_1_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+server	nss:NSS_3_26_2_RTM	1.0	tls10	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+srv-auth	nss:NSS_3_26_2_RTM	1.0	tls10	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+server	nss:NSS_3_26_2_RTM	1.0	bb-oracle	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+client	nss:NSS_3_26_2_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_26_2_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+server	nss:NSS_3_26_2_RTM	1.2	tls12	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+srv-auth	nss:NSS_3_26_2_RTM	1.2	tls12	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+client	nss:NSS_3_26_2_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+server	nss:NSS_3_26_RTM	1.0	tls10	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+srv-auth	nss:NSS_3_26_RTM	1.0	tls10	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+server	nss:NSS_3_26_RTM	1.0	bb-oracle	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+client	nss:NSS_3_26_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_26_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+server	nss:NSS_3_26_RTM	1.2	tls12	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+srv-auth	nss:NSS_3_26_RTM	1.2	tls12	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+client	nss:NSS_3_26_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+server	nss:NSS_3_27_1_RTM	1.0	tls10	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+srv-auth	nss:NSS_3_27_1_RTM	1.0	tls10	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+server	nss:NSS_3_27_1_RTM	1.0	bb-oracle	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+client	nss:NSS_3_27_1_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_27_1_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+server	nss:NSS_3_27_1_RTM	1.2	tls12	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+srv-auth	nss:NSS_3_27_1_RTM	1.2	tls12	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+client	nss:NSS_3_27_1_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+server	nss:NSS_3_27_2_RTM	1.0	tls10	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+srv-auth	nss:NSS_3_27_2_RTM	1.0	tls10	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+server	nss:NSS_3_27_2_RTM	1.0	bb-oracle	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+client	nss:NSS_3_27_2_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_27_2_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+server	nss:NSS_3_27_2_RTM	1.2	tls12	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+srv-auth	nss:NSS_3_27_2_RTM	1.2	tls12	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+client	nss:NSS_3_27_2_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+server	nss:NSS_3_27_RTM	1.0	tls10	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+srv-auth	nss:NSS_3_27_RTM	1.0	tls10	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+server	nss:NSS_3_27_RTM	1.0	bb-oracle	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+client	nss:NSS_3_27_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_27_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+server	nss:NSS_3_27_RTM	1.2	tls12	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+srv-auth	nss:NSS_3_27_RTM	1.2	tls12	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+client	nss:NSS_3_27_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+server	nss:NSS_3_28_1_RTM	1.0	tls10	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+srv-auth	nss:NSS_3_28_1_RTM	1.0	tls10	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+server	nss:NSS_3_28_1_RTM	1.0	bb-oracle	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+client	nss:NSS_3_28_1_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_28_1_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+server	nss:NSS_3_28_1_RTM	1.2	tls12	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+srv-auth	nss:NSS_3_28_1_RTM	1.2	tls12	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+client	nss:NSS_3_28_1_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+server	nss:NSS_3_28_2_RTM	1.0	tls10	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+srv-auth	nss:NSS_3_28_2_RTM	1.0	tls10	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+server	nss:NSS_3_28_2_RTM	1.0	bb-oracle	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+client	nss:NSS_3_28_2_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_28_2_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+server	nss:NSS_3_28_2_RTM	1.2	tls12	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+srv-auth	nss:NSS_3_28_2_RTM	1.2	tls12	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+client	nss:NSS_3_28_2_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+server	nss:NSS_3_28_3_RTM	1.0	tls10	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+srv-auth	nss:NSS_3_28_3_RTM	1.0	tls10	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+server	nss:NSS_3_28_3_RTM	1.0	bb-oracle	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+client	nss:NSS_3_28_3_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_28_3_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+server	nss:NSS_3_28_3_RTM	1.2	tls12	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+srv-auth	nss:NSS_3_28_3_RTM	1.2	tls12	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+client	nss:NSS_3_28_3_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+server	nss:NSS_3_28_4_RTM	1.0	tls10	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+srv-auth	nss:NSS_3_28_4_RTM	1.0	tls10	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+server	nss:NSS_3_28_4_RTM	1.0	bb-oracle	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+client	nss:NSS_3_28_4_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_28_4_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+server	nss:NSS_3_28_4_RTM	1.2	tls12	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+srv-auth	nss:NSS_3_28_4_RTM	1.2	tls12	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+client	nss:NSS_3_28_4_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+server	nss:NSS_3_28_5_RTM	1.0	tls10	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+srv-auth	nss:NSS_3_28_5_RTM	1.0	tls10	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+server	nss:NSS_3_28_5_RTM	1.0	bb-oracle	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+client	nss:NSS_3_28_5_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_28_5_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+server	nss:NSS_3_28_5_RTM	1.2	tls12	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+srv-auth	nss:NSS_3_28_5_RTM	1.2	tls12	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+client	nss:NSS_3_28_5_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+server	nss:NSS_3_28_6_RTM	1.0	tls10	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+srv-auth	nss:NSS_3_28_6_RTM	1.0	tls10	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+server	nss:NSS_3_28_6_RTM	1.0	bb-oracle	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+client	nss:NSS_3_28_6_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_28_6_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+server	nss:NSS_3_28_6_RTM	1.2	tls12	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+srv-auth	nss:NSS_3_28_6_RTM	1.2	tls12	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+client	nss:NSS_3_28_6_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+server	nss:NSS_3_28_RTM	1.0	tls10	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+srv-auth	nss:NSS_3_28_RTM	1.0	tls10	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+server	nss:NSS_3_28_RTM	1.0	bb-oracle	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+client	nss:NSS_3_28_RTM	1.0	tls10	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+client	nss:NSS_3_28_RTM	1.0	freak	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+server	nss:NSS_3_28_RTM	1.2	tls12	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+srv-auth	nss:NSS_3_28_RTM	1.2	tls12	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+client	nss:NSS_3_28_RTM	1.2	tls12	# guess: NSS 3.15 clients never connect; 3.16-3.36 use the same kind of launch script
+server	nss:NSS_3_37_1_RTM	1.0	tls10	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+srv-auth	nss:NSS_3_37_1_RTM	1.0	tls10	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+server	nss:NSS_3_37_1_RTM	1.0	bb-oracle	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+server	nss:NSS_3_37_1_RTM	1.2	tls12	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+srv-auth	nss:NSS_3_37_1_RTM	1.2	tls12	# guess: every observed NSS server in TLS 1.0/1.2 timed out
+
+# Erlang (servers; OTP 20: TLS 1.0 only)
+server	erlang:OTP-20.0	1.0	tls10	# observed: 2 of 2 runs failed
