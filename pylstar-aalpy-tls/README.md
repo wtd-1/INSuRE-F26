@@ -55,6 +55,12 @@ Inferring a client can be done in a similar way.
 
 This writes `final.dot` and `final.svg` into the results directory. A `.automaton` file can be given instead of a directory, and the scenario (e.g. `server.tls13`) can be passed as a second argument when it cannot be guessed from the directory name.
 
+### Viewing committed campaign results
+
+Campaigns run with `run-experiments.sh` are committed only as two zips in `results/<campaign>/archive/`: `<campaign>-data.zip`, the raw runs with their graphs, and `<campaign>-analysis.zip`, the analysis tables. [`explore-results.ipynb`](explore-results.ipynb) shows a campaign's tables and graphs straight from those zips, with no Docker and nothing to unzip. It needs Python 3 with `pip install pandas ipykernel` (plus `ipywidgets` for its interactive browser); open it in VS Code or Jupyter.
+
+See [docs/reproducing-the-paper.md](docs/reproducing-the-paper.md), sections 6 and 8.
+
 
 You can run `tlsprint` on the different stacks using the following commands:
 

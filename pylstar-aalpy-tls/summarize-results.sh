@@ -1,13 +1,22 @@
 #!/bin/bash
 #
-# Summarize inference results into CSV tables (see tools/analysis/summarize.py
-# and docs/reproducing-the-paper.md).
+# Summarize inference results into CSV tables and graphs, and zip them with the
+# raw data (see tools/analysis/summarize.py and docs/reproducing-the-paper.md).
 #
-# Usage: ./summarize-results.sh [results-dir] [--no-bdist]
+# Usage: ./summarize-results.sh [results-dir] [--no-bdist] [--no-graphs] [--rerender] [--no-zip]
 #
-#   results-dir defaults to results/. Every inference folder below it is read,
-#   and the tables are written to <results-dir>/analysis/. --no-bdist skips the
-#   (slower) distinguishing bound computation.
+#   results-dir defaults to results/; usually it is one campaign, results/NAME.
+#   Every inference folder below it is read, and the tables are written to
+#   <results-dir>/analysis/. Every run with a final.automaton gets final.dot
+#   and final.svg (as ./automaton2dot.sh draws them). Then data/ and analysis/
+#   (both git-ignored) are zipped to results/NAME/archive/NAME-data.zip and
+#   NAME-analysis.zip, the part that is committed. explore-results.ipynb shows
+#   the tables and graphs from those zips.
+#
+#   --no-bdist   skip the (slower) distinguishing bound computation
+#   --no-graphs  draw no graphs
+#   --rerender   redraw graphs that are already up to date
+#   --no-zip     do not write the archives
 #
 # Needs the tls-test-bed/automaton2dot image (make containers/tools/automaton2dot.docker).
 
@@ -23,6 +32,7 @@ SCRIPTDIR="$(cd "$(dirname "$0")" && pwd)"
 docker run --rm \
            --user "$(id -u):$(id -g)" \
            -e PYTHONWARNINGS=ignore \
+           -e RESULTS_NAME="$(basename "$TARGET")" \
            -v "$TARGET":/data \
            -v "$SCRIPTDIR/tools/analysis":/analysis:ro \
            tls-test-bed/automaton2dot python /analysis/summarize.py /data "$@"

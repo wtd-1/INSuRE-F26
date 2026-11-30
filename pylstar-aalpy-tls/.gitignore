@@ -5,6 +5,20 @@ containers
 __pycache__/
 *.pyc
 
+# Jupyter (explore-results.ipynb)
+.ipynb_checkpoints/
+
+# Campaigns: only results/<campaign>/archive/ is committed. summarize-results.sh
+# zips the raw results, data/ (run folders, runner.log), and the tables,
+# analysis/, into archive/<campaign>-data.zip and archive/<campaign>-analysis.zip.
+# (results/analysis/ is the analysis of all campaigns at once.)
+results/*/data/
+results/analysis/
+results/*/analysis/
+# left over by an interrupted summarize-results.sh
+results/archive/*.tmp
+results/*/archive/*.tmp
+
 # Campaign runner internals: docker build logs, .lock and pending-* markers
 results/**/.runner/
 

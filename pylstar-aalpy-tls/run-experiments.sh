@@ -12,7 +12,7 @@
 # prefix is optional). Fields are separated by tabs or spaces.
 #
 # Options:
-#   --campaign NAME     results go to results/NAME/ (default: campaign-<date>)
+#   --campaign NAME     results go to results/NAME/data/ (default: campaign-<date>)
 #   --inferers LIST     comma-separated inferer images, without tls-test-bed/
 #                       (default: pylstar-tls,pylstar-tls-lsharp, i.e. L* and L#)
 #   --repeat R          run every experiment R times (default: 1)
@@ -25,10 +25,13 @@
 #   --skip-done         skip runs whose result folder already has final.automaton
 #   --dry-run           print the runs and commands without executing them
 #
-# Per run, results/NAME/<run>/ holds pylstar-tls's usual files plus:
+# Per run, results/NAME/data/<run>/ holds pylstar-tls's usual files plus:
 #   console.log   everything the inference printed (live progress, L# timing)
 #   run.tsv       metadata: command, start/end time, wall time, exit status, load
-# results/NAME/runner.log has one START/END line per run.
+# results/NAME/data/runner.log has one START/END line per run. data/ is
+# git-ignored; ./summarize-results.sh results/NAME writes the tables and graphs
+# to results/NAME/analysis/ and a zip of data/ to results/NAME/archive/.
+# Runner internals (build logs, locks) are in results/NAME/.runner/.
 
 set -e
 
@@ -40,7 +43,7 @@ cd "$SCRIPTDIR"
 # ---------------------------------------------------------------------------
 
 log_line() {
-    echo "$(date '+%Y-%m-%dT%H:%M:%S') $*" >> "$CAMPAIGN_DIR/runner.log"
+    echo "$(date '+%Y-%m-%dT%H:%M:%S') $*" >> "$DATA_DIR/runner.log"
 }
 
 image_target() {  # tls-test-bed/<family>:<tag> -> containers/<family>/<tag>.docker
@@ -85,7 +88,7 @@ release_image() {  # decrement the image's pending run count; prune at zero
 run_one() {
     local kind image version scenario extra inferer repeat name safe
     IFS=$'\x1f' read -r kind image version scenario extra inferer repeat name safe <<< "$1"
-    local outdir="$CAMPAIGN_DIR/$name"
+    local outdir="$DATA_DIR/$name"
 
     if [ "$SKIP_DONE" = 1 ] && [ -f "$outdir/final.automaton" ]; then
         log_line "SKIP  $name (already done)"
@@ -184,7 +187,7 @@ fi
 # ---------------------------------------------------------------------------
 
 usage() {
-    sed -n '3,30p' "$0" | sed 's/^# \{0,1\}//'
+    sed -n '3,34p' "$0" | sed 's/^# \{0,1\}//'
     exit "${1:-1}"
 }
 
@@ -220,7 +223,8 @@ done
 [ ${#FILES[@]} -gt 0 ] || usage
 
 CAMPAIGN_DIR="results/$CAMPAIGN"
-export CAMPAIGN CAMPAIGN_DIR EQ MAX_TIME BUILD PRUNE SKIP_DONE JOBS SCRIPTDIR
+DATA_DIR="$CAMPAIGN_DIR/data"   # run folders and runner.log (git-ignored, zipped by summarize-results.sh)
+export CAMPAIGN CAMPAIGN_DIR DATA_DIR EQ MAX_TIME BUILD PRUNE SKIP_DONE JOBS SCRIPTDIR
 
 slug() {  # make a string safe for a folder name
     # printf, not echo: echo would swallow arguments such as -E
@@ -271,19 +275,19 @@ if [ "$DRY_RUN" = 1 ]; then
     while IFS=$'\x1f' read -r kind image version scenario extra inferer repeat name safe; do
         case "$kind" in server) s=infer-server.sh ;; srv-auth) s=infer-srv-auth.sh ;; client) s=infer-client.sh ;; esac
         case " $extra " in *" -E "*) e="" ;; *) e="-E $EQ" ;; esac
-        echo "[$name] INFERER_IMAGE=tls-test-bed/$inferer RESULTS_DIR=$CAMPAIGN_DIR/$name ./$s $image $version $scenario $extra $e"
+        echo "[$name] INFERER_IMAGE=tls-test-bed/$inferer RESULTS_DIR=$DATA_DIR/$name ./$s $image $version $scenario $extra $e"
     done < "$RUNS.sorted"
     exit 0
 fi
 
 command -v flock >/dev/null || { echo "flock is required (util-linux)" >&2; exit 1; }
-mkdir -p "$CAMPAIGN_DIR/.runner"
+mkdir -p "$CAMPAIGN_DIR/.runner" "$DATA_DIR"
 # Pending run count per image, for --prune.
 cut -d$'\x1f' -f9 "$RUNS.sorted" | sort | uniq -c | while read -r count safe; do
     echo "$count" > "$CAMPAIGN_DIR/.runner/pending-$safe"
 done
 log_line "CAMPAIGN $CAMPAIGN runs=$N_RUNS images=$N_IMAGES jobs=$JOBS eq=$EQ inferers=$INFERERS repeat=$REPEAT"
-echo "Progress: tail -f $CAMPAIGN_DIR/runner.log"
+echo "Progress: tail -f $DATA_DIR/runner.log"
 
 xargs -d '\n' -P "$JOBS" -n 1 "$SCRIPTDIR/$(basename "$0")" --internal-run < "$RUNS.sorted"
 

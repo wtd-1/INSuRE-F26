@@ -4,10 +4,20 @@
 Run through ../../summarize-results.sh (inside the tls-test-bed/automaton2dot
 image, which provides pylstar-tls v0.5's analysis code).
 
-Usage: summarize.py <directory> [--no-bdist]
+Usage: summarize.py <directory> [--no-bdist] [--no-graphs] [--rerender] [--no-zip]
 
-Every folder below <directory> that looks like an inference result (it has
-N.stats, final.automaton or run.tsv) is one run. Writes <directory>/analysis/:
+<directory> is a campaign (results/<campaign>, whose runs are in data/), a
+folder of campaigns such as results/, or any folder of inference results.
+Every folder below it that looks like an inference result (it has N.stats,
+final.automaton or run.tsv) is one run.
+
+In every run folder with a final.automaton, final.dot and final.svg are drawn
+with pylstar-tls's automaton2dot.py (the image's /render.sh, as
+../../automaton2dot.sh does), unless they are already newer than the automaton
+(--rerender redraws them all, --no-graphs skips this). They are viewed with
+../../explore-results.ipynb, which reads them from the campaign's data zip.
+
+Writes <directory>/analysis/:
 
   runs.csv          one row per run: identity, status, states, rounds, model
                     hash, BDist, timings (learning vs equivalence check), costs,
@@ -19,15 +29,32 @@ N.stats, final.automaton or run.tsv) is one run. Writes <directory>/analysis/:
   findings.csv      runs with security results or a non-working handshake
   failed.tsv        failed / timed out runs, ready for run-experiments.sh,
                     with --timeout 3 added
+
+Then both folders are compressed into archive/, the only part of a campaign
+that is committed (data/ and analysis/ are git-ignored); the folders are kept:
+
+  <campaign>/archive/<campaign>-data.zip      data/ of every campaign (a folder
+                    with a data/ sub-folder: <directory> itself, or each
+                    campaign directly below it), with the file times
+  <directory>/archive/<directory>-analysis.zip  analysis/, with a fixed date
+
+The zips are deterministic (sorted entries), so each is only rewritten when
+the folder's contents changed. Unzip them in their folder to restore data/ and
+analysis/. --no-zip skips this.
 """
 
 import csv
+import filecmp
 import glob
 import os
 import re
+import shutil
 import statistics
+import subprocess
 import sys
 import time
+import zipfile
+from concurrent.futures import ThreadPoolExecutor
 
 V05_SRC = os.environ.get("PYLSTAR_TLS_V05_SRC", "/opt/pylstar-tls-v0.5/src")
 sys.path.insert(0, V05_SRC)
@@ -35,6 +62,14 @@ sys.path.insert(0, V05_SRC)
 # pylint: disable=wrong-import-position
 from automata.automata import fingerprint_automata, load_automaton_from_file
 import automaton2dot
+
+# Renders one automaton (tools/automaton2dot/render.sh, installed in the image)
+RENDER_SH = os.environ.get("RENDER_SH", "/render.sh")
+DATA_DIR = "data"
+ARCHIVE_DIR = "archive"
+ANALYSIS_DIR = "analysis"
+# Real name of <directory>: summarize-results.sh mounts it as /data
+ROOT_NAME = os.environ.get("RESULTS_NAME")
 
 LSTAR = "pylstar-tls"
 LSHARP = "pylstar-tls-lsharp"
@@ -411,12 +446,111 @@ def failed_rows(rows, metas):
 
 
 # ---------------------------------------------------------------------------
+# Graphs and archives
+# ---------------------------------------------------------------------------
+
+
+def render_one(automaton_file, key):
+    proc = subprocess.run([RENDER_SH, key, automaton_file], stdout=subprocess.PIPE,
+                          stderr=subprocess.STDOUT, universal_newlines=True, check=False)
+    return proc.returncode, proc.stdout
+
+
+def render_graphs(root, rows, rerender):
+    """final.dot + final.svg for every run with a final.automaton.
+
+    Skips graphs newer than their automaton unless rerender. Returns
+    (drawn, up to date, failed).
+    """
+    todo, up_to_date = [], 0
+    for row in rows:
+        folder = os.path.join(root, row["name"])
+        automaton = os.path.join(folder, "final.automaton")
+        if not os.path.exists(automaton):
+            continue
+        svg = os.path.join(folder, "final.svg")
+        if not rerender and os.path.exists(svg) and os.path.getmtime(svg) >= os.path.getmtime(automaton):
+            up_to_date += 1
+            continue
+        todo.append((row["name"], os.path.abspath(automaton), automaton2dot_key(row["kind"], row["scenario"])))
+    if todo and not os.path.exists(RENDER_SH):
+        print(f"warning: {RENDER_SH} not found (not in the automaton2dot image?): "
+              f"{len(todo)} graphs not drawn", file=sys.stderr)
+        return 0, up_to_date, len(todo)
+
+    failed = 0
+    with ThreadPoolExecutor(max_workers=os.cpu_count() or 2) as pool:
+        results = pool.map(lambda job: render_one(job[1], job[2]), todo)
+        for (name, _, key), (code, output) in zip(todo, results):
+            if code != 0:
+                failed += 1
+                tail = "\n    ".join(output.strip().splitlines()[-5:])
+                print(f"warning: cannot draw {name} ({key}), exit {code}:\n    {tail}", file=sys.stderr)
+    return len(todo) - failed, up_to_date, failed
+
+
+def campaign_dirs(root):
+    """<root> if it is a campaign (has data/), else the campaigns right below it."""
+    if os.path.isdir(os.path.join(root, DATA_DIR)):
+        return [root]
+    candidates = (os.path.join(root, name) for name in sorted(os.listdir(root)))
+    return [d for d in candidates if os.path.isdir(os.path.join(d, DATA_DIR))]
+
+
+def folder_name(folder, root):
+    """Name of a folder, with <directory>'s own name taken from RESULTS_NAME."""
+    if ROOT_NAME and os.path.abspath(folder) == os.path.abspath(root):
+        return ROOT_NAME
+    return os.path.basename(os.path.abspath(folder))
+
+
+ZIP_EPOCH = (1980, 1, 1, 0, 0, 0)  # earliest date a zip entry can carry
+
+
+def zip_folder(base, name, sub, keep_times):
+    """<base>/<sub>/ -> <base>/archive/<name>-<sub>.zip (<sub>/ itself is kept).
+
+    Entries are <sub>/..., so unzipping in <base> restores the folder. They are
+    sorted, and carry either their file times (keep_times) or a fixed date, so
+    the same folder gives the same zip: the existing zip is only replaced when
+    something changed. With a fixed date only the contents count, for folders
+    that are rewritten on every run, such as analysis/.
+    Returns (zip path, number of files, whether the zip changed).
+    """
+    source = os.path.join(base, sub)
+    out_dir = os.path.join(base, ARCHIVE_DIR)
+    os.makedirs(out_dir, exist_ok=True)
+    out = os.path.join(out_dir, f"{name}-{sub}.zip")
+    tmp = out + ".tmp"
+    count = 0
+    with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as archive:
+        for folder, dirs, files in os.walk(source):
+            dirs.sort()
+            for filename in sorted(files):
+                path = os.path.join(folder, filename)
+                arcname = os.path.relpath(path, base).replace(os.sep, "/")
+                stat = os.stat(path)
+                date = time.gmtime(max(stat.st_mtime, 315532800))[:6] if keep_times else ZIP_EPOCH
+                info = zipfile.ZipInfo(arcname, date_time=date)
+                info.compress_type = zipfile.ZIP_DEFLATED
+                info.external_attr = (stat.st_mode & 0xFFFF) << 16
+                with open(path, "rb") as src, archive.open(info, "w") as dst:
+                    shutil.copyfileobj(src, dst, 1 << 20)
+                count += 1
+    if os.path.exists(out) and filecmp.cmp(out, tmp, shallow=False):
+        os.remove(tmp)
+        return out, count, False
+    os.replace(tmp, out)
+    return out, count, True
+
+
+# ---------------------------------------------------------------------------
 
 
 def find_runs(root):
     runs = []
     for folder, dirs, files in os.walk(root):
-        dirs[:] = [d for d in dirs if d not in ("analysis", ".runner")]
+        dirs[:] = [d for d in dirs if d not in (ANALYSIS_DIR, ARCHIVE_DIR, ".runner")]
         if "run.tsv" in files or "final.automaton" in files or any(f.endswith(".stats") for f in files):
             runs.append(folder)
             dirs[:] = []
@@ -424,12 +558,17 @@ def find_runs(root):
 
 
 def main():
+    usage = "usage: summarize.py <directory> [--no-bdist] [--no-graphs] [--rerender] [--no-zip]"
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    if len(args) != 1:
-        sys.exit("usage: summarize.py <directory> [--no-bdist]")
+    options = [a for a in sys.argv[1:] if a.startswith("--")]
+    unknown = [o for o in options if o not in ("--no-bdist", "--no-graphs", "--rerender", "--no-zip")]
+    if len(args) != 1 or unknown:
+        sys.exit(f"unknown option {unknown[0]}\n{usage}" if unknown else usage)
     root = args[0]
-    with_bdist = "--no-bdist" not in sys.argv
-    out_dir = os.path.join(root, "analysis")
+    with_bdist = "--no-bdist" not in options
+    with_graphs = "--no-graphs" not in options
+    with_zip = "--no-zip" not in options
+    out_dir = os.path.join(root, ANALYSIS_DIR)
     os.makedirs(out_dir, exist_ok=True)
 
     rows, automata, metas = [], {}, {}
@@ -446,6 +585,9 @@ def main():
         metas[relative] = meta
         if automaton is not None:
             automata[relative] = automaton
+
+    if with_graphs:
+        drawn, up_to_date, graph_failures = render_graphs(root, rows, "--rerender" in options)
 
     write_csv(os.path.join(out_dir, "runs.csv"), rows, RUN_COLUMNS)
     comparisons = compare_table(rows)
@@ -471,7 +613,23 @@ def main():
     print("Classes (identical state machines):")
     print("\n".join(class_summary) if class_summary else "  none")
     print(f"{len(findings)} runs with findings, {len(failed)} failed or timed out")
+    if with_graphs:
+        print(f"Graphs: {drawn} drawn, {up_to_date} already up to date"
+              + (f", {graph_failures} failed (see warnings)" if graph_failures else ""))
     print(f"Tables written to {out_dir}/")
+
+    if with_zip:
+        campaigns = campaign_dirs(root)
+        for campaign in campaigns:
+            report_zip(campaign, *zip_folder(campaign, folder_name(campaign, root), DATA_DIR, keep_times=True),
+                       DATA_DIR)
+        if not campaigns:
+            print(f"No {DATA_DIR}/ folder in {root} or its sub-folders: no data archived")
+        report_zip(root, *zip_folder(root, folder_name(root, root), ANALYSIS_DIR, keep_times=False), ANALYSIS_DIR)
+
+
+def report_zip(base, path, count, changed, sub):
+    print(f"{'Archived' if changed else 'Unchanged'}: {count} files of {os.path.join(base, sub)}/ in {path}")
 
 
 if __name__ == "__main__":
