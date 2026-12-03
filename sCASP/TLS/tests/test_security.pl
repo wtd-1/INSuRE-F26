@@ -258,6 +258,83 @@ test_reject_modified_client_handshake :-
     ).
 
 % --------------------------------------------------
+% Test 13: Client sends application data successfully
+% --------------------------------------------------
+
+test_client_application_data_delivery :-
+
+    client_sends_application_data(
+        application_request,
+        EncryptedClientFinished,
+        EncryptedApplicationData
+    ),
+
+    server_receives_client_application_data(
+        EncryptedClientFinished,
+        EncryptedApplicationData,
+        application_request
+    ).
+
+
+% --------------------------------------------------
+% Test 14: Client uses the client application key
+% --------------------------------------------------
+
+test_client_application_data_uses_client_key :-
+
+    client_sends_application_data(
+        application_request,
+        _,
+        enc(application_request, ClientApplicationKey)
+    ),
+
+    tls13_security_keys(
+        keys(_, _, ExpectedClientApplicationKey, _)
+    ),
+
+    ClientApplicationKey = ExpectedClientApplicationKey.
+
+
+% --------------------------------------------------
+% Test 15: Server rejects data encrypted with SAK
+% --------------------------------------------------
+
+test_server_rejects_wrong_application_key :-
+
+    client_sends_application_data(
+        application_request,
+        EncryptedClientFinished,
+        _
+    ),
+
+    tls13_security_keys(
+        keys(_, _, _, ServerApplicationKey)
+    ),
+
+    not server_receives_client_application_data(
+        EncryptedClientFinished,
+        enc(application_request, ServerApplicationKey),
+        _
+    ).
+
+
+% --------------------------------------------------
+% Test 16: Server rejects data before client Finished
+% --------------------------------------------------
+
+test_server_rejects_application_data_before_finished :-
+
+    tls13_security_keys(
+        keys(_, _, ClientApplicationKey, _)
+    ),
+
+    not server_receives_client_application_data(
+        mallory_finished,
+        enc(application_request, ClientApplicationKey),
+        _
+    ).
+
+% --------------------------------------------------
 % Run all tests
 % --------------------------------------------------
 

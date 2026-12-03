@@ -295,6 +295,107 @@ client_completes_handshake(
     ).
 
 % --------------------------------------------------
+% 8.2 Server validates client Finished
+% --------------------------------------------------
+
+server_accepts_client_finished(EncryptedClientFinished) :-
+
+    % Reconstruct the server handshake transcript.
+    server_finished_transcript(
+        cr,
+        sr,
+        client_x,
+        server_y,
+        server,
+        server_pk,
+        ca,
+        server_sk,
+        ServerTranscript
+    ),
+
+    % Derive both handshake traffic keys.
+    tls13_security_keys(
+        keys(ClientHandshakeKey, ServerHandshakeKey, _, _)
+    ),
+
+    % Generate the expected server Finished.
+    server_finished(
+        ServerTranscript,
+        ServerHandshakeKey,
+        ServerFinished
+    ),
+
+    % Generate the expected encrypted client Finished.
+    tls13_client_finished(
+        ServerTranscript,
+        ServerFinished,
+        ClientHandshakeKey,
+        ExpectedEncryptedClientFinished
+    ),
+
+    % Accept only the expected client Finished.
+    EncryptedClientFinished =
+        ExpectedEncryptedClientFinished.
+
+% --------------------------------------------------
+% 8.3 Client sends application data
+% --------------------------------------------------
+
+client_sends_application_data(
+    Plaintext,
+    EncryptedClientFinished,
+    EncryptedApplicationData
+) :-
+
+    % Construct the genuine server authentication data.
+    honest_server_authentication(
+        Certificate,
+        CertificateVerify,
+        ServerFinished
+    ),
+
+    % Complete server authentication and client handshake.
+    client_completes_handshake(
+        Certificate,
+        CertificateVerify,
+        ServerFinished,
+        EncryptedClientFinished
+    ),
+
+    % Derive the client application traffic key.
+    tls13_security_keys(
+        keys(_, _, ClientApplicationKey, _)
+    ),
+
+    % Encrypt the application data.
+    EncryptedApplicationData =
+        enc(Plaintext, ClientApplicationKey).
+
+% --------------------------------------------------
+% 8.4 Server receives client application data
+% --------------------------------------------------
+
+server_receives_client_application_data(
+    EncryptedClientFinished,
+    EncryptedApplicationData,
+    Plaintext
+) :-
+
+    % The server must first accept the client's Finished.
+    server_accepts_client_finished(
+        EncryptedClientFinished
+    ),
+
+    % Derive the client application traffic key.
+    tls13_security_keys(
+        keys(_, _, ClientApplicationKey, _)
+    ),
+
+    % Decrypt using the client-to-server application key.
+    EncryptedApplicationData =
+        enc(Plaintext, ClientApplicationKey).
+
+% --------------------------------------------------
 % 9. Construct the honest server authentication data
 % --------------------------------------------------
 
