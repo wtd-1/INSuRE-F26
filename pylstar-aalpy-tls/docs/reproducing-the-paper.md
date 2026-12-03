@@ -491,6 +491,16 @@ folder gets its own data zip, and `results/analysis/` goes to `results/archive/r
 by hand with `infer-*.sh` (no data zip: they have no `data/`). Only a campaign, a folder with `data/`, gets a
 notebook: analyse each campaign on its own to refresh its notebook.
 
+To gather the graphs of some runs in one folder, without unzipping anything, use `tools/analysis/extract_automata.py`
+(Python 3, standard library only, runs on the host). It filters a campaign's `runs.csv` and copies each matching
+run's `final.svg` (or `.dot` / `.automaton`) to `results/<campaign>/extracted/` (git-ignored), with an `index.csv`:
+```sh
+python tools/analysis/extract_automata.py full-paper --kind server --tls-version 1.3 --inferer lsharp
+python tools/analysis/extract_automata.py full-paper --stack 'openssl_OpenSSL_1_0_1*' --format all --group-by inferer
+python tools/analysis/extract_automata.py full-paper --where 'security_results!=' --list   # only list them
+python tools/analysis/extract_automata.py full-paper -i    # asks for each filter, showing the values present
+```
+
 ### 8.1 Graphs and the campaign notebook
 Every campaign has its own notebook, `results/<campaign>/analysis/explore-<campaign>.ipynb`, written by
 `summarize-results.sh` and committed inside the analysis zip. To open it from a clone:
