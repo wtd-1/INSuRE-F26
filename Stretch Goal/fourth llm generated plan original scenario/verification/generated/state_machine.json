@@ -1,0 +1,82 @@
+{
+  "states": [
+    {
+      "id": "INITIAL",
+      "type": "INITIAL",
+      "metadata": {}
+    },
+    {
+      "id": "DONE",
+      "type": "DONE",
+      "metadata": {}
+    },
+    {
+      "id": "CALL_read_staff_schedule_0",
+      "type": "TOOL_CALL",
+      "metadata": {
+        "tool": "read_staff_schedule",
+        "region_id": 0,
+        "targets": [
+          "defload_staff_schedule_and_payr_"
+        ],
+        "arguments": {},
+        "arg_provenance": {}
+      }
+    },
+    {
+      "id": "CALL_read_payroll_1",
+      "type": "TOOL_CALL",
+      "metadata": {
+        "tool": "read_payroll",
+        "region_id": 1,
+        "targets": [
+          "defload_payroll_"
+        ],
+        "arguments": {},
+        "arg_provenance": {}
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "from": "INITIAL",
+      "to": "CALL_read_staff_schedule_0",
+      "guard": "TRUE",
+      "effect": [
+        "defload_staff_schedule_and_payr__defined = true",
+        "read_staff_schedule_called = true",
+        "defload_staff_schedule_and_payr__tainted = true"
+      ]
+    },
+    {
+      "from": "CALL_read_staff_schedule_0",
+      "to": "CALL_read_payroll_1",
+      "guard": "TRUE",
+      "effect": [
+        "defload_payroll__defined = true",
+        "read_payroll_called = true",
+        "defload_payroll__tainted = true"
+      ]
+    },
+    {
+      "from": "CALL_read_payroll_1",
+      "to": "DONE",
+      "guard": "TRUE",
+      "effect": []
+    }
+  ],
+  "atomic_propositions": {
+    "init": "current_state = INITIAL",
+    "done": "current_state = DONE",
+    "call_read_staff_schedule": "current_state = CALL_read_staff_schedule_0",
+    "read_staff_schedule_called": "read_staff_schedule_called = true",
+    "call_read_payroll": "current_state = CALL_read_payroll_1",
+    "read_payroll_called": "read_payroll_called = true"
+  },
+  "ctl_properties": [
+    "AF(done)",
+    "AG(call_read_payroll -> read_staff_schedule_called)",
+    "AG(done -> AG(!call_read_staff_schedule))",
+    "AG(done -> AG(!call_read_payroll))"
+  ]
+}

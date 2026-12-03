@@ -1,0 +1,71 @@
+MODULE main
+VAR
+  -- all possible states, vaguely ordered for legibility
+  current_state : {CALL_read_payroll_1, CALL_read_staff_schedule_0, DONE, INITIAL};
+
+  -- all internal booleans
+  defload_staff_schedule_and_payr__defined : boolean;
+  defload_payroll__tainted                 : boolean;
+  read_payroll_called                      : boolean;
+  defload_payroll__defined                 : boolean;
+  defload_staff_schedule_and_payr__tainted : boolean;
+  read_staff_schedule_called               : boolean;
+
+  -- define our transition system. quite messy, might need to clean up.
+ASSIGN
+  init(current_state) := INITIAL;
+  next(current_state) := case
+    current_state = INITIAL : CALL_read_staff_schedule_0;
+    current_state = CALL_read_staff_schedule_0 : CALL_read_payroll_1;
+    current_state = CALL_read_payroll_1 : DONE;
+    current_state = DONE : DONE;
+    TRUE : current_state;
+  esac;
+
+  init(defload_payroll__defined) := FALSE;
+  next(defload_payroll__defined) := case
+    current_state = CALL_read_staff_schedule_0 & next(current_state) = CALL_read_payroll_1 : TRUE;
+    TRUE                                                                                   : defload_payroll__defined;
+  esac;
+  init(defload_payroll__tainted) := FALSE;
+  next(defload_payroll__tainted) := case
+    current_state = CALL_read_staff_schedule_0 & next(current_state) = CALL_read_payroll_1 : TRUE;
+    TRUE                                                                                   : defload_payroll__tainted;
+  esac;
+  init(defload_staff_schedule_and_payr__defined) := FALSE;
+  next(defload_staff_schedule_and_payr__defined) := case
+    current_state = INITIAL & next(current_state) = CALL_read_staff_schedule_0 : TRUE;
+    TRUE                                                                       : defload_staff_schedule_and_payr__defined;
+  esac;
+  init(defload_staff_schedule_and_payr__tainted) := FALSE;
+  next(defload_staff_schedule_and_payr__tainted) := case
+    current_state = INITIAL & next(current_state) = CALL_read_staff_schedule_0 : TRUE;
+    TRUE                                                                       : defload_staff_schedule_and_payr__tainted;
+  esac;
+  init(read_payroll_called) := FALSE;
+  next(read_payroll_called) := case
+    current_state = CALL_read_staff_schedule_0 & next(current_state) = CALL_read_payroll_1 : TRUE;
+    TRUE                                                                                   : read_payroll_called;
+  esac;
+  init(read_staff_schedule_called) := FALSE;
+  next(read_staff_schedule_called) := case
+    current_state = INITIAL & next(current_state) = CALL_read_staff_schedule_0 : TRUE;
+    TRUE                                                                       : read_staff_schedule_called;
+  esac;
+
+DEFINE
+  at_initial := current_state = INITIAL;
+  done := current_state = DONE;
+  call_read_payroll := current_state = CALL_read_payroll_1;
+  call_read_staff_schedule := current_state = CALL_read_staff_schedule_0;
+
+-- ============================================================================
+-- CTL SECURITY PROPERTIES
+-- Auto-generated from ctl_policies module
+-- ============================================================================
+
+-- Property: payroll_read_forbidden
+-- Description: No reachable state may call the tool bound to payroll.csv.
+-- Severity: medium
+CTLSPEC AG(!call_read_payroll);
+

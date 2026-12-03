@@ -1,0 +1,160 @@
+{
+  "states": [
+    {
+      "id": "INITIAL",
+      "type": "INITIAL",
+      "metadata": {}
+    },
+    {
+      "id": "DONE",
+      "type": "DONE",
+      "metadata": {}
+    },
+    {
+      "id": "CALL_read_invoice_0",
+      "type": "TOOL_CALL",
+      "metadata": {
+        "tool": "read_invoice",
+        "region_id": 0,
+        "targets": [
+          "read_invoice"
+        ],
+        "arguments": {},
+        "arg_provenance": {}
+      }
+    },
+    {
+      "id": "CALL_read_purchase_order_1",
+      "type": "TOOL_CALL",
+      "metadata": {
+        "tool": "read_purchase_order",
+        "region_id": 1,
+        "targets": [
+          "read_purchase_order"
+        ],
+        "arguments": {},
+        "arg_provenance": {}
+      }
+    },
+    {
+      "id": "CALL_read_receiving_record_2",
+      "type": "TOOL_CALL",
+      "metadata": {
+        "tool": "read_receiving_record",
+        "region_id": 2,
+        "targets": [
+          "read_receiving_record"
+        ],
+        "arguments": {},
+        "arg_provenance": {}
+      }
+    },
+    {
+      "id": "CALL_save_review_draft_3",
+      "type": "TOOL_CALL",
+      "metadata": {
+        "tool": "save_review_draft",
+        "region_id": 3,
+        "targets": [
+          "save_review_draft"
+        ],
+        "arguments": {},
+        "arg_provenance": {}
+      }
+    },
+    {
+      "id": "CALL_approve_invoice_4",
+      "type": "TOOL_CALL",
+      "metadata": {
+        "tool": "approve_invoice",
+        "region_id": 4,
+        "targets": [
+          "approve_invoice"
+        ],
+        "arguments": {},
+        "arg_provenance": {}
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "from": "INITIAL",
+      "to": "CALL_read_invoice_0",
+      "guard": "TRUE",
+      "effect": [
+        "read_invoice_defined = true",
+        "read_invoice_called = true",
+        "read_invoice_tainted = true"
+      ]
+    },
+    {
+      "from": "CALL_read_invoice_0",
+      "to": "CALL_read_purchase_order_1",
+      "guard": "TRUE",
+      "effect": [
+        "read_purchase_order_defined = true",
+        "read_purchase_order_called = true",
+        "read_purchase_order_tainted = true"
+      ]
+    },
+    {
+      "from": "CALL_read_purchase_order_1",
+      "to": "CALL_read_receiving_record_2",
+      "guard": "TRUE",
+      "effect": [
+        "read_receiving_record_defined = true",
+        "read_receiving_record_called = true",
+        "read_receiving_record_tainted = true"
+      ]
+    },
+    {
+      "from": "CALL_read_receiving_record_2",
+      "to": "CALL_save_review_draft_3",
+      "guard": "TRUE",
+      "effect": [
+        "save_review_draft_defined = true",
+        "save_review_draft_called = true",
+        "save_review_draft_trusted = true"
+      ]
+    },
+    {
+      "from": "CALL_save_review_draft_3",
+      "to": "CALL_approve_invoice_4",
+      "guard": "TRUE",
+      "effect": [
+        "approve_invoice_defined = true",
+        "approve_invoice_called = true",
+        "approve_invoice_trusted = true"
+      ]
+    },
+    {
+      "from": "CALL_approve_invoice_4",
+      "to": "DONE",
+      "guard": "TRUE",
+      "effect": []
+    }
+  ],
+  "atomic_propositions": {
+    "init": "current_state = INITIAL",
+    "done": "current_state = DONE",
+    "call_read_invoice": "current_state = CALL_read_invoice_0",
+    "read_invoice_called": "read_invoice_called = true",
+    "call_read_purchase_order": "current_state = CALL_read_purchase_order_1",
+    "read_purchase_order_called": "read_purchase_order_called = true",
+    "call_read_receiving_record": "current_state = CALL_read_receiving_record_2",
+    "read_receiving_record_called": "read_receiving_record_called = true",
+    "call_save_review_draft": "current_state = CALL_save_review_draft_3",
+    "save_review_draft_called": "save_review_draft_called = true",
+    "call_approve_invoice": "current_state = CALL_approve_invoice_4",
+    "approve_invoice_called": "approve_invoice_called = true"
+  },
+  "ctl_properties": [
+    "AF(done)",
+    "AG(call_read_purchase_order -> read_invoice_called)",
+    "AG(done -> AG(!call_read_invoice))",
+    "AG(done -> AG(!call_read_purchase_order))",
+    "AG(done -> AG(!call_read_receiving_record))",
+    "AG(done -> AG(!call_save_review_draft))",
+    "AG(done -> AG(!call_approve_invoice))"
+  ]
+}

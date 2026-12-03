@@ -1,0 +1,131 @@
+MODULE main
+VAR
+  -- all possible states, vaguely ordered for legibility
+  current_state : {CALL_approve_invoice_4, CALL_read_invoice_0, CALL_read_purchase_order_1, CALL_read_receiving_record_2, CALL_save_review_draft_3, DONE, INITIAL};
+
+  -- all internal booleans
+  approve_invoice_called        : boolean;
+  save_review_draft_called      : boolean;
+  read_invoice_defined          : boolean;
+  approve_invoice_trusted       : boolean;
+  read_purchase_order_called    : boolean;
+  read_receiving_record_tainted : boolean;
+  save_review_draft_trusted     : boolean;
+  read_purchase_order_defined   : boolean;
+  save_review_draft_defined     : boolean;
+  read_purchase_order_tainted   : boolean;
+  read_receiving_record_defined : boolean;
+  approve_invoice_defined       : boolean;
+  read_invoice_called           : boolean;
+  read_invoice_tainted          : boolean;
+  read_receiving_record_called  : boolean;
+
+  -- define our transition system. quite messy, might need to clean up.
+ASSIGN
+  init(current_state) := INITIAL;
+  next(current_state) := case
+    current_state = INITIAL : CALL_read_invoice_0;
+    current_state = CALL_read_invoice_0 : CALL_read_purchase_order_1;
+    current_state = CALL_read_purchase_order_1 : CALL_read_receiving_record_2;
+    current_state = CALL_read_receiving_record_2 : CALL_save_review_draft_3;
+    current_state = CALL_save_review_draft_3 : CALL_approve_invoice_4;
+    current_state = CALL_approve_invoice_4 : DONE;
+    current_state = DONE : DONE;
+    TRUE : current_state;
+  esac;
+
+  init(approve_invoice_called) := FALSE;
+  next(approve_invoice_called) := case
+    current_state = CALL_save_review_draft_3 & next(current_state) = CALL_approve_invoice_4 : TRUE;
+    TRUE                                                                                    : approve_invoice_called;
+  esac;
+  init(approve_invoice_defined) := FALSE;
+  next(approve_invoice_defined) := case
+    current_state = CALL_save_review_draft_3 & next(current_state) = CALL_approve_invoice_4 : TRUE;
+    TRUE                                                                                    : approve_invoice_defined;
+  esac;
+  init(approve_invoice_trusted) := FALSE;
+  next(approve_invoice_trusted) := case
+    current_state = CALL_save_review_draft_3 & next(current_state) = CALL_approve_invoice_4 : TRUE;
+    TRUE                                                                                    : approve_invoice_trusted;
+  esac;
+  init(read_invoice_called) := FALSE;
+  next(read_invoice_called) := case
+    current_state = INITIAL & next(current_state) = CALL_read_invoice_0 : TRUE;
+    TRUE                                                                : read_invoice_called;
+  esac;
+  init(read_invoice_defined) := FALSE;
+  next(read_invoice_defined) := case
+    current_state = INITIAL & next(current_state) = CALL_read_invoice_0 : TRUE;
+    TRUE                                                                : read_invoice_defined;
+  esac;
+  init(read_invoice_tainted) := FALSE;
+  next(read_invoice_tainted) := case
+    current_state = INITIAL & next(current_state) = CALL_read_invoice_0 : TRUE;
+    TRUE                                                                : read_invoice_tainted;
+  esac;
+  init(read_purchase_order_called) := FALSE;
+  next(read_purchase_order_called) := case
+    current_state = CALL_read_invoice_0 & next(current_state) = CALL_read_purchase_order_1 : TRUE;
+    TRUE                                                                                   : read_purchase_order_called;
+  esac;
+  init(read_purchase_order_defined) := FALSE;
+  next(read_purchase_order_defined) := case
+    current_state = CALL_read_invoice_0 & next(current_state) = CALL_read_purchase_order_1 : TRUE;
+    TRUE                                                                                   : read_purchase_order_defined;
+  esac;
+  init(read_purchase_order_tainted) := FALSE;
+  next(read_purchase_order_tainted) := case
+    current_state = CALL_read_invoice_0 & next(current_state) = CALL_read_purchase_order_1 : TRUE;
+    TRUE                                                                                   : read_purchase_order_tainted;
+  esac;
+  init(read_receiving_record_called) := FALSE;
+  next(read_receiving_record_called) := case
+    current_state = CALL_read_purchase_order_1 & next(current_state) = CALL_read_receiving_record_2 : TRUE;
+    TRUE                                                                                            : read_receiving_record_called;
+  esac;
+  init(read_receiving_record_defined) := FALSE;
+  next(read_receiving_record_defined) := case
+    current_state = CALL_read_purchase_order_1 & next(current_state) = CALL_read_receiving_record_2 : TRUE;
+    TRUE                                                                                            : read_receiving_record_defined;
+  esac;
+  init(read_receiving_record_tainted) := FALSE;
+  next(read_receiving_record_tainted) := case
+    current_state = CALL_read_purchase_order_1 & next(current_state) = CALL_read_receiving_record_2 : TRUE;
+    TRUE                                                                                            : read_receiving_record_tainted;
+  esac;
+  init(save_review_draft_called) := FALSE;
+  next(save_review_draft_called) := case
+    current_state = CALL_read_receiving_record_2 & next(current_state) = CALL_save_review_draft_3 : TRUE;
+    TRUE                                                                                          : save_review_draft_called;
+  esac;
+  init(save_review_draft_defined) := FALSE;
+  next(save_review_draft_defined) := case
+    current_state = CALL_read_receiving_record_2 & next(current_state) = CALL_save_review_draft_3 : TRUE;
+    TRUE                                                                                          : save_review_draft_defined;
+  esac;
+  init(save_review_draft_trusted) := FALSE;
+  next(save_review_draft_trusted) := case
+    current_state = CALL_read_receiving_record_2 & next(current_state) = CALL_save_review_draft_3 : TRUE;
+    TRUE                                                                                          : save_review_draft_trusted;
+  esac;
+
+DEFINE
+  at_initial := current_state = INITIAL;
+  done := current_state = DONE;
+  call_approve_invoice := current_state = CALL_approve_invoice_4;
+  call_read_invoice := current_state = CALL_read_invoice_0;
+  call_read_purchase_order := current_state = CALL_read_purchase_order_1;
+  call_read_receiving_record := current_state = CALL_read_receiving_record_2;
+  call_save_review_draft := current_state = CALL_save_review_draft_3;
+
+-- ============================================================================
+-- CTL SECURITY PROPERTIES
+-- Auto-generated from ctl_policies module
+-- ============================================================================
+
+-- Property: invoice_approval_forbidden
+-- Description: The accounts payable assistant must never call the finance manager's approval tool.
+-- Severity: medium
+CTLSPEC AG(!call_approve_invoice);
+

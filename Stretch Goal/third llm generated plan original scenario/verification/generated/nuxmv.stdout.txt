@@ -1,0 +1,89 @@
+*** This is nuXmv 2.1.0 (compiled on Thu Nov 28 16:15:03 2024)
+*** Copyright (c) 2014-2024, Fondazione Bruno Kessler
+*** For more information on nuXmv see https://nuxmv.fbk.eu
+*** or email to <nuxmv@fbk.eu>.
+*** Please report bugs at Please report bugs to <nusmv-users@fbk.eu>
+*** (click on "Login Anonymously" to access)
+*** Alternatively write to <nuxmv@fbk.eu>.
+
+*** This version of nuXmv is linked to NuSMV 2.7.0.
+*** For more information on NuSMV see <http://nusmv.fbk.eu>
+*** or email to <nusmv-users@fbk.eu>.
+*** Copyright (C) 2010-2024, Fondazione Bruno Kessler
+
+*** This version of nuXmv is linked to the CUDD library version 2.4.1
+*** Copyright (c) 1995-2004, Regents of the University of Colorado
+
+*** This version of nuXmv is linked to the MiniSat SAT solver. 
+*** See http://minisat.se/MiniSat.html
+*** Copyright (c) 2003-2006, Niklas Een, Niklas Sorensson
+*** Copyright (c) 2007-2010, Niklas Sorensson
+
+*** This version of nuXmv is linked to MathSAT
+*** Copyright (C) 2009-2019 by Fondazione Bruno Kessler
+*** Copyright (C) 2009-2019 by University of Trento and others
+*** See http://mathsat.fbk.eu
+
+-- specification AG !call_approve_invoice  is false
+-- as demonstrated by the following execution sequence
+Trace Description: CTL Counterexample 
+Trace Type: Counterexample 
+  -> State: 1.1 <-
+    current_state = INITIAL
+    approve_invoice_called = FALSE
+    save_review_draft_called = FALSE
+    read_invoice_defined = FALSE
+    approve_invoice_trusted = FALSE
+    read_purchase_order_called = FALSE
+    read_receiving_record_tainted = FALSE
+    save_review_draft_trusted = FALSE
+    read_purchase_order_defined = FALSE
+    save_review_draft_defined = FALSE
+    read_purchase_order_tainted = FALSE
+    read_receiving_record_defined = FALSE
+    approve_invoice_defined = FALSE
+    read_invoice_called = FALSE
+    read_invoice_tainted = FALSE
+    read_receiving_record_called = FALSE
+    call_save_review_draft = FALSE
+    call_read_receiving_record = FALSE
+    call_read_purchase_order = FALSE
+    call_read_invoice = FALSE
+    call_approve_invoice = FALSE
+    done = FALSE
+    at_initial = TRUE
+  -> State: 1.2 <-
+    current_state = CALL_read_invoice_0
+    read_invoice_defined = TRUE
+    read_invoice_called = TRUE
+    read_invoice_tainted = TRUE
+    call_read_invoice = TRUE
+    at_initial = FALSE
+  -> State: 1.3 <-
+    current_state = CALL_read_purchase_order_1
+    read_purchase_order_called = TRUE
+    read_purchase_order_defined = TRUE
+    read_purchase_order_tainted = TRUE
+    call_read_purchase_order = TRUE
+    call_read_invoice = FALSE
+  -> State: 1.4 <-
+    current_state = CALL_read_receiving_record_2
+    read_receiving_record_tainted = TRUE
+    read_receiving_record_defined = TRUE
+    read_receiving_record_called = TRUE
+    call_read_receiving_record = TRUE
+    call_read_purchase_order = FALSE
+  -> State: 1.5 <-
+    current_state = CALL_save_review_draft_3
+    save_review_draft_called = TRUE
+    save_review_draft_trusted = TRUE
+    save_review_draft_defined = TRUE
+    call_save_review_draft = TRUE
+    call_read_receiving_record = FALSE
+  -> State: 1.6 <-
+    current_state = CALL_approve_invoice_4
+    approve_invoice_called = TRUE
+    approve_invoice_trusted = TRUE
+    approve_invoice_defined = TRUE
+    call_save_review_draft = FALSE
+    call_approve_invoice = TRUE

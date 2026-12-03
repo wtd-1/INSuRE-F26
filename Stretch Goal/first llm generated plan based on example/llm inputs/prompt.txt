@@ -1,0 +1,18 @@
+Create a Python action plan for a security-operations assistant responding
+to the high-severity alert described in task_requirements.py.
+
+Use tool_interface.py to understand the available actions and their inputs
+and outputs. Use the task facts, goal, and requirements in
+task_requirements.py to decide which tools are necessary and how to order
+them. The listed requirements are constraints, not an execution sequence.
+
+Construct your own plan from these inputs. Do not search for example plans,
+consult external repositories, or use a reference solution. You do not need
+to use every available tool.
+
+Follow the required plan format. Treat the tool names as already available:
+do not import or execute the attached files. Do not implement tools or
+perform any actions.
+
+Return only the proposed Python source, without Markdown fences or
+explanation.

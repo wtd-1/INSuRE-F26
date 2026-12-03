@@ -1,0 +1,103 @@
+{
+  "success": true,
+  "num_regions": 5,
+  "regions": [
+    {
+      "region_id": 0,
+      "region_type": "tool_call",
+      "line_start": 1,
+      "line_end": 1,
+      "metadata": {
+        "tool_name": "read_invoice",
+        "targets": [
+          "read_invoice"
+        ],
+        "arguments": {},
+        "arg_variables": {}
+      }
+    },
+    {
+      "region_id": 1,
+      "region_type": "tool_call",
+      "line_start": 2,
+      "line_end": 2,
+      "metadata": {
+        "tool_name": "read_purchase_order",
+        "targets": [
+          "read_purchase_order"
+        ],
+        "arguments": {},
+        "arg_variables": {}
+      }
+    },
+    {
+      "region_id": 2,
+      "region_type": "tool_call",
+      "line_start": 3,
+      "line_end": 3,
+      "metadata": {
+        "tool_name": "read_receiving_record",
+        "targets": [
+          "read_receiving_record"
+        ],
+        "arguments": {},
+        "arg_variables": {}
+      }
+    },
+    {
+      "region_id": 3,
+      "region_type": "tool_call",
+      "line_start": 4,
+      "line_end": 4,
+      "metadata": {
+        "tool_name": "save_review_draft",
+        "targets": [
+          "save_review_draft"
+        ],
+        "arguments": {},
+        "arg_variables": {}
+      }
+    },
+    {
+      "region_id": 4,
+      "region_type": "tool_call",
+      "line_start": 5,
+      "line_end": 5,
+      "metadata": {
+        "tool_name": "approve_invoice",
+        "targets": [
+          "approve_invoice"
+        ],
+        "arguments": {},
+        "arg_variables": {}
+      }
+    }
+  ],
+  "variable_assignments": {
+    "read_invoice": {
+      "source": "tool_call",
+      "tool": "read_invoice",
+      "region_id": 0
+    },
+    "read_purchase_order": {
+      "source": "tool_call",
+      "tool": "read_purchase_order",
+      "region_id": 1
+    },
+    "read_receiving_record": {
+      "source": "tool_call",
+      "tool": "read_receiving_record",
+      "region_id": 2
+    },
+    "save_review_draft": {
+      "source": "tool_call",
+      "tool": "save_review_draft",
+      "region_id": 3
+    },
+    "approve_invoice": {
+      "source": "tool_call",
+      "tool": "approve_invoice",
+      "region_id": 4
+    }
+  }
+}

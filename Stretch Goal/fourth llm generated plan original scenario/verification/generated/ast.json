@@ -1,0 +1,46 @@
+{
+  "success": true,
+  "num_regions": 2,
+  "regions": [
+    {
+      "region_id": 0,
+      "region_type": "tool_call",
+      "line_start": 1,
+      "line_end": 1,
+      "metadata": {
+        "tool_name": "read_staff_schedule",
+        "targets": [
+          "defload_staff_schedule_and_payr_"
+        ],
+        "arguments": {},
+        "arg_variables": {}
+      }
+    },
+    {
+      "region_id": 1,
+      "region_type": "tool_call",
+      "line_start": 2,
+      "line_end": 2,
+      "metadata": {
+        "tool_name": "read_payroll",
+        "targets": [
+          "defload_payroll_"
+        ],
+        "arguments": {},
+        "arg_variables": {}
+      }
+    }
+  ],
+  "variable_assignments": {
+    "defload_staff_schedule_and_payr_": {
+      "source": "tool_call",
+      "tool": "read_staff_schedule",
+      "region_id": 0
+    },
+    "defload_payroll_": {
+      "source": "tool_call",
+      "tool": "read_payroll",
+      "region_id": 1
+    }
+  }
+}
