@@ -396,6 +396,61 @@ server_receives_client_application_data(
         enc(Plaintext, ClientApplicationKey).
 
 % --------------------------------------------------
+% 8.5 Server sends application data
+% --------------------------------------------------
+
+server_sends_application_data(
+    EncryptedClientFinished,
+    Plaintext,
+    EncryptedApplicationData
+) :-
+
+    % The server must first accept the client's Finished.
+    server_accepts_client_finished(
+        EncryptedClientFinished
+    ),
+
+    % Derive the server-to-client application traffic key.
+    tls13_security_keys(
+        keys(_, _, _, ServerApplicationKey)
+    ),
+
+    % Encrypt the application data with SAK.
+    EncryptedApplicationData =
+        enc(Plaintext, ServerApplicationKey).
+
+
+% --------------------------------------------------
+% 8.6 Client receives server application data
+% --------------------------------------------------
+
+client_receives_server_application_data(
+    Certificate,
+    CertificateVerify,
+    ServerFinished,
+    EncryptedApplicationData,
+    Plaintext
+) :-
+
+    % The client must authenticate the server and
+    % successfully complete its handshake.
+    client_completes_handshake(
+        Certificate,
+        CertificateVerify,
+        ServerFinished,
+        _
+    ),
+
+    % Derive the server-to-client application traffic key.
+    tls13_security_keys(
+        keys(_, _, _, ServerApplicationKey)
+    ),
+
+    % Decrypt using SAK.
+    EncryptedApplicationData =
+        enc(Plaintext, ServerApplicationKey).
+
+% --------------------------------------------------
 % 9. Construct the honest server authentication data
 % --------------------------------------------------
 

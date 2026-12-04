@@ -341,6 +341,129 @@ test_server_rejects_application_data_before_finished :-
     ).
 
 % --------------------------------------------------
+% Test 17: Server sends application data successfully
+% --------------------------------------------------
+
+test_server_application_data_delivery :-
+
+    honest_server_authentication(
+        Certificate,
+        CertificateVerify,
+        ServerFinished
+    ),
+
+    client_completes_handshake(
+        Certificate,
+        CertificateVerify,
+        ServerFinished,
+        EncryptedClientFinished
+    ),
+
+    server_sends_application_data(
+        EncryptedClientFinished,
+        application_response,
+        EncryptedApplicationData
+    ),
+
+    client_receives_server_application_data(
+        Certificate,
+        CertificateVerify,
+        ServerFinished,
+        EncryptedApplicationData,
+        application_response
+    ).
+
+
+% --------------------------------------------------
+% Test 18: Server uses the server application key
+% --------------------------------------------------
+
+test_server_application_data_uses_server_key :-
+
+    honest_server_authentication(
+        Certificate,
+        CertificateVerify,
+        ServerFinished
+    ),
+
+    client_completes_handshake(
+        Certificate,
+        CertificateVerify,
+        ServerFinished,
+        EncryptedClientFinished
+    ),
+
+    server_sends_application_data(
+        EncryptedClientFinished,
+        application_response,
+        enc(application_response, ServerApplicationKey)
+    ),
+
+    tls13_security_keys(
+        keys(_, _, _, ExpectedServerApplicationKey)
+    ),
+
+    ServerApplicationKey = ExpectedServerApplicationKey.
+
+
+% --------------------------------------------------
+% Test 19: Client rejects data encrypted with CAK
+% --------------------------------------------------
+
+test_client_rejects_wrong_application_key :-
+
+    honest_server_authentication(
+        Certificate,
+        CertificateVerify,
+        ServerFinished
+    ),
+
+    client_completes_handshake(
+        Certificate,
+        CertificateVerify,
+        ServerFinished,
+        _
+    ),
+
+    tls13_security_keys(
+        keys(_, _, ClientApplicationKey, _)
+    ),
+
+    not client_receives_server_application_data(
+        Certificate,
+        CertificateVerify,
+        ServerFinished,
+        enc(application_response, ClientApplicationKey),
+        _
+    ).
+
+
+% --------------------------------------------------
+% Test 20: Client rejects application data before
+%          authenticating the server
+% --------------------------------------------------
+
+test_client_rejects_application_data_before_authentication :-
+
+    honest_server_authentication(
+        Certificate,
+        _CorrectCertificateVerify,
+        ServerFinished
+    ),
+
+    tls13_security_keys(
+        keys(_, _, _, ServerApplicationKey)
+    ),
+
+    not client_receives_server_application_data(
+        Certificate,
+        mallory_certificate_verify,
+        ServerFinished,
+        enc(application_response, ServerApplicationKey),
+        _
+    ).
+
+% --------------------------------------------------
 % Run all tests
 % --------------------------------------------------
 

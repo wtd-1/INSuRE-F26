@@ -1,0 +1,84 @@
+Test: test_client_rejects_application_data_before_authentication
+Exit code: 0
+Runtime: 0.3776655 seconds
+
+Warning: [Thread main] scasp_predicate `intruder_knows/1' does not exist
+[?2004h% Query
+?- test_client_rejects_application_data_before_authentication.
+% GÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇò
+%                         Answer 1 (0.000 sec)                          
+% GÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇòGÇò
+% Model
+{ test_client_rejects_application_data_before_authentication,
+  not tls13_security_exchange(exchange(A | {A Gêë [cat(cr,exp(gen,client_x))]},B,C,D,E,F)),
+  not tls13_security_exchange(exchange(cat(cr,exp(gen,client_x)),G | {G Gêë [cat(sr,exp(gen,server_y))]},H,I,J,K)),
+  not tls13_security_exchange(exchange(cat(cr,exp(gen,client_x)),cat(sr,exp(gen,server_y)),L,M,N,O)),
+  tls13_security_keys(keys(hash(dh_secret(client_x,server_y),'c hs traffic',cr,sr),hash(dh_secret(client_x,server_y),'s hs traffic',cr,sr),hash('c ap traffic',cr,sr,hash(dh_secret(client_x,server_y),derived)),hash('s ap traffic',cr,sr,hash(dh_secret(client_x,server_y),derived)))),
+  finished_key(hash(dh_secret(client_x,server_y),'s hs traffic',cr,sr),hash(finished,hash(dh_secret(client_x,server_y),'s hs traffic',cr,sr))),
+  not master_secret(dh_secret(client_x,server_y),_ | {_ Gêë [hash(dh_secret(client_x,server_y),derived)]}),
+  not master_secret(dh_secret(client_x,server_y),_ | {_ Gêë [hash(dh_secret(client_x,server_y),derived)]}),
+  not master_secret(dh_secret(client_x,server_y),_ | {_ Gêë [hash(dh_secret(client_x,server_y),derived)]}),
+  not master_secret(dh_secret(client_x,server_y),_ | {_ Gêë [hash(dh_secret(client_x,server_y),derived)]}),
+  not master_secret(dh_secret(client_x,server_y),_ | {_ Gêë [hash(dh_secret(client_x,server_y),derived)]}),
+  not master_secret(dh_secret(client_x,server_y),_ | {_ Gêë [hash(dh_secret(client_x,server_y),derived)]}),
+  not master_secret(dh_secret(client_x,server_y),_ | {_ Gêë [hash(dh_secret(client_x,server_y),derived)]}),
+  not master_secret(dh_secret(client_x,server_y),_ | {_ Gêë [hash(dh_secret(client_x,server_y),derived)]}),
+  master_secret(dh_secret(client_x,server_y),hash(dh_secret(client_x,server_y),derived)),
+  certificate_verify(transcript(cat(cr,exp(gen,client_x)),cat(sr,exp(gen,server_y)),cat(server,server_pk,enc(hash(server,server_pk),privk(ca)))),server_sk,enc(hash(transcript(cat(cr,exp(gen,client_x)),cat(sr,exp(gen,server_y)),cat(server,server_pk,enc(hash(server,server_pk),privk(ca))))),server_sk)),
+  not client_accepts_server(cat(server,server_pk,enc(hash(server,server_pk),privk(ca))),mallory_certificate_verify,hash(hash(finished,hash(dh_secret(client_x,server_y),'s hs traffic',cr,sr)),transcript(transcript(cat(cr,exp(gen,client_x)),cat(sr,exp(gen,server_y)),cat(server,server_pk,enc(hash(server,server_pk),privk(ca)))),enc(hash(transcript(cat(cr,exp(gen,client_x)),cat(sr,exp(gen,server_y)),cat(server,server_pk,enc(hash(server,server_pk),privk(ca))))),server_sk)))),
+  not client_hello(cr,client_x,A | {A Gêë [cat(cr,exp(gen,client_x))]}),
+  not client_hello(cr,client_x,P | {P Gêë [cat(cr,exp(gen,client_x))]}),
+  client_hello(cr,client_x,cat(cr,exp(gen,client_x))),
+  not dh_shared(client_x,server_y,_ | {_ Gêë [dh_secret(client_x,server_y)]}),
+  not dh_shared(client_x,server_y,_ | {_ Gêë [dh_secret(client_x,server_y)]}),
+  not dh_shared(client_x,server_y,_ | {_ Gêë [dh_secret(client_x,server_y)]}),
+  not dh_shared(client_x,server_y,_ | {_ Gêë [dh_secret(client_x,server_y)]}),
+  not dh_shared(client_x,server_y,_ | {_ Gêë [dh_secret(client_x,server_y)]}),
+  not dh_shared(client_x,server_y,_ | {_ Gêë [dh_secret(client_x,server_y)]}),
+  not dh_shared(client_x,server_y,_ | {_ Gêë [dh_secret(client_x,server_y)]}),
+  not dh_shared(client_x,server_y,_ | {_ Gêë [dh_secret(client_x,server_y)]}),
+  dh_shared(client_x,server_y,dh_secret(client_x,server_y)),
+  finish_message(transcript(transcript(cat(cr,exp(gen,client_x)),cat(sr,exp(gen,server_y)),cat(server,server_pk,enc(hash(server,server_pk),privk(ca)))),enc(hash(transcript(cat(cr,exp(gen,client_x)),cat(sr,exp(gen,server_y)),cat(server,server_pk,enc(hash(server,server_pk),privk(ca))))),server_sk)),hash(dh_secret(client_x,server_y),'s hs traffic',cr,sr),hash(hash(finished,hash(dh_secret(client_x,server_y),'s hs traffic',cr,sr)),transcript(transcript(cat(cr,exp(gen,client_x)),cat(sr,exp(gen,server_y)),cat(server,server_pk,enc(hash(server,server_pk),privk(ca)))),enc(hash(transcript(cat(cr,exp(gen,client_x)),cat(sr,exp(gen,server_y)),cat(server,server_pk,enc(hash(server,server_pk),privk(ca))))),server_sk)))),
+  honest_server_authentication(cat(server,server_pk,enc(hash(server,server_pk),privk(ca))),enc(hash(transcript(cat(cr,exp(gen,client_x)),cat(sr,exp(gen,server_y)),cat(server,server_pk,enc(hash(server,server_pk),privk(ca))))),server_sk),hash(hash(finished,hash(dh_secret(client_x,server_y),'s hs traffic',cr,sr)),transcript(transcript(cat(cr,exp(gen,client_x)),cat(sr,exp(gen,server_y)),cat(server,server_pk,enc(hash(server,server_pk),privk(ca)))),enc(hash(transcript(cat(cr,exp(gen,client_x)),cat(sr,exp(gen,server_y)),cat(server,server_pk,enc(hash(server,server_pk),privk(ca))))),server_sk)))),
+  server_certificate_verify(transcript(cat(cr,exp(gen,client_x)),cat(sr,exp(gen,server_y)),cat(server,server_pk,enc(hash(server,server_pk),privk(ca)))),server_sk,enc(hash(transcript(cat(cr,exp(gen,client_x)),cat(sr,exp(gen,server_y)),cat(server,server_pk,enc(hash(server,server_pk),privk(ca))))),server_sk)),
+  server_finished(transcript(transcript(cat(cr,exp(gen,client_x)),cat(sr,exp(gen,server_y)),cat(server,server_pk,enc(hash(server,server_pk),privk(ca)))),enc(hash(transcript(cat(cr,exp(gen,client_x)),cat(sr,exp(gen,server_y)),cat(server,server_pk,enc(hash(server,server_pk),privk(ca))))),server_sk)),hash(dh_secret(client_x,server_y),'s hs traffic',cr,sr),hash(hash(finished,hash(dh_secret(client_x,server_y),'s hs traffic',cr,sr)),transcript(transcript(cat(cr,exp(gen,client_x)),cat(sr,exp(gen,server_y)),cat(server,server_pk,enc(hash(server,server_pk),privk(ca)))),enc(hash(transcript(cat(cr,exp(gen,client_x)),cat(sr,exp(gen,server_y)),cat(server,server_pk,enc(hash(server,server_pk),privk(ca))))),server_sk)))),
+  not server_flight_delivered(cat(server,server_pk,enc(hash(server,server_pk),privk(ca))),mallory_certificate_verify,hash(hash(finished,hash(dh_secret(client_x,server_y),'s hs traffic',cr,sr)),transcript(transcript(cat(cr,exp(gen,client_x)),cat(sr,exp(gen,server_y)),cat(server,server_pk,enc(hash(server,server_pk),privk(ca)))),enc(hash(transcript(cat(cr,exp(gen,client_x)),cat(sr,exp(gen,server_y)),cat(server,server_pk,enc(hash(server,server_pk),privk(ca))))),server_sk)))),
+  not server_hello(sr,server_y,G | {G Gêë [cat(sr,exp(gen,server_y))]}),
+  server_hello(sr,server_y,cat(sr,exp(gen,server_y))),
+  not certificate(server,server_pk,ca,_ | {_ Gêë [cat(server,server_pk,enc(hash(server,server_pk),privk(ca)))]}),
+  certificate(server,server_pk,ca,cat(server,server_pk,enc(hash(server,server_pk),privk(ca)))),
+  not client_application_key(cr,sr,hash(dh_secret(client_x,server_y),derived),Q | {Q Gêë [hash('c ap traffic',cr,sr,hash(dh_secret(client_x,server_y),derived))]}),
+  not client_application_key(cr,sr,hash(dh_secret(client_x,server_y),derived),R | {R Gêë [hash('c ap traffic',cr,sr,hash(dh_secret(client_x,server_y),derived))]}),
+  client_application_key(cr,sr,hash(dh_secret(client_x,server_y),derived),hash('c ap traffic',cr,sr,hash(dh_secret(client_x,server_y),derived))),
+  not client_completes_handshake(cat(server,server_pk,enc(hash(server,server_pk),privk(ca))),mallory_certificate_verify,hash(hash(finished,hash(dh_secret(client_x,server_y),'s hs traffic',cr,sr)),transcript(transcript(cat(cr,exp(gen,client_x)),cat(sr,exp(gen,server_y)),cat(server,server_pk,enc(hash(server,server_pk),privk(ca)))),enc(hash(transcript(cat(cr,exp(gen,client_x)),cat(sr,exp(gen,server_y)),cat(server,server_pk,enc(hash(server,server_pk),privk(ca))))),server_sk))),_),
+  not client_handshake_key(cr,sr,dh_secret(client_x,server_y),S | {S Gêë [hash(dh_secret(client_x,server_y),'c hs traffic',cr,sr)]}),
+  not client_handshake_key(cr,sr,dh_secret(client_x,server_y),T | {T Gêë [hash(dh_secret(client_x,server_y),'c hs traffic',cr,sr)]}),
+  client_handshake_key(cr,sr,dh_secret(client_x,server_y),hash(dh_secret(client_x,server_y),'c hs traffic',cr,sr)),
+  not server_application_key(cr,sr,hash(dh_secret(client_x,server_y),derived),U | {U Gêë [hash('s ap traffic',cr,sr,hash(dh_secret(client_x,server_y),derived))]}),
+  not server_application_key(cr,sr,hash(dh_secret(client_x,server_y),derived),V | {V Gêë [hash('s ap traffic',cr,sr,hash(dh_secret(client_x,server_y),derived))]}),
+  server_application_key(cr,sr,hash(dh_secret(client_x,server_y),derived),hash('s ap traffic',cr,sr,hash(dh_secret(client_x,server_y),derived))),
+  not server_handshake_key(cr,sr,dh_secret(client_x,server_y),W | {W Gêë [hash(dh_secret(client_x,server_y),'s hs traffic',cr,sr)]}),
+  not server_handshake_key(cr,sr,dh_secret(client_x,server_y),X | {X Gêë [hash(dh_secret(client_x,server_y),'s hs traffic',cr,sr)]}),
+  server_handshake_key(cr,sr,dh_secret(client_x,server_y),hash(dh_secret(client_x,server_y),'s hs traffic',cr,sr)),
+  not client_receives_server_application_data(cat(server,server_pk,enc(hash(server,server_pk),privk(ca))),mallory_certificate_verify,hash(hash(finished,hash(dh_secret(client_x,server_y),'s hs traffic',cr,sr)),transcript(transcript(cat(cr,exp(gen,client_x)),cat(sr,exp(gen,server_y)),cat(server,server_pk,enc(hash(server,server_pk),privk(ca)))),enc(hash(transcript(cat(cr,exp(gen,client_x)),cat(sr,exp(gen,server_y)),cat(server,server_pk,enc(hash(server,server_pk),privk(ca))))),server_sk))),enc(application_response,hash('s ap traffic',cr,sr,hash(dh_secret(client_x,server_y),derived))),_),
+  not tls13_session_keys(cr,sr,client_x,server_y,keys(S | {S Gêë [hash(dh_secret(client_x,server_y),'c hs traffic',cr,sr)]},_,_,_)),
+  not tls13_session_keys(cr,sr,client_x,server_y,keys(T | {T Gêë [hash(dh_secret(client_x,server_y),'c hs traffic',cr,sr)]},_,_,_)),
+  not tls13_session_keys(cr,sr,client_x,server_y,keys(hash(dh_secret(client_x,server_y),'c hs traffic',cr,sr),W | {W Gêë [hash(dh_secret(client_x,server_y),'s hs traffic',cr,sr)]},_,_)),
+  not tls13_session_keys(cr,sr,client_x,server_y,keys(hash(dh_secret(client_x,server_y),'c hs traffic',cr,sr),X | {X Gêë [hash(dh_secret(client_x,server_y),'s hs traffic',cr,sr)]},_,_)),
+  not tls13_session_keys(cr,sr,client_x,server_y,keys(hash(dh_secret(client_x,server_y),'c hs traffic',cr,sr),hash(dh_secret(client_x,server_y),'s hs traffic',cr,sr),Q | {Q Gêë [hash('c ap traffic',cr,sr,hash(dh_secret(client_x,server_y),derived))]},_)),
+  not tls13_session_keys(cr,sr,client_x,server_y,keys(hash(dh_secret(client_x,server_y),'c hs traffic',cr,sr),hash(dh_secret(client_x,server_y),'s hs traffic',cr,sr),R | {R Gêë [hash('c ap traffic',cr,sr,hash(dh_secret(client_x,server_y),derived))]},_)),
+  not tls13_session_keys(cr,sr,client_x,server_y,keys(hash(dh_secret(client_x,server_y),'c hs traffic',cr,sr),hash(dh_secret(client_x,server_y),'s hs traffic',cr,sr),hash('c ap traffic',cr,sr,hash(dh_secret(client_x,server_y),derived)),U | {U Gêë [hash('s ap traffic',cr,sr,hash(dh_secret(client_x,server_y),derived))]})),
+  not tls13_session_keys(cr,sr,client_x,server_y,keys(hash(dh_secret(client_x,server_y),'c hs traffic',cr,sr),hash(dh_secret(client_x,server_y),'s hs traffic',cr,sr),hash('c ap traffic',cr,sr,hash(dh_secret(client_x,server_y),derived)),V | {V Gêë [hash('s ap traffic',cr,sr,hash(dh_secret(client_x,server_y),derived))]})),
+  tls13_session_keys(cr,sr,client_x,server_y,keys(hash(dh_secret(client_x,server_y),'c hs traffic',cr,sr),hash(dh_secret(client_x,server_y),'s hs traffic',cr,sr),hash('c ap traffic',cr,sr,hash(dh_secret(client_x,server_y),derived)),hash('s ap traffic',cr,sr,hash(dh_secret(client_x,server_y),derived)))),
+  not server_cert_verify_transcript(cr,sr,client_x,server_y,server,server_pk,ca,transcript(P | {P Gêë [cat(cr,exp(gen,client_x))]},_,_)),
+  server_cert_verify_transcript(cr,sr,client_x,server_y,server,server_pk,ca,transcript(cat(cr,exp(gen,client_x)),cat(sr,exp(gen,server_y)),cat(server,server_pk,enc(hash(server,server_pk),privk(ca))))),
+  server_finished_transcript(cr,sr,client_x,server_y,server,server_pk,ca,server_sk,transcript(transcript(cat(cr,exp(gen,client_x)),cat(sr,exp(gen,server_y)),cat(server,server_pk,enc(hash(server,server_pk),privk(ca)))),enc(hash(transcript(cat(cr,exp(gen,client_x)),cat(sr,exp(gen,server_y)),cat(server,server_pk,enc(hash(server,server_pk),privk(ca))))),server_sk))),
+  not tls13_honest_exchange(cr,sr,client_x,server_y,server,server_pk,server_sk,ca,application_request,application_response,exchange(A | {A Gêë [cat(cr,exp(gen,client_x))]},B,C,D,E,F)),
+  not tls13_honest_exchange(cr,sr,client_x,server_y,server,server_pk,server_sk,ca,application_request,application_response,exchange(cat(cr,exp(gen,client_x)),G | {G Gêë [cat(sr,exp(gen,server_y))]},H,I,J,K)),
+  not tls13_honest_exchange(cr,sr,client_x,server_y,server,server_pk,server_sk,ca,application_request,application_response,exchange(cat(cr,exp(gen,client_x)),cat(sr,exp(gen,server_y)),L,M,N,O)),
+  not tls13_server_flight(cr,sr,client_x,server_y,server,server_pk,server_sk,ca,hash(dh_secret(client_x,server_y),'s hs traffic',cr,sr),G | {G Gêë [cat(sr,exp(gen,server_y))]},H,_,_),
+  not tls13_server_flight(cr,sr,client_x,server_y,server,server_pk,server_sk,ca,hash(dh_secret(client_x,server_y),'s hs traffic',cr,sr),cat(sr,exp(gen,server_y)),L,_,_)
+}
+% No bindings
+true
+
