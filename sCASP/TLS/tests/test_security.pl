@@ -307,16 +307,22 @@ test_server_rejects_wrong_application_key :-
         _
     ),
 
+    % First establish that the client Finished is valid.
+    server_accepts_client_finished(
+        EncryptedClientFinished
+    ),
+
+    % Obtain the server-to-client application key.
     tls13_security_keys(
         keys(_, _, _, ServerApplicationKey)
     ),
 
+    % The server must reject client data encrypted with SAK.
     not server_receives_client_application_data(
         EncryptedClientFinished,
         enc(application_request, ServerApplicationKey),
         _
     ).
-
 
 % --------------------------------------------------
 % Test 16: Server rejects data before client Finished
