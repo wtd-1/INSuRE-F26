@@ -1,0 +1,16 @@
+Test: test_client_certificate_verify_construction
+Exit code: 0
+Runtime: 0.3270515 seconds
+
+[?2004h% Query
+?- test_client_certificate_verify_construction.
+% G«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«Ú
+%                         Answer 1 (0.000 sec)                          
+% G«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«Ú
+% Model
+{ test_client_certificate_verify_construction,
+  certificate_verify(client_auth_transcript(test_client_transcript),client_sk,enc(hash(client_auth_transcript(test_client_transcript)),client_sk))
+}
+% No bindings
+true
+

@@ -554,6 +554,47 @@ test_intruder_cannot_learn_client_application_key :-
     not intruder_knows(ClientApplicationKey).
 
 % --------------------------------------------------
+% mTLS Step 1: Construct the client certificate
+% --------------------------------------------------
+
+test_client_certificate_construction :-
+
+    certificate(
+        client,
+        client_pk,
+        ca,
+        ClientCertificate
+    ),
+
+    ClientCertificate =
+        cat(
+            client,
+            client_pk,
+            enc(
+                hash(client, client_pk),
+                privk(ca)
+            )
+        ).
+
+% --------------------------------------------------
+% mTLS Step 2: Construct client CertificateVerify
+% --------------------------------------------------
+
+test_client_certificate_verify_construction :-
+
+    ClientTranscript =
+        client_auth_transcript(test_client_transcript),
+
+    certificate_verify(
+        ClientTranscript,
+        client_sk,
+        ClientCertificateVerify
+    ),
+
+    ClientCertificateVerify =
+        enc(hash(ClientTranscript), client_sk).
+
+% --------------------------------------------------
 % Run all tests
 % --------------------------------------------------
 

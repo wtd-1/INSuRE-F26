@@ -1,0 +1,16 @@
+Test: test_client_certificate_construction
+Exit code: 0
+Runtime: 0.3985458 seconds
+
+[?2004h% Query
+?- test_client_certificate_construction.
+% G«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«Ú
+%                         Answer 1 (0.000 sec)                          
+% G«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«ÚG«Ú
+% Model
+{ test_client_certificate_construction,
+  certificate(client,client_pk,ca,cat(client,client_pk,enc(hash(client,client_pk),privk(ca))))
+}
+% No bindings
+true
+
