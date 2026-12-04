@@ -464,6 +464,96 @@ test_client_rejects_application_data_before_authentication :-
     ).
 
 % --------------------------------------------------
+% Test 21: Mallory cannot read application data
+% --------------------------------------------------
+
+test_intruder_cannot_read_application_data :-
+
+    % Obtain the application ciphertexts from the
+    % same honest TLS 1.3 exchange.
+    tls13_security_exchange(
+        exchange(
+            _,
+            _,
+            _,
+            _,
+            EncryptedRequest,
+            EncryptedResponse
+        )
+    ),
+
+    % Mallory can observe both ciphertexts.
+    intruder_knows(EncryptedRequest),
+    intruder_knows(EncryptedResponse),
+
+    % Mallory cannot recover either plaintext.
+    not intruder_knows(application_request),
+    not intruder_knows(application_response).
+
+% --------------------------------------------------
+% Diagnostic: Client application key secrecy
+% --------------------------------------------------
+
+test_diagnostic_client_application_key_secrecy :-
+
+    tls13_security_keys(
+        keys(_, _, ClientApplicationKey, _)
+    ),
+
+    not intruder_knows(ClientApplicationKey).
+
+% --------------------------------------------------
+% Diagnostic: Server application key secrecy
+% --------------------------------------------------
+
+test_diagnostic_server_application_key_secrecy :-
+
+    tls13_security_keys(
+        keys(_, _, _, ServerApplicationKey)
+    ),
+
+    not intruder_knows(ServerApplicationKey).
+
+test_intruder_cannot_learn_server_application_key :-
+    tls13_security_exchange(
+        exchange(_,_,_,_,EncryptedRequest,EncryptedResponse)
+    ),
+    intruder_knows(EncryptedRequest),
+    intruder_knows(EncryptedResponse),
+    tls13_security_keys(
+        keys(_, _, _, ServerApplicationKey)
+    ),
+    not intruder_knows(ServerApplicationKey).
+
+% --------------------------------------------------
+% Test 22: Mallory cannot learn the client application key
+% --------------------------------------------------
+
+test_intruder_cannot_learn_client_application_key :-
+
+    tls13_security_exchange(
+        exchange(
+            _,
+            _,
+            _,
+            _,
+            EncryptedRequest,
+            EncryptedResponse
+        )
+    ),
+
+    % Mallory observes both application ciphertexts.
+    intruder_knows(EncryptedRequest),
+    intruder_knows(EncryptedResponse),
+
+    % Mallory cannot derive the client application key.
+    tls13_security_keys(
+        keys(_, _, ClientApplicationKey, _)
+    ),
+
+    not intruder_knows(ClientApplicationKey).
+
+% --------------------------------------------------
 % Run all tests
 % --------------------------------------------------
 
