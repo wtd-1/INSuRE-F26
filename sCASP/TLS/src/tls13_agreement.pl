@@ -2,42 +2,62 @@
 % TLS 1.3 role execution and agreement model
 %
 % Load tls13_terms.pl and tls13_roles.pl before this file.
-% This file leaves the existing security model unchanged.
 %
 % IMPORTANT:
-% - This is a symbolic, bounded model, not TLS cryptography.
-% - CertificateVerify validation uses an explicit symbolic
-%   public/private-key association supplied by the environment.
-% - The predicates below model one message exchange. They do
-%   NOT, by themselves, prove injective agreement across runs.
+% - This is a symbolic model, not concrete TLS cryptography.
+% - Server CertificateVerify is represented as an abstract
+%   public-key signature term.
+% - Only the server-side signing predicate uses ServerSK.
+%   The client-side verification predicate takes ServerPK only.
+% - This is a one-session agreement model, not an injective
+%   agreement proof.
 % ==========================================================
 
 % ----------------------------------------------------------
 % 1. Environment assumptions
 % ----------------------------------------------------------
 %
-% Define these facts in the test/model environment, not here:
+% Define these facts in the test/model environment:
 %
 %   agreement_trusted_ca(CA).
 %   agreement_server_key_pair(ServerPK, ServerSK).
 %
-% The second fact represents the symbolic association between
-% a trusted server public key and its signing private key.
+% The key-pair fact is used by the server-side signing operation.
+% The client verifier does not receive or inspect ServerSK.
 
 % ----------------------------------------------------------
-% 2. ClientHello
+% 2. Symbolic CertificateVerify signing and verification
 % ----------------------------------------------------------
 
-agreement_client_hello(RunID, CR, CX,
-                       client_hello_message(RunID, ClientHello)) :-
+% Server-side signing operation.
+% ServerSK is required to create the signature, but is not
+% included in the resulting message term.
+agreement_sign_server_transcript(
+    Transcript, ServerPK, ServerSK,
+    signature(hash(Transcript), ServerPK)
+) :-
+    agreement_server_key_pair(ServerPK, ServerSK).
+
+% Client-side verification operation.
+% This predicate uses only the transcript and public key.
+agreement_verify_server_certificate_verify(
+    Transcript, ServerPK,
+    signature(hash(Transcript), ServerPK)
+).
+
+% ----------------------------------------------------------
+% 3. ClientHello
+% ----------------------------------------------------------
+
+agreement_client_hello(
+    RunID, CR, CX,
+    client_hello_message(RunID, ClientHello)
+) :-
     client_hello(CR, CX, ClientHello).
 
 % ----------------------------------------------------------
-% 3. Server receives ClientHello and creates its flight
+% 4. Server receives ClientHello and creates its flight
 % ----------------------------------------------------------
-%
-% The server obtains CR and CX from the received ClientHello.
-% It chooses its own SR and SY and constructs its own flight.
 
 agreement_server_create_flight(
     RunID,
@@ -55,22 +75,38 @@ agreement_server_create_flight(
         keys(_, ServerHandshakeKey, _, _)
     ),
 
-    tls13_server_flight(
-        CR, SR, CX, SY,
-        Server, ServerPK, ServerSK, CA,
-        ServerHandshakeKey,
-        ServerHello, EncryptedServerFlight,
-        ServerTranscript, ServerFinished
+    server_hello(SR, SY, ServerHello),
+    certificate(Server, ServerPK, CA, Certificate),
+
+    server_cert_verify_transcript(
+        CR, SR, CX, SY, Server, ServerPK, CA,
+        CertificateTranscript
+    ),
+
+    % The server signs using its private key.
+    agreement_sign_server_transcript(
+        CertificateTranscript, ServerPK, ServerSK,
+        CertificateVerify
+    ),
+
+    % Finished covers the transcript including CertificateVerify.
+    ServerTranscript =
+        transcript(CertificateTranscript, CertificateVerify),
+
+    server_finished(
+        ServerTranscript, ServerHandshakeKey, ServerFinished
+    ),
+
+    server_flight(
+        Certificate, CertificateVerify, ServerFinished, Flight
+    ),
+    encrypted_server_flight(
+        Flight, ServerHandshakeKey, EncryptedServerFlight
     ).
 
 % ----------------------------------------------------------
-% 4. Client receives and validates the server flight
+% 5. Client receives and validates the server flight
 % ----------------------------------------------------------
-%
-% The client derives its keys from its own CR/CX and the
-% received SR/SY. It decrypts the actual supplied server
-% flight, validates its contents, and then creates its
-% ClientFinished message.
 
 agreement_client_process_server_flight(
     client_hello_message(RunID, ClientHello),
@@ -100,29 +136,28 @@ agreement_client_process_server_flight(
     agreement_trusted_ca(CA),
     certificate(Server, ServerPK, CA, Certificate),
 
-    % Reconstruct the transcript and check CertificateVerify.
-    agreement_server_key_pair(ServerPK, ServerSK),
+    % Reconstruct the CertificateVerify transcript.
     server_cert_verify_transcript(
         CR, SR, CX, SY, Server, ServerPK, CA,
         CertificateTranscript
     ),
-    server_certificate_verify(
-        CertificateTranscript, ServerSK, CertificateVerify
+
+    % Client verifies using ServerPK only; ServerSK is not an
+    % argument to this predicate and is not part of client state.
+    agreement_verify_server_certificate_verify(
+        CertificateTranscript, ServerPK, CertificateVerify
     ),
 
-    % Reconstruct the server Finished transcript and verify
-    % the Finished value received inside the encrypted flight.
-    server_finished_transcript(
-        CR, SR, CX, SY, Server, ServerPK, CA, ServerSK,
-        ServerTranscript
-    ),
+    % Reconstruct and verify the server Finished.
+    ServerTranscript =
+        transcript(CertificateTranscript, CertificateVerify),
+
     server_finished(
         ServerTranscript, ServerHandshakeKey, ExpectedServerFinished
     ),
     ReceivedServerFinished = ExpectedServerFinished,
 
-    % Only after successful server authentication does the
-    % client construct its own Finished message.
+    % Generate ClientFinished only after server authentication.
     tls13_client_finished(
         ServerTranscript, ReceivedServerFinished,
         ClientHandshakeKey, EncryptedClientFinished
@@ -131,7 +166,7 @@ agreement_client_process_server_flight(
     ServerFinished = ReceivedServerFinished.
 
 % ----------------------------------------------------------
-% 5. Server receives and validates the actual ClientFinished
+% 6. Server receives and validates the actual ClientFinished
 % ----------------------------------------------------------
 
 agreement_server_accept_client_finished(
@@ -147,8 +182,6 @@ agreement_server_accept_client_finished(
         keys(ClientHandshakeKey, _, _, _)
     ),
 
-    % Derive the expected ClientFinished from the server's
-    % own session state, then compare it with the received term.
     tls13_client_finished(
         ServerTranscript, ServerFinished,
         ClientHandshakeKey, ExpectedEncryptedClientFinished
@@ -156,7 +189,7 @@ agreement_server_accept_client_finished(
     ReceivedEncryptedClientFinished = ExpectedEncryptedClientFinished.
 
 % ----------------------------------------------------------
-% 6. Completion event for the client
+% 7. Completion event for the client
 % ----------------------------------------------------------
 
 agreement_client_completion(
@@ -170,13 +203,11 @@ agreement_client_completion(
 ).
 
 % ----------------------------------------------------------
-% 7. Non-injective correspondence check
+% 8. Non-injective correspondence check
 % ----------------------------------------------------------
 %
-% This checks that the client and server completion events
-% agree on the listed session parameters. It is ordinary
-% agreement only; injectivity requires additional run-uniqueness
-% and multi-session reasoning.
+% This checks parameter agreement for this bounded session.
+% It is not an injective agreement proof.
 
 agreement_correspondence(ClientState, ServerState) :-
     agreement_client_completion(
@@ -193,19 +224,17 @@ agreement_correspondence(ClientState, ServerState) :-
                          Server, ServerPK, CA).
 
 % ----------------------------------------------------------
-% 8. Convenience predicate: one honest message exchange
+% 9. Convenience predicate: one honest message exchange
 % ----------------------------------------------------------
-%
-% This is useful for the initial positive test. The client
-% and server roles remain separate predicates, and the
-% ClientFinished produced by the client is passed to the server.
 
 agreement_honest_session(
     RunID, CR, SR, CX, SY,
     Server, ServerPK, ServerSK, CA,
     ClientState, ServerState
 ) :-
-    agreement_client_hello(RunID, CR, CX, ClientHelloMessage),
+    agreement_client_hello(
+        RunID, CR, CX, ClientHelloMessage
+    ),
 
     agreement_server_create_flight(
         RunID, ClientHelloMessage,
@@ -215,10 +244,8 @@ agreement_honest_session(
 
     agreement_client_process_server_flight(
         ClientHelloMessage,
-        ServerHello,
-        EncryptedServerFlight,
-        Server, ServerPK, CA,
-        ClientState
+        ServerHello, EncryptedServerFlight,
+        Server, ServerPK, CA, ClientState
     ),
 
     agreement_correspondence(ClientState, ServerState).

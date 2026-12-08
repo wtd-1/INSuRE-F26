@@ -1,19 +1,20 @@
 % ==========================================================
-% Initial tests for tls13_agreement.pl
+% Tests for the public-key CertificateVerify abstraction
 %
-% Load from the TLS project root:
-%   scasp.exe -s 0 .\src\tls13_terms.pl .\src\tls13_roles.pl `
-%       .\src\tls13_agreement.pl .\tests\test_agreement.pl
+% Load:
+%   tls13_terms.pl
+%   tls13_roles.pl
+%   tls13_agreement.pl
+%   this test file
 %
-% These tests check a bounded symbolic one-session model.
-% They do NOT prove injective agreement.
+% These tests cover one symbolic session. They do NOT prove
+% injective agreement or model intruder message scheduling.
 % ==========================================================
 
-% Test environment assumptions.
 agreement_trusted_ca(ca).
 agreement_server_key_pair(server_pk, server_sk).
 
-% Test 1: one honest session completes and agrees.
+% 1. Honest session completes and the role parameters agree.
 test_agreement_honest :-
     agreement_honest_session(
         run1,
@@ -23,7 +24,7 @@ test_agreement_honest :-
     ),
     agreement_correspondence(ClientState, ServerState).
 
-% Test 2: reject a modified ClientFinished.
+% 2. Server rejects a modified ClientFinished.
 test_agreement_rejects_modified_client_finished :-
     agreement_client_hello(
         run2, cr2, client_x2, ClientHelloMessage
@@ -39,7 +40,7 @@ test_agreement_rejects_modified_client_finished :-
         _ServerEvent
     ).
 
-% Test 3: reject a server certificate under an untrusted CA.
+% 3. Client rejects a certificate under an untrusted CA.
 test_agreement_rejects_untrusted_ca :-
     agreement_client_hello(
         run3, cr3, client_x3, ClientHelloMessage
@@ -51,13 +52,11 @@ test_agreement_rejects_untrusted_ca :-
     ),
     not agreement_client_process_server_flight(
         ClientHelloMessage,
-        ServerHello,
-        EncryptedServerFlight,
-        server, server_pk, untrusted_ca,
-        _ClientState
+        ServerHello, EncryptedServerFlight,
+        server, server_pk, untrusted_ca, _ClientState
     ).
 
-% Test 4: reject a flight if the expected server public key is wrong.
+% 4. Client rejects a flight for the wrong expected server key.
 test_agreement_rejects_wrong_server_public_key :-
     agreement_client_hello(
         run4, cr4, client_x4, ClientHelloMessage
@@ -69,18 +68,56 @@ test_agreement_rejects_wrong_server_public_key :-
     ),
     not agreement_client_process_server_flight(
         ClientHelloMessage,
-        ServerHello,
-        EncryptedServerFlight,
-        server, attacker_pk, ca,
-        _ClientState
+        ServerHello, EncryptedServerFlight,
+        server, attacker_pk, ca, _ClientState
     ).
 
-% Aggregate test.
+% 5. Client rejects a modified CertificateVerify signature.
+test_agreement_rejects_modified_certificate_verify :-
+    agreement_client_hello(
+        run5, cr5, client_x5, ClientHelloMessage
+    ),
+    agreement_server_create_flight(
+        run5, ClientHelloMessage,
+        sr5, server_y5, server, server_pk, server_sk, ca,
+        ServerHello,
+        enc(server_flight(Certificate, _RealVerify, ServerFinished),
+            ServerHandshakeKey),
+        _ServerState
+    ),
+    tls13_session_keys(
+        cr5, sr5, client_x5, server_y5,
+        keys(_, ServerHandshakeKey, _, _)
+    ),
+    ModifiedFlight =
+        enc(server_flight(
+                Certificate,
+                signature(hash(forged_transcript), server_pk),
+                ServerFinished
+            ),
+            ServerHandshakeKey
+        ),
+    not agreement_client_process_server_flight(
+        ClientHelloMessage,
+        ServerHello, ModifiedFlight,
+        server, server_pk, ca, _ClientState
+    ).
+
+% 6. Direct check: verifier accepts the matching public-key signature.
+test_agreement_public_key_signature_verifies :-
+    Transcript = example_transcript,
+    Signature = signature(hash(example_transcript), server_pk),
+    agreement_verify_server_certificate_verify(
+        Transcript, server_pk, Signature
+    ).
+
+% Aggregate query.
 test_agreement_all :-
     test_agreement_honest,
     test_agreement_rejects_modified_client_finished,
     test_agreement_rejects_untrusted_ca,
-    test_agreement_rejects_wrong_server_public_key.
+    test_agreement_rejects_wrong_server_public_key,
+    test_agreement_rejects_modified_certificate_verify,
+    test_agreement_public_key_signature_verifies.
 
-% s(CASP) query to execute.
 ?- test_agreement_all.
