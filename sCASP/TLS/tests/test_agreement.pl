@@ -24,20 +24,49 @@ test_agreement_honest :-
     ),
     agreement_correspondence(ClientState, ServerState).
 
+
 % 2. Server rejects a modified ClientFinished.
 test_agreement_rejects_modified_client_finished :-
     agreement_client_hello(
         run2, cr2, client_x2, ClientHelloMessage
     ),
+
     agreement_server_create_flight(
         run2, ClientHelloMessage,
         sr2, server_y2, server, server_pk, server_sk, ca,
         _ServerHello, _EncryptedServerFlight, ServerState
     ),
+
+    % Extract the fully specified server state.
+    ServerState =
+        server_state(
+            run2, cr2, sr2, client_x2, server_y2,
+            server, server_pk, _ServerSK, ca,
+            _ServerTranscript, _ServerFinished
+        ),
+
+    % Derive the actual client handshake key.
+    tls13_session_keys(
+        cr2, sr2, client_x2, server_y2,
+        keys(ClientHandshakeKey, _, _, _)
+    ),
+
+    % Use the correct key but an incorrect Finished value.
+    ForgedClientFinished =
+        enc(forged_client_finished, ClientHandshakeKey),
+
+    % Specify the expected completion event explicitly.
+    ExpectedServerEvent =
+        server_completed(
+            run2, cr2, sr2, client_x2, server_y2,
+            server, server_pk, ca
+        ),
+
+    % The server must not accept the modified Finished.
     not agreement_server_accept_client_finished(
         ServerState,
-        enc(forged_client_finished, client_handshake_key),
-        _ServerEvent
+        ForgedClientFinished,
+        ExpectedServerEvent
     ).
 
 % 3. Client rejects a certificate under an untrusted CA.
