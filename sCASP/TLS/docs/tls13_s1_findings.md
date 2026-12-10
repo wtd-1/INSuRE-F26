@@ -284,3 +284,18 @@ No equivalence claim between the CPSA and s(CASP) models is made yet.
                                       comparison left pending.
 
   -----------------------------------------------------------------------
+
+### S1 Counterexample Baseline and Server-Prefix Discrepancy
+
+The S1 counterexample test successfully produces a model using `s1_cpsa_s1_counterexample/1`. The resulting trace includes client handshake completion, transmission of encrypted application data, and receipt of an application-data response. However, `s1_cpsa_server_prefix_exists/1` is false for the resulting client trace.
+
+A separate server-prefix reconstruction test can produce a server execution using the same handshake parameters, but under a different server run identifier. This exposes an unresolved discrepancy between independent server-prefix reconstruction and the counterexample evaluation.
+
+**Status:** Counterexample reproduced. Server-prefix correspondence remains unresolved. This is not yet sufficient to establish a protocol-level attack or a definitive CPSA–s(CASP) equivalence result.
+
+**Next steps:**
+- Investigate server run identifiers and execution-state correspondence.
+- Determine why the independently reconstructed server prefix does not satisfy the counterexample's prefix predicate.
+- Reevaluate the counterexample after resolving this discrepancy.
+
+**Result artifact:** `docs/results/cpsa-s1-counterexample-baseline.txt`
