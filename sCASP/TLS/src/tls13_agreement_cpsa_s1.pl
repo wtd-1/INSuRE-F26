@@ -1,11 +1,58 @@
 % TLS 1.3 server-authenticated CPSA-comparison layer.
 %
 % Depends on tls13_terms.pl and tls13_roles.pl.
-% Local run identifiers are metadata only; they are never included in
-% any TLS wire message.
+% This file uses a DH abstraction based on public shares:
+%   client: local x + received g^y
+%   server: local y + received g^x
+% Neither role receives the peer's private exponent as an argument.
 %
-% This is a bounded symbolic role/network model. It is not a full
-% unbounded Dolev-Yao implementation or a proof of CPSA equivalence.
+% Local run identifiers are metadata only; they are never included in
+% TLS wire messages.
+%
+% This is a bounded symbolic model, not a full TLS implementation,
+% unbounded Dolev-Yao analysis, or proof of CPSA equivalence.
+
+% ------------------------------------------------------------------
+% DH and key schedule for independently executing roles
+% ------------------------------------------------------------------
+
+% The shared-secret term is canonical in the ordered public shares.
+% The intruder has no constructor rule for this opaque DH result.
+s1_dh_client_shared(ClientExponent, ServerDHPublic, SharedSecret) :-
+    dh_public(ClientExponent, ClientDHPublic),
+    dh_public(ServerExponent, ServerDHPublic),
+    SharedSecret =
+        dh_secret_from_shares(ClientDHPublic, ServerDHPublic).
+
+s1_dh_server_shared(ServerExponent, ClientDHPublic, SharedSecret) :-
+    dh_public(ClientExponent, ClientDHPublic),
+    dh_public(ServerExponent, ServerDHPublic),
+    SharedSecret =
+        dh_secret_from_shares(ClientDHPublic, ServerDHPublic).
+
+s1_session_keys_from_secret(CR, SR, SharedSecret,
+                            keys(CHK, SHK, CAK, SAK)) :-
+    master_secret(SharedSecret, MS),
+    client_handshake_key(CR, SR, SharedSecret, CHK),
+    server_handshake_key(CR, SR, SharedSecret, SHK),
+    client_application_key(CR, SR, MS, CAK),
+    server_application_key(CR, SR, MS, SAK).
+
+% Construct the handshake transcript from the actual public shares
+% received/sent on the wire. No private exponent is needed here.
+s1_server_transcripts(
+    CR, SR, ClientDHPublic, ServerDHPublic,
+    Server, ServerPK, CA, ServerSK,
+    CertTranscript, CertificateVerify, FinishedTranscript
+) :-
+    ClientHello = cat(CR, ClientDHPublic),
+    ServerHello = cat(SR, ServerDHPublic),
+    certificate(Server, ServerPK, CA, Certificate),
+    CertTranscript =
+        transcript(ClientHello, ServerHello, Certificate),
+    certificate_verify(CertTranscript, ServerSK, CertificateVerify),
+    FinishedTranscript =
+        transcript(CertTranscript, CertificateVerify).
 
 % ------------------------------------------------------------------
 % Network packets and Mallory's bounded control over delivery
@@ -28,8 +75,7 @@ s1_drop(
     s1_packet(Sender, Receiver, Payload, dropped)
 ).
 
-% Replay is explicit: it creates another sent packet with the same
-% sender, receiver and payload. No packet metadata is a TLS field.
+% Explicit replay creates another sent packet with the same payload.
 s1_replay(
     s1_packet(Sender, Receiver, Payload, delivered),
     s1_packet(Sender, Receiver, Payload, sent)
@@ -42,83 +88,94 @@ s1_delivered_to(
 ).
 
 % ------------------------------------------------------------------
-% Client and server role starts
+% Independent client and server role starts
 % ------------------------------------------------------------------
 
-% ClientHello contains only the TLS values CR and g^CX.
-% ClientRun is local strand identity and is not sent.
-s1_client_start(ClientRun, CR, CX, ClientHello,
-                s1_client_state(ClientRun, CR, CX)) :-
-    client_hello(CR, CX, ClientHello).
+% ClientRun is local strand identity. ClientHello carries only CR
+% and the public DH share g^x.
+s1_client_start(ClientRun, CR, ClientExponent, ClientHello,
+                s1_client_state(ClientRun, CR, ClientExponent,
+                                ClientDHPublic)) :-
+    dh_public(ClientExponent, ClientDHPublic),
+    ClientHello = cat(CR, ClientDHPublic).
 
-% The server independently receives a ClientHello and creates its
-% flight. ServerRun is local strand identity, not a wire field.
+% Server receives only ClientHello's public DH share. ServerExponent
+% is local server state and is never sent to the client.
 s1_server_start(
     ServerRun, ClientHello,
-    SR, SY, Server, ServerPK, ServerSK, CA,
+    SR, ServerExponent, Server, ServerPK, ServerSK, CA,
     ServerHello, EncryptedServerFlight,
-    s1_server_state(ServerRun, CR, SR, CX, SY,
-                    Server, ServerPK, ServerSK, CA,
-                    ServerHello, EncryptedServerFlight,
-                    ServerTranscript, ServerFinished,
-                    ClientHandshakeKey)
+    s1_server_state(
+        ServerRun, CR, SR, ClientDHPublic, ServerDHPublic,
+        Server, ServerPK, ServerSK, CA,
+        EncryptedServerFlight, FinishedTranscript,
+        ServerHandshakeKey, ClientHandshakeKey
+    )
 ) :-
-    ClientHello = cat(CR, exp(gen, CX)),
-    tls13_session_keys(
-        CR, SR, CX, SY,
+    ClientHello = cat(CR, ClientDHPublic),
+    dh_public(ServerExponent, ServerDHPublic),
+    s1_dh_server_shared(ServerExponent, ClientDHPublic, SharedSecret),
+    s1_session_keys_from_secret(
+        CR, SR, SharedSecret,
         keys(ClientHandshakeKey, ServerHandshakeKey, _, _)
     ),
-    tls13_server_flight(
-        CR, SR, CX, SY,
-        Server, ServerPK, ServerSK, CA,
-        ServerHandshakeKey, ServerHello, EncryptedServerFlight,
-        ServerTranscript, ServerFinished
-    ).
+    ServerHello = cat(SR, ServerDHPublic),
+    s1_server_transcripts(
+        CR, SR, ClientDHPublic, ServerDHPublic,
+        Server, ServerPK, CA, ServerSK,
+        CertTranscript, CertificateVerify, FinishedTranscript
+    ),
+    server_finished(FinishedTranscript, ServerHandshakeKey,
+                    ServerFinished),
+    server_flight(
+        Certificate, CertificateVerify, ServerFinished, Flight
+    ),
+    certificate(Server, ServerPK, CA, Certificate),
+    encrypted_server_flight(Flight, ServerHandshakeKey,
+                            EncryptedServerFlight).
 
 % ------------------------------------------------------------------
 % Client validates the server flight and creates ClientFinished
 % ------------------------------------------------------------------
 
 s1_client_complete(
-    s1_client_state(ClientRun, CR, CX),
+    s1_client_state(ClientRun, CR, ClientExponent, ClientDHPublic),
     ServerHello, EncryptedServerFlight,
     Server, ServerPK, CA,
     ClientFinished,
-    client_completed(ClientRun, CR, SR, CX, SY,
-                     Server, ServerPK, CA)
+    client_completed(ClientRun, CR, SR, ClientDHPublic,
+                     ServerDHPublic, Server, ServerPK, CA)
 ) :-
-    ServerHello = cat(SR, exp(gen, SY)),
-    tls13_session_keys(
-        CR, SR, CX, SY,
+    ServerHello = cat(SR, ServerDHPublic),
+    s1_dh_client_shared(ClientExponent, ServerDHPublic, SharedSecret),
+    s1_session_keys_from_secret(
+        CR, SR, SharedSecret,
         keys(ClientHandshakeKey, ServerHandshakeKey, _, _)
     ),
     EncryptedServerFlight =
         enc(server_flight(Certificate, CertificateVerify, ServerFinished),
             ServerHandshakeKey),
 
-    % Validate the CA-signed certificate against the configured
-    % server identity and public key.
-    certificate(Server, ServerPK, CA, Certificate),
-    Certificate =
-        cat(Server, ServerPK,
-            enc(hash(Server, ServerPK), privk(CA))),
+    % Validate the CA-signed server certificate.
+    certificate(Server, ServerPK, CA, ExpectedCertificate),
+    Certificate = ExpectedCertificate,
 
-    % Validate CertificateVerify using the symbolic signature term.
-    server_cert_verify_transcript(
-        CR, SR, CX, SY, Server, ServerPK, CA, CertTranscript
+    % Validate CertificateVerify using the server identity's private-key
+    % symbol as the signing-key term; the client does not possess it.
+    ClientHello = cat(CR, ClientDHPublic),
+    CertTranscript =
+        transcript(ClientHello, ServerHello, Certificate),
+    certificate_verify(
+        CertTranscript, privk(Server), ExpectedCertificateVerify
     ),
-    CertificateVerify = enc(hash(CertTranscript), privk(Server)),
+    CertificateVerify = ExpectedCertificateVerify,
 
-    % Validate server Finished against the handshake transcript.
-    server_finished_transcript(
-        CR, SR, CX, SY, Server, ServerPK, CA, privk(Server),
-        FinishedTranscript
-    ),
+    FinishedTranscript =
+        transcript(CertTranscript, CertificateVerify),
     server_finished(FinishedTranscript, ServerHandshakeKey,
-                    ServerFinished),
+                    ExpectedServerFinished),
+    ServerFinished = ExpectedServerFinished,
 
-    % ClientFinished is the client's first authenticated handshake
-    % message in server-authenticated TLS.
     tls13_client_finished(
         FinishedTranscript, ServerFinished,
         ClientHandshakeKey, ClientFinished
@@ -129,34 +186,30 @@ s1_client_complete(
 % ------------------------------------------------------------------
 
 s1_server_complete(
-    s1_server_state(ServerRun, CR, SR, CX, SY,
-                    Server, ServerPK, ServerSK, CA,
-                    ServerHello, EncryptedServerFlight,
-                    ServerTranscript, ServerFinished,
-                    ClientHandshakeKey),
+    s1_server_state(
+        ServerRun, CR, SR, ClientDHPublic, ServerDHPublic,
+        Server, ServerPK, ServerSK, CA,
+        EncryptedServerFlight, FinishedTranscript,
+        ServerHandshakeKey, ClientHandshakeKey
+    ),
     ReceivedClientFinished,
-    server_completed(ServerRun, CR, SR, CX, SY,
-                     Server, ServerPK, CA)
+    server_completed(ServerRun, CR, SR, ClientDHPublic,
+                     ServerDHPublic, Server, ServerPK, CA)
 ) :-
-    ServerHello = cat(SR, exp(gen, SY)),
     EncryptedServerFlight =
         enc(server_flight(Certificate, CertificateVerify, ServerFinished),
             ServerHandshakeKey),
     certificate(Server, ServerPK, CA, Certificate),
-    server_cert_verify_transcript(
-        CR, SR, CX, SY, Server, ServerPK, CA, CertTranscript
+    s1_server_transcripts(
+        CR, SR, ClientDHPublic, ServerDHPublic,
+        Server, ServerPK, CA, ServerSK,
+        CertTranscript, ExpectedCertificateVerify, ExpectedFinishedTranscript
     ),
-    CertificateVerify = enc(hash(CertTranscript), ServerSK),
-    server_finished_transcript(
-        CR, SR, CX, SY, Server, ServerPK, CA, ServerSK,
-        FinishedTranscript
-    ),
-    tls13_session_keys(
-        CR, SR, CX, SY,
-        keys(ClientHandshakeKey, ServerHandshakeKey, _, _)
-    ),
+    CertificateVerify = ExpectedCertificateVerify,
+    FinishedTranscript = ExpectedFinishedTranscript,
     server_finished(FinishedTranscript, ServerHandshakeKey,
-                    ServerFinished),
+                    ExpectedServerFinished),
+    ServerFinished = ExpectedServerFinished,
     tls13_client_finished(
         FinishedTranscript, ServerFinished,
         ClientHandshakeKey, ExpectedClientFinished
@@ -164,20 +217,19 @@ s1_server_complete(
     ReceivedClientFinished = ExpectedClientFinished.
 
 % ------------------------------------------------------------------
-% CPSA-style correspondence witness
+% CPSA-style correspondence and bounded two-run witness
 % ------------------------------------------------------------------
 
-% The run IDs are local identities. Agreement is checked on the
-% protocol parameters, not by matching a transmitted RunID.
+% Compare protocol parameters, not local strand identifiers.
 s1_correspondence(
-    client_completed(ClientRun, CR, SR, CX, SY, Server, ServerPK, CA),
-    server_completed(ServerRun, CR, SR, CX, SY, Server, ServerPK, CA)
-) :-
-    ClientRun \= ServerRun.
+    client_completed(_ClientRun, CR, SR, ClientDHPublic,
+                     ServerDHPublic, Server, ServerPK, CA),
+    server_completed(_ServerRun, CR, SR, ClientDHPublic,
+                     ServerDHPublic, Server, ServerPK, CA)
+).
 
-% Bounded two-pair correspondence witness. The test supplies distinct
-% ground client/server strand identifiers. This is not a universal
-% injectivity theorem over arbitrary executions.
+% Positive bounded witness only. This checks two supplied pairs;
+% it does not quantify over all possible role executions.
 s1_two_pair_witness(
     ClientEvent1, ServerEvent1,
     ClientEvent2, ServerEvent2

@@ -1,12 +1,8 @@
 % Tests for tls13_agreement_cpsa_s1.pl
 %
-% Load tls13_terms.pl, tls13_roles.pl, then the S1 model.
+% Load tls13_terms.pl, tls13_roles.pl, this model, then this file.
 
-agreement_trusted_ca(ca).
-agreement_server_key_pair(server_pk, privk(server)).
-
-% One independent client strand and one independent server strand.
-% Messages pass through Mallory's intercept/forward transitions.
+% Honest exchange with independent role states and Mallory forwarding.
 test_s1_honest_client_to_server_agreement :-
     s1_client_start(
         client_strand_1, cr_s1_1, client_x_s1_1,
@@ -56,9 +52,24 @@ test_s1_honest_client_to_server_agreement :-
     ),
     s1_correspondence(ClientEvent, ServerEvent).
 
-% Two distinct completed client/server pairs must map to two
-% distinct server strands. This is a positive bounded witness.
-test_s1_two_run_injective_witness :-
+% Verify both roles derive the same abstract DH result from their
+% local exponent and the peer's public share.
+test_s1_dh_uses_public_shares :-
+    dh_public(client_x_dh_test, ClientDHPublic),
+    dh_public(server_y_dh_test, ServerDHPublic),
+    s1_dh_client_shared(
+        client_x_dh_test, ServerDHPublic, ClientSharedSecret
+    ),
+    s1_dh_server_shared(
+        server_y_dh_test, ClientDHPublic, ServerSharedSecret
+    ),
+    ClientSharedSecret = ServerSharedSecret,
+    ClientDHPublic = exp(gen, client_x_dh_test),
+    ServerDHPublic = exp(gen, server_y_dh_test).
+
+% Two independently constructed role pairs satisfy correspondence.
+% This is a bounded witness, not a universal injectivity proof.
+test_s1_two_run_correspondence_witness :-
     s1_client_start(
         client_strand_i1, cr_s1_i1, client_x_s1_i1,
         ClientHello1, ClientState1
@@ -97,7 +108,8 @@ test_s1_two_run_injective_witness :-
     ).
 
 test_tls13_cpsa_s1_all :-
+    test_s1_dh_uses_public_shares,
     test_s1_honest_client_to_server_agreement,
-    test_s1_two_run_injective_witness.
+    test_s1_two_run_correspondence_witness.
 
 ?- test_tls13_cpsa_s1_all.
